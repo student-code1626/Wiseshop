@@ -10,8 +10,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "db:seed": "node data/database-task.ts seed",
-    "db:reset": "node data/reset-database.mts"
+    "db:seed": "node --experimental-strip-types data/seed-database.ts",
+    "db:reset": "node --experimental-strip-types data/reset-database.mts"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "latest",

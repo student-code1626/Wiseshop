@@ -1,6 +1,6 @@
 {
-  "status": "DRAFT",
-  "reviewScope": "Daftar produk dan kategorinya. SKU atau edisi, spesifikasi, harga, varian, stok, dan gambar masih perlu disiapkan dan diverifikasi sebelum seed.",
+  "status": "APPROVED",
+  "reviewScope": "Pemilik menyetujui daftar produk dan kategorinya pada 17 Desember 2026. Konfigurasi dan edisi untuk seed ada di catalog-details.ts.",
   "categories": {
     "laptop": [
       {"name": "Apple MacBook Neo", "source": "stitch", "stitchId": "L01"},
