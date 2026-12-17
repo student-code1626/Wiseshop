@@ -14,6 +14,7 @@ const mobileLinks = [
 const sidebarLinks = [
   ...mobileLinks.filter(({ label }) => label !== "Kategori"),
   { label: "Kategori", href: "/#kategori", icon: "grid_view" },
+  { label: "Wishlist", href: "/wishlist", icon: "favorite" },
   { label: "Bandingkan Produk", href: "/bandingkan", icon: "compare_arrows" },
   { label: "Seller Center", href: "/penjual", icon: "storefront" },
 ];
@@ -55,6 +56,7 @@ function Footer() {
       </section>
       <section><h2 className="mb-2 font-semibold">Jelajahi WiseShop</h2>
         <Link className="flex min-h-11 items-center text-muted-foreground hover:underline" href="/#kategori">Kategori Produk</Link>
+        <Link className="flex min-h-11 items-center text-muted-foreground hover:underline" href="/wishlist">Wishlist</Link>
         <Link className="flex min-h-11 items-center text-muted-foreground hover:underline" href="/wiseai" prefetch={false}>Tanya WiseAI</Link>
       </section>
       <section><h2 className="mb-2 font-semibold">Pembayaran</h2><p className="text-xs text-muted-foreground">QRIS · Virtual Account · GoPay</p></section>

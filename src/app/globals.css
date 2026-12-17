@@ -100,19 +100,20 @@
   }
 
   @media (min-width: 1280px) {
+    html:has([data-stitch-canvas="1280"]),
     html:not(:has([data-stitch-canvas="1440"])) {
       font-size: min(1.25vw, 48px);
     }
   }
 
   @media (min-width: 1440px) {
-    html:has([data-stitch-canvas="1440"]) {
+    html:has([data-stitch-canvas="1440"]):not(:has([data-stitch-canvas="1280"])) {
       font-size: calc(100vw / 90);
     }
   }
 
   @media (min-width: 3840px) {
-    html:has([data-stitch-canvas="1440"]) {
+    html:has([data-stitch-canvas="1440"]):not(:has([data-stitch-canvas="1280"])) {
       font-size: 42.6667px;
     }
   }

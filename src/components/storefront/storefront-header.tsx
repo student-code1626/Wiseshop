@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import { getDb } from "@/db";
 import { cartItems, carts } from "@/db/schema";
 import { getUser } from "@/lib/access";
-import { Button, Input, Select } from "@/components/ui/controls";
+import { SearchBox } from "./search-box";
 import { Icon } from "@/components/ui/icon";
 
 const trends = ["Laptop Kuliah", "Novel Terlaris", "Jam Tangan", "Headphone", "Komik"];
@@ -48,23 +48,9 @@ export function StorefrontHeader() {
           <Icon name="shopping_bag" className="!text-2xl" /><span>WiseShop</span>
         </Link>
         <div className="min-w-0 lg:mx-auto lg:w-2/3">
-          <form action="/#hasil" role="search" aria-label="Cari produk WiseShop" className="flex min-w-0 items-center gap-1 rounded-card bg-card p-1 text-foreground">
-            <Select aria-label="Kategori pencarian" name="kategori" className="hidden w-auto shrink-0 border-0 lg:block">
-              <option value="">Semua</option>
-              <option value="elektronik">Elektronik</option>
-              <option value="buku-dan-bacaan">Buku</option>
-              <option value="jam-tangan">Jam tangan</option>
-            </Select>
-            <Input name="q" aria-label="Cari laptop, novel, jam tangan" placeholder="Cari laptop, novel, jam tangan..." type="search" maxLength={100}
-              className="min-w-0 flex-1 border-0 px-2" />
-            <Link href="/wiseai" prefetch={false}
-              className="hidden min-h-11 shrink-0 items-center gap-1 rounded-full bg-brand-dark px-3 text-xs font-semibold text-card xl:inline-flex">
-              <Icon name="auto_awesome" className="!text-base" />Tanya WiseAI
-            </Link>
-            <Button type="submit" variant="secondary" aria-label="Cari produk" className="size-11 shrink-0 p-0"><Icon name="search" /></Button>
-          </form>
+          <SearchBox />
           <div className="mt-1 hidden min-h-6 flex-wrap items-center gap-x-3 lg:flex">
-            {trends.map((trend) => <Link key={trend} href={"/?q=" + encodeURIComponent(trend.split(" ")[0]) + "#hasil"}
+            {trends.map((trend) => <Link key={trend} href={"/cari?q=" + encodeURIComponent(trend.split(" ")[0])}
               className={"rounded-sm bg-brand-dark px-2 py-1 text-xs hover:underline " + headerFocus}>{trend}</Link>)}
           </div>
         </div>

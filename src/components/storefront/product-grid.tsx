@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ProductSummary } from "@/server/home";
+import type { ProductSummary } from "@/server/products";
 import { formatRupiah } from "@/lib/utils";
 import { Badge, buttonClass } from "@/components/ui/controls";
 import { Dialog } from "@/components/ui/dialog";
@@ -26,7 +26,7 @@ export function PriceTag({ price, original }: { price: number; original?: number
 export function ProductCard({ product }: { product: ProductSummary }) {
   const discount = product.compareAtPrice ? Math.round((1 - product.price / product.compareAtPrice) * 100) : 0;
   return <article className="flex min-w-0 flex-col overflow-hidden rounded-card border border-border bg-card shadow-card motion-safe:transition-colors hover:border-brand">
-    <div className="relative aspect-square border-b border-border bg-card p-2 sm:p-3">
+    <Link href={"/produk/" + product.slug} aria-label={product.name} className="relative block aspect-square border-b border-border bg-card p-2 sm:p-3">
       {product.image ? (
         <div className="relative size-full">
           <Image src={product.image.url} alt={product.image.altText} fill
@@ -34,7 +34,7 @@ export function ProductCard({ product }: { product: ProductSummary }) {
         </div>
       ) : <div className="grid size-full place-items-center text-muted-foreground"><Icon name="inventory_2" /></div>}
       {discount > 0 && <Badge tone="promo" className="absolute top-0 left-0 rounded-none rounded-br-md bg-primary text-primary-foreground">{discount}%</Badge>}
-    </div>
+    </Link>
     <div className="flex flex-1 flex-col p-2.5 sm:p-3">
       <div className="mb-2 min-h-11 min-w-0 text-sm">
         <Dialog title={product.name} trigger={<span className="line-clamp-2 break-words">{product.name}</span>}

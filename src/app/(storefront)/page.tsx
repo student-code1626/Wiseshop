@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense, type ReactNode } from "react";
-import { z } from "zod";
+import { redirect } from "next/navigation";
 import { CategoryGrid } from "@/components/storefront/category-grid";
 import { HomeHero } from "@/components/storefront/home-hero";
 import { ProductGrid, ProductGridSkeleton } from "@/components/storefront/product-grid";
@@ -10,12 +10,13 @@ import { buttonClass } from "@/components/ui/controls";
 import { CopyCode } from "@/components/ui/copy-code";
 import { EmptyState, ErrorState } from "@/components/ui/feedback";
 import { Icon } from "@/components/ui/icon";
-import { Pagination } from "@/components/ui/navigation";
+
 import { formatRupiah } from "@/lib/utils";
-import { getHome, searchHome } from "@/server/home";
+import { getHome } from "@/server/home";
+import { pageInput, searchTerm, slugInput } from "@/lib/catalog-input";
 
 const date = new Intl.DateTimeFormat("id-ID", { dateStyle: "medium", timeZone: "Asia/Jakarta" });
-const term = z.string().trim().max(100);
+
 
 function Section({ id, title, icon, className, children }: {
   id: string; title: string; icon?: string; className?: string; children: ReactNode;
@@ -31,29 +32,15 @@ function Section({ id, title, icon, className, children }: {
 async function HomeContent({ searchParams }: PageProps<"/">) {
   await connection();
   const query = await searchParams;
-  const text = term.safeParse(query.q).data ?? "";
-  const category = z.string().regex(/^[a-z0-9-]{1,160}$/).safeParse(query.kategori).data ?? "";
-  const page = z.coerce.number().int().min(1).max(100).safeParse(query.halaman).data ?? 1;
-  const filtering = Boolean(text || category);
-
-  if (filtering) {
-    const results = await searchHome(text, category, page).catch(() => null);
-    if (!results) return <HomeDataError />;
-    function hrefFor(next: number) {
-      const params = new URLSearchParams();
-      if (text) params.set("q", text);
-      if (category) params.set("kategori", category);
-      if (next > 1) params.set("halaman", String(next));
-      return "/?" + params + "#hasil";
-    }
-    return <div className="mt-6 space-y-6">
-      <Section id="hasil" title={text ? "Hasil untuk “" + text + "”" : results.selected?.name ?? "Kategori"} icon="search" className="space-y-4 wrap-anywhere">
-        <Link href="/" className={buttonClass("outline")}>Kembali ke beranda</Link>
-        <ProductGrid products={results.items} empty="Produk tidak ditemukan" />
-        {(page > 1 || results.hasNext) && <Pagination current={page} hasNext={results.hasNext && page < 100} hrefFor={hrefFor} />}
-      </Section>
-      <Section id="kategori" title="Kategori"><CategoryGrid categories={results.categoryList} /></Section>
-    </div>;
+  const text = searchTerm.safeParse(query.q).data;
+  const category = slugInput.safeParse(query.kategori).data;
+  if (text || category) {
+    const params = new URLSearchParams();
+    if (text) params.set("q", text);
+    if (category) params.set("kategori", category);
+    const page = pageInput.parse(query.halaman);
+    if (page > 1) params.set("halaman", String(page));
+    redirect("/cari?" + params);
   }
 
   const data = await getHome().catch(() => null);
@@ -86,7 +73,7 @@ async function HomeContent({ searchParams }: PageProps<"/">) {
         {data.verifiedStores.map((store) => <article key={store.id} className="flex min-w-0 items-center gap-3 rounded-card border border-border bg-card p-4">
           {store.logoUrl?.startsWith("/products/") && <Image src={store.logoUrl} alt="" width={48} height={48} className="size-12 shrink-0 rounded-full object-contain" />}
           <div className="min-w-0">
-            <h3 className="break-words text-sm font-semibold">{store.name}</h3>
+            <h3 className="break-words text-sm font-semibold"><Link href={"/toko/" + store.slug} className="hover:underline">{store.name}</Link></h3>
             <p className="text-xs text-muted-foreground">{store.city}</p>
           </div>
         </article>)}

@@ -14,6 +14,7 @@ async function Account({ searchParams }: PageProps<"/akun">) {
   return (
     <AccountPanel title="Akun saya" name={user.name}>
       <p className="break-all text-sm text-muted-foreground">{user.email}</p>
+      {user.role !== "admin" && <Link className={authLink} href="/wishlist">Wishlist Saya</Link>}
       {home !== "/akun" && <Link className={authLink} href={home}>Buka area {user.role === "seller" ? "penjual" : "admin"}</Link>}
     </AccountPanel>
   );

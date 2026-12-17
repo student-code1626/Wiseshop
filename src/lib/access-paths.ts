@@ -1,6 +1,6 @@
 export type Role = "buyer" | "seller" | "admin";
 
-const protectedPaths = ["/penjual", "/admin", "/keranjang", "/checkout", "/pesanan", "/akun", "/wiseai"];
+const protectedPaths = ["/penjual", "/admin", "/keranjang", "/checkout", "/pesanan", "/akun", "/wiseai", "/wishlist"];
 
 function isWithin(path: string, root: string) {
   return path === root || path.startsWith(root + "/");
@@ -20,7 +20,7 @@ export function roleHome(role: Role) {
 export function afterSignIn(candidate: string | null) {
   if (candidate && candidate.startsWith("/") && !candidate.startsWith("//") && !/[\\\u0000-\u001f]/.test(candidate)) {
     const url = new URL(candidate, "http://localhost");
-    if (protectedPaths.some((path) => isWithin(url.pathname, path))) {
+    if (protectedPaths.some((path) => isWithin(url.pathname, path)) || /^\/produk\/[a-z0-9-]+$/.test(url.pathname)) {
       return url.pathname + url.search;
     }
   }

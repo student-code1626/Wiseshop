@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { HomeCategory } from "@/server/home";
+import type { CatalogCategory } from "@/server/products";
 import { EmptyState } from "@/components/ui/feedback";
 import { Icon } from "@/components/ui/icon";
 
@@ -10,10 +10,10 @@ const categoryIcons: Record<string, string> = {
 };
 
 export function categoryLink(slug: string) {
-  return "/?kategori=" + encodeURIComponent(slug) + "#hasil";
+  return "/kategori/" + encodeURIComponent(slug);
 }
 
-export function CategoryGrid({ categories }: { categories: HomeCategory[] }) {
+export function CategoryGrid({ categories }: { categories: CatalogCategory[] }) {
   return categories.length ? (
     <nav aria-label="Kategori produk" className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-5 lg:gap-3">
       {categories.map(({ id, name, slug }) => (
