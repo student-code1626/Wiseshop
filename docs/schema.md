@@ -24,6 +24,7 @@ T05 dan T07 perlu menjaga `products.price` sesuai harga varian aktif terendah. T
 1. Jalankan MySQL 8 dan buat database kosong `wiseshop` dengan charset `utf8mb4`.
 2. Salin `.env.example` ke `.env` dan sesuaikan `DATABASE_URL`.
 3. Jalankan `npm run db:migrate`. Untuk perubahan skema berikutnya, jalankan `npm run db:generate` dan tinjau SQL sebelum menerapkan.
-4. Buka database tersebut di HeidiSQL atau phpMyAdmin untuk melihat tabel.
+4. Jalankan `npm run db:seed` untuk mengisi data demo. Perintah ini dapat diulang dan mempertahankan nilai yang sudah tersimpan, termasuk stok.
+5. Buka database tersebut di HeidiSQL atau phpMyAdmin untuk melihat tabel dan data.
 
-Untuk membuat ulang database demo lokal **dan menghapus semua datanya**, jalankan `npm run db:reset -- --confirm wiseshop`. Nama setelah `--confirm` harus sama dengan nama database di `DATABASE_URL`. Akun MySQL harus memiliki izin membuat dan menghapus database tersebut. Reset T01 menerapkan migrasi dari awal. Data demo masuk di T02 setelah katalog disetujui.
+Untuk membuat ulang database demo lokal **dan menghapus semua datanya**, jalankan `npm run db:reset -- --confirm wiseshop`. Nama setelah `--confirm` harus sama dengan nama database di `DATABASE_URL`. Akun MySQL harus memiliki izin membuat dan menghapus database tersebut. Reset menerapkan migrasi dari awal lalu mengisi data demo.

@@ -37,7 +37,7 @@ WiseShop adalah marketplace multi-seller bergaya e-commerce Indonesia dengan **W
 2. **Buku**: buku, komik, novel.
 3. **Jam tangan**.
 
-Target data: minimal 5 toko demo, 60-90 produk, tiap produk memiliki 1-3 varian, gambar, deskripsi, dan spesifikasi terstruktur. Daftar produk final ada di `data/approved-catalog.json` (status DRAFT, menunggu persetujuan pemilik; jangan seed sebelum disetujui).
+Target data: minimal 5 toko demo, 60-90 produk, tiap produk memiliki 1-3 varian, gambar, deskripsi, dan spesifikasi terstruktur. Daftar yang disetujui pemilik ada di `data/approved-catalog.json`. Konfigurasi perangkat dan edisi buku untuk demo ada di `data/catalog-details.ts`.
 
 ## 5. Fitur MVP
 
