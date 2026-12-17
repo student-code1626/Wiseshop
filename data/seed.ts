@@ -32,7 +32,7 @@ const shippingAddress = {
 
 const orderExamples = [
   {
-    reference: "WS-DEMO-001", product: "lenovo-thinkpad-e14-gen-6", status: "completed",
+    reference: "WS-DEMO-001", product: "lenovo-ideapad-slim-5-14-oled", status: "completed",
     date: "2026-12-08T09:20:00Z", body: "Layarnya nyaman untuk kerja dokumen. Unit dan pengisi daya sampai dalam kondisi baik.", rating: 5,
   },
   {
@@ -112,6 +112,12 @@ export async function seedDemo(connection: Connection, catalog: Awaited<ReturnTy
       variant: { id: number; name: string; price: number };
     }>();
 
+    const legacy = await tx.select({ id: products.id, slug: products.slug, sku: productVariants.sku }).from(products)
+      .innerJoin(productVariants, eq(productVariants.productId, products.id)).where(inArray(products.storeId, [...storeIds.values()]));
+    const included = new Set(catalog.map(({ slug }) => slug));
+    const obsolete = legacy.filter(({ slug, sku }) => !included.has(slug) && sku === `DEMO-${slug.toUpperCase()}-1`);
+    if (obsolete.length) await tx.update(products).set({ status: "draft" }).where(inArray(products.id, obsolete.map(({ id }) => id)));
+
     for (const [index, entry] of catalog.entries()) {
       const storeId = requireId(storeIds.get(entry.store), entry.store);
       await tx.insert(products).values({
@@ -145,10 +151,11 @@ export async function seedDemo(connection: Connection, catalog: Awaited<ReturnTy
         productId: product.id, specKey: key, specValue: String(value), specNum: typeof value === "number" ? value : null,
       }))).onDuplicateKeyUpdate({ set: { id: sql`${productSpecs.id}` } });
 
-      const [image] = await tx.select({ id: productImages.id }).from(productImages)
-        .where(eq(productImages.productId, product.id)).limit(1);
-      if (!image) {
-        await tx.insert(productImages).values({ productId: product.id, url: entry.image, altText: `Ilustrasi ${entry.name}` });
+      const currentImages = await tx.select({ url: productImages.url, altText: productImages.altText }).from(productImages)
+        .where(eq(productImages.productId, product.id)).orderBy(productImages.position, productImages.id);
+      if (JSON.stringify(currentImages) !== JSON.stringify(entry.gallery)) {
+        await tx.delete(productImages).where(eq(productImages.productId, product.id));
+        await tx.insert(productImages).values(entry.gallery.map((image, position) => ({ ...image, position, productId: product.id })));
       }
     }
 
@@ -227,7 +234,7 @@ export async function seedDemo(connection: Connection, catalog: Awaited<ReturnTy
       }
     }
 
-    for (const slug of ["lenovo-thinkbook-14-g7", "laut-bercerita", "seiko-5-sports"]) {
+    for (const slug of ["lenovo-ideapad-slim-5-14-oled", "laut-bercerita", "seiko-5-sports"]) {
       const productId = requireId(productIndex.get(slug)?.id, slug);
       await tx.insert(wishlists).values({ userId: buyerId, productId })
         .onDuplicateKeyUpdate({ set: { id: sql`${wishlists.id}` } });

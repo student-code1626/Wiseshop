@@ -16,7 +16,8 @@ export async function addCartItem(formData: FormData) {
   const user = await getUser(await headers());
   if (!user) redirect("/masuk?lanjut=" + encodeURIComponent(product));
   const variant = checkoutId.safeParse(formData.get("variantId"));
-  if (!variant.success || !await changeCart(user.id, variant.data, 1, "add")) {
+  const quantity = cartQuantity.safeParse(formData.get("quantity") ?? 1);
+  if (!variant.success || !quantity.success || !await changeCart(user.id, variant.data, quantity.data, "add")) {
     redirect("/keranjang?status=stok");
   }
   redirect(formData.get("intent") === "buy" ? "/checkout" : "/keranjang?status=ditambahkan");

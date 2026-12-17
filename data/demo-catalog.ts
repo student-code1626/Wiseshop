@@ -7,8 +7,13 @@ const approvedCatalog = z.object({
   status: z.literal("APPROVED"),
   categories: z.record(z.enum(categorySlugs), z.array(z.object({
     name: z.string().trim().min(1).max(255),
+    source: z.enum(["stitch", "usulan"]),
   })).min(1)),
 });
+const stitchAssets = z.record(z.string(), z.object({
+  screen: z.string(),
+  images: z.array(z.object({ url: z.string().startsWith("/products/stitch/"), altText: z.string().min(1).max(255) })).min(1),
+}));
 
 const bookFields = ["author", "publisher", "pages", "isbn", "language"];
 const mobileFields = ["chipset", "ram_gb", "storage_gb", "screen", "battery_mah", "battery", "camera"];
@@ -104,8 +109,9 @@ export async function loadDemoProducts() {
   }
 
   const detailsByName = new Map(catalogDetails.map((details) => [details.name, details]));
+  const assets = stitchAssets.parse(JSON.parse(await readFile(new URL("./stitch-product-images.json", import.meta.url), "utf8")));
   const products = categorySlugs.flatMap((category) =>
-    catalog.data.categories[category].map(({ name }) => {
+    catalog.data.categories[category].filter(({ source }) => source === "stitch").map(({ name }) => {
       const details = detailsByName.get(name);
       if (!details) {
         throw new Error(`Detail demo belum tersedia untuk ${name}.`);
@@ -120,20 +126,21 @@ export async function loadDemoProducts() {
       }
 
       const slug = slugify(name);
+      const gallery = assets[name]?.images;
+      if (!gallery) throw new Error(`Foto Stitch belum tersedia untuk ${name}.`);
       return {
         ...details, slug, category, store: categoryInfo[category].store,
-        image: `/products/${slug}.webp`,
+        gallery,
       };
     }),
   );
 
-  if (products.length < 60 || products.length > 90 ||
-      new Set(products.map(({ slug }) => slug)).size !== products.length ||
-      detailsByName.size !== products.length) {
-    throw new Error("Katalog harus berisi 60–90 produk unik dengan detail yang cocok.");
+  if (products.length !== Object.keys(assets).length ||
+      new Set(products.map(({ slug }) => slug)).size !== products.length) {
+    throw new Error("Katalog harus cocok dengan produk unik di ekspor Stitch.");
   }
 
-  const images = [...products.map(({ image }) => image), ...demoStores.map(({ slug }) => `/products/${slug}-logo.webp`)];
+  const images = [...products.flatMap(({ gallery }) => gallery.map(({ url }) => url)), ...demoStores.map(({ slug }) => `/products/${slug}-logo.webp`)];
   await Promise.all(images.map(async (path) => {
     try {
       await access(new URL(`../public${path}`, import.meta.url));

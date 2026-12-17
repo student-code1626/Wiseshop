@@ -36,7 +36,7 @@ async function Detail({ params }: PageProps<"/produk/[slug]">) {
     <ProductDetail product={product} />
     <div className="flex flex-wrap gap-2">
       <WishlistControl slug={product.slug} productId={product.id} />
-      <Link href={"/bandingkan?p=" + encodeURIComponent(product.slug)} className={buttonClass("outline")}>Bandingkan Produk</Link>
+      <Link href={"/bandingkan?p=" + encodeURIComponent(product.slug)} className={buttonClass("outline", "lg:hidden")}>Bandingkan Produk</Link>
     </div>
     <section className="flex flex-wrap items-center gap-3 rounded-card border border-border bg-card p-4">
       {product.storeLogo?.startsWith("/products/") && <Image src={product.storeLogo} alt="" width={48} height={48} className="size-12 rounded-full object-contain" />}
@@ -47,21 +47,27 @@ async function Detail({ params }: PageProps<"/produk/[slug]">) {
       <Badge>Terverifikasi</Badge>
       <Link href={"/toko/" + product.storeSlug} className={buttonClass("outline")}>Kunjungi Toko</Link>
     </section>
-    <section className="space-y-3 rounded-card border border-border bg-card p-4">
-      <h2 className="font-heading text-section font-bold">Spesifikasi</h2>
-      {product.specs.length ? <dl>{product.specs.map(({ key, label, value }) => <div key={key} className="grid grid-cols-2 gap-3 border-b border-border py-2 text-sm">
-        <dt className="text-muted-foreground wrap-anywhere">{label}</dt><dd className="text-right font-medium wrap-anywhere">{value}</dd>
-      </div>)}</dl> : <p className="text-sm text-muted-foreground">Spesifikasi belum tersedia.</p>}
-      <h2 className="font-heading text-section font-bold">Deskripsi Produk</h2>
-      <p className="text-sm whitespace-pre-line wrap-anywhere">{product.description}</p>
-    </section>
-    <section className="space-y-3 rounded-card border border-border bg-card p-4">
-      <h2 className="font-heading text-section font-bold">Ulasan Pembeli</h2>
-      {product.feedback.length ? product.feedback.map((review) => <article key={review.id} className="space-y-1 border-t border-border pt-3 text-sm">
-        <h3 className="font-semibold">{review.name.split(" ")[0]}</h3><RatingStars rating={review.rating} />
-        <p className="whitespace-pre-line wrap-anywhere">{review.body}</p>
-      </article>) : <p className="text-sm text-muted-foreground">Belum ada ulasan.</p>}
-    </section>
+    <Link href={"/wiseai?q=" + encodeURIComponent("Apa spesifikasi " + product.name + "?")}
+      className="flex min-h-11 items-center gap-2 rounded-card border border-brand-dark bg-card px-4 font-bold text-brand-dark">
+      Tanya WiseAI tentang produk ini
+    </Link>
+    <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-start">
+      <section className="min-w-0 space-y-3 rounded-card border border-border bg-card p-4">
+        <h2 className="font-heading text-section font-bold">Spesifikasi</h2>
+        {product.specs.length ? <dl>{product.specs.map(({ key, label, value }) => <div key={key} className="grid grid-cols-2 gap-3 border-b border-border py-2 text-sm">
+          <dt className="text-muted-foreground wrap-anywhere">{label}</dt><dd className="text-right font-medium wrap-anywhere">{value}</dd>
+        </div>)}</dl> : <p className="text-sm text-muted-foreground">Spesifikasi belum tersedia.</p>}
+        <h2 className="font-heading text-section font-bold">Deskripsi Produk</h2>
+        <p className="text-sm whitespace-pre-line wrap-anywhere">{product.description}</p>
+      </section>
+      <section className="min-w-0 space-y-3 rounded-card border border-border bg-card p-4">
+        <h2 className="font-heading text-section font-bold">Ulasan Pembeli</h2>
+        {product.feedback.length ? product.feedback.map((review) => <article key={review.id} className="space-y-1 border-t border-border pt-3 text-sm">
+          <h3 className="font-semibold">{review.name.split(" ")[0]}</h3><RatingStars rating={review.rating} />
+          <p className="whitespace-pre-line wrap-anywhere">{review.body}</p>
+        </article>) : <p className="text-sm text-muted-foreground">Belum ada ulasan.</p>}
+      </section>
+    </div>
   </div>;
 }
 
