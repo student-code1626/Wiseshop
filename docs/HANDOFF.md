@@ -38,6 +38,10 @@ Status: `TODO` · `IN_PROGRESS` · `BLOCKED` · `DONE`
 3. Model OpenRouter yang dipakai (nama model) dan batas biaya.
 4. Midtrans sandbox: apakah sudah punya Server Key dan Client Key?
 
+## Referensi frontend
+- Pengguna meminta layout T04 mengikuti Google Stitch. Referensi menunggu tautan proyek/layar atau ekspor HTML dan tangkapan layar.
+- Gunakan token dari DESIGN.md dan verifikasi layout hasil implementasi terhadap layar Stitch saat referensi tersedia.
+
 ## Blocker
 Tidak ada.
 
