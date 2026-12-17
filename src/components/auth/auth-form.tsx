@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
+import { useEffect, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import { afterSignIn } from "@/lib/access-paths";
 import { authClient } from "@/lib/auth-client";
 import { Icon } from "@/components/ui/icon";
-import { authInput, authLink, authPrimary, authSecondary, AuthShell } from "./auth-shell";
+import { authInput, authLink, authPrimary, AuthShell } from "./auth-shell";
 import { OtpField } from "./otp-field";
 
 type StartMode = "login" | "register" | "reset";
@@ -29,10 +29,10 @@ function errorMessage(status: number, fallback: string) {
   return status === 429 ? "Terlalu banyak percobaan. Coba lagi sebentar." : fallback;
 }
 
-export function AuthForm({ mode, next, google, notice }: {
+export function AuthForm({ mode, next, googleSignIn, notice }: {
   mode: Mode;
   next?: string;
-  google?: boolean;
+  googleSignIn?: ReactNode;
   notice?: string;
 }) {
   const router = useRouter();
@@ -130,26 +130,6 @@ export function AuthForm({ mode, next, google, notice }: {
     }
   }
 
-  async function signInWithGoogle() {
-    if (!google || pending) return;
-    setError("");
-    setPending(true);
-    try {
-      const { error } = await authClient.signIn.social({
-        provider: "google",
-        callbackURL: destination,
-        errorCallbackURL: "/masuk?gagal=google",
-      });
-      if (error) {
-        setError(errorMessage(error.status, "Tidak dapat masuk dengan Google. Coba lagi."));
-        setPending(false);
-      }
-    } catch {
-      setError("Tidak dapat masuk dengan Google. Coba lagi.");
-      setPending(false);
-    }
-  }
-
   const changingPassword = challenge?.mode === "reset";
   const submitLabel = mode === "verify"
     ? changingPassword ? "Simpan kata sandi baru" : "Verifikasi & Masuk"
@@ -180,12 +160,9 @@ export function AuthForm({ mode, next, google, notice }: {
           )}
         </div>
 
-        {mode === "login" && (
+        {mode === "login" && googleSignIn && (
           <>
-            <button type="button" className={authSecondary + " w-full"} onClick={signInWithGoogle} disabled={!google || pending}>
-              <Icon name="account_circle" className="text-brand-dark" />
-              Lanjutkan dengan Google
-            </button>
+            {googleSignIn}
             <div className="flex items-center gap-3 text-xs text-muted-foreground before:h-[var(--stitch-line)] before:flex-1 before:bg-border after:h-[var(--stitch-line)] after:flex-1 after:bg-border">
               atau masuk dengan email
             </div>
