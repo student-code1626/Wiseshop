@@ -11,7 +11,7 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:seed": "node data/database-task.ts seed",
-    "db:reset": "node data/database-task.ts reset"
+    "db:reset": "node data/reset-database.mts"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "latest",

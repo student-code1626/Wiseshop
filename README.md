@@ -5,7 +5,7 @@ Marketplace multi-penjual dengan asisten belanja WiseAI. T00 menyediakan halaman
 ## Prasyarat
 
 - Node.js 22.13+ (seri 22), 24, atau 26+, dengan npm.
-- Laragon dengan MySQL 8 untuk tahap database. Halaman awal T00 dapat dijalankan tanpa MySQL.
+- Laragon dengan MySQL 8 untuk fitur database. Halaman awal T00 dapat dijalankan tanpa MySQL.
 
 ## Menjalankan secara lokal
 
@@ -26,10 +26,12 @@ Buka [localhost:3000](http://localhost:3000). Gunakan kredensial lokal di `.env`
 | `npm run start` | Menjalankan build produksi |
 | `npm run lint` | Memeriksa kode dengan ESLint |
 | `npm run typecheck` | Membuat tipe rute dan memeriksa TypeScript |
-| `npm run db:generate` | Menghasilkan migrasi Drizzle setelah skema tersedia di T01 |
-| `npm run db:migrate` | Menjalankan migrasi mulai T01 |
+| `npm run db:generate` | Menghasilkan migrasi Drizzle dari perubahan skema |
+| `npm run db:migrate` | Menerapkan migrasi ke database yang sudah dibuat |
 | `npm run db:seed` | Memuat data demo mulai T02 |
-| `npm run db:reset` | Memulihkan basis data demo setelah migrasi dan seed siap |
+| `npm run db:reset -- --confirm wiseshop` | Menghapus dan membuat ulang database demo lokal, lalu menjalankan migrasi |
+
+Lihat [skema dan setup database](docs/schema.md) untuk langkah migrasi dan reset.
 
 ## Akun demo
 
