@@ -2,13 +2,13 @@
 
 > Agent: baca file ini di awal sesi dan **perbarui di akhir sesi**. Ini satu-satunya "ingatan" antar sesi, selain git.
 
-Terakhir diperbarui: 17 Des 2026 (sesi 0, dokumen perencanaan)
+Terakhir diperbarui: 17 Des 2026 (sesi 1, setup proyek)
 
 ## Status tugas
 
 | ID | Tugas | Status | Branch | Tag |
 |---|---|---|---|---|
-| T0 | Setup proyek & tooling | TODO | t00-setup | |
+| T0 | Setup proyek & tooling | DONE | t00-setup | t00-done |
 | T1 | Skema database & migrasi | TODO | t01-database | |
 | T2 | Data demo (seed) | TODO | t02-seed | |
 | T3 | Autentikasi & peran | TODO | t03-auth | |
@@ -23,7 +23,7 @@ Terakhir diperbarui: 17 Des 2026 (sesi 0, dokumen perencanaan)
 Status: `TODO` · `IN_PROGRESS` · `BLOCKED` · `DONE`
 
 ## Tugas aktif
-Belum ada. Mulai dari **T0**.
+**T0 — Setup proyek & tooling** sedang dikerjakan.
 
 ## Keputusan terkunci
 - Multi-seller, satu akun bisa jadi penjual setelah disetujui admin.
@@ -44,5 +44,7 @@ Tidak ada.
 ## Log sesi
 - 2026-12-17 sesi 0: dokumen perencanaan dibuat (AGENTS, PRD, DESIGN, HANDOFF, tugas T0-T10). Belum ada kode.
 
+- 2026-12-17 sesi 1: T00 selesai. Fondasi Next.js, tema, dependensi, konfigurasi lingkungan dan skrip tersedia. Lint, typecheck, build, dan pemeriksaan HTTP lokal lulus.
+
 ## Cara menjalankan (diisi T0)
-Belum tersedia.
+Dari root repo ini, jalankan `npm ci` lalu `npm run dev`. Buka `http://localhost:3000`. Salin `.env.example` ke `.env` saat mulai menyiapkan integrasi lokal.
