@@ -1,6 +1,6 @@
 # WiseShop
 
-Marketplace multi-penjual dengan asisten belanja WiseAI. T00 menyediakan halaman awal dan tooling proyek.
+Marketplace multi-penjual dengan asisten belanja WiseAI.
 
 ## Prasyarat
 
@@ -16,6 +16,10 @@ npm run dev
 ```
 
 Buka [localhost:3000](http://localhost:3000). Gunakan kredensial lokal di `.env` saat mulai bekerja dengan database dan integrasi.
+
+Untuk autentikasi, siapkan MySQL sesuai [langkah database lokal](docs/schema.md), isi `BETTER_AUTH_URL` dengan URL aplikasi, dan atur `BETTER_AUTH_SECRET` ke nilai acak minimal 32 karakter. Jalankan `node -p "require('node:crypto').randomBytes(32).toString('base64')"` untuk membuat secret lokal. Saat memakai `npm run dev`, kode OTP tampil di terminal server dengan label `[WiseShop OTP]` dan berlaku lima menit. Pengiriman OTP untuk build produksi memerlukan transport email.
+
+Untuk mengaktifkan Google, isi `GOOGLE_CLIENT_ID` dan `GOOGLE_CLIENT_SECRET` dari OAuth client tipe Web application. Daftarkan `http://localhost:3000/api/auth/callback/google` sebagai authorized redirect URI jika aplikasi memakai port standar. Akun Google baru mendapat peran pembeli. Jika email sudah terdaftar lewat OTP, gunakan metode masuk yang sudah terhubung.
 
 ## Skrip
 
@@ -35,7 +39,7 @@ Lihat [skema dan setup database](docs/schema.md) untuk langkah migrasi dan reset
 
 ## Akun demo
 
-Setelah seed, database lokal berisi tiga akun berikut. T03 menyediakan alur masuk dan verifikasi email.
+Setelah seed, gunakan pilihan **Masuk dengan kata sandi** di `/masuk` untuk menguji akun berikut.
 
 | Peran | Email |
 | --- | --- |
