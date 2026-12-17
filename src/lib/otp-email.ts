@@ -10,13 +10,24 @@ const smtpInput = z.object({
   from: z.email(),
 });
 
-export async function sendOtpEmail(email: string, otp: string, type: string) {
+function smtpSettings() {
   const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_FROM } = process.env;
-  if (process.env.NODE_ENV === "development" && ![SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_FROM].some(Boolean)) {
+  const logOnly = process.env.NODE_ENV === "development" && ![SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_FROM].some(Boolean);
+  const config = smtpInput.safeParse({ host: SMTP_HOST, port: SMTP_PORT, user: SMTP_USER, pass: SMTP_PASS, from: SMTP_FROM });
+  return { logOnly, config };
+}
+
+export function otpEmailAvailable() {
+  const { logOnly, config } = smtpSettings();
+  return logOnly || config.success;
+}
+
+export async function sendOtpEmail(email: string, otp: string, type: string) {
+  const { logOnly, config } = smtpSettings();
+  if (logOnly) {
     console.info(`[WiseShop OTP] ${type} ${email} ${otp}`);
     return;
   }
-  const config = smtpInput.safeParse({ host: SMTP_HOST, port: SMTP_PORT, user: SMTP_USER, pass: SMTP_PASS, from: SMTP_FROM });
   if (!config.success) {
     throw new APIError("SERVICE_UNAVAILABLE", { message: "Pengiriman email OTP belum dikonfigurasi." });
   }

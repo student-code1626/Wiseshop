@@ -7,7 +7,7 @@ import { z } from "zod";
 import { getDb } from "@/db";
 import { account, session, user, verification } from "@/db/schema";
 import { emailInput, nameInput, otpInput, passwordInput } from "./auth-input";
-import { sendOtpEmail } from "./otp-email";
+import { otpEmailAvailable, sendOtpEmail } from "./otp-email";
 
 export function googleEnabled() {
   return Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
@@ -79,6 +79,9 @@ function createAuth() {
         const result = schema.safeParse(ctx.body);
         if (!result.success) {
           throw new APIError("BAD_REQUEST", { message: "Periksa kembali isian formulir." });
+        }
+        if ((ctx.path === "/email-otp/send-verification-otp" || ctx.path === "/email-otp/request-password-reset") && !otpEmailAvailable()) {
+          throw new APIError("SERVICE_UNAVAILABLE", { message: "Pengiriman email OTP belum dikonfigurasi." });
         }
         return { context: { body: result.data } };
       }),
