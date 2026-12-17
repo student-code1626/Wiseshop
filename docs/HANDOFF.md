@@ -23,7 +23,7 @@ Terakhir diperbarui: 17 Des 2026 (sesi 1, setup proyek)
 Status: `TODO` · `IN_PROGRESS` · `BLOCKED` · `DONE`
 
 ## Tugas aktif
-**T0 — Setup proyek & tooling** sedang dikerjakan.
+**T1** siap dimulai dengan skema database dan migrasi.
 
 ## Keputusan terkunci
 - Multi-seller, satu akun bisa jadi penjual setelah disetujui admin.
@@ -34,7 +34,7 @@ Status: `TODO` · `IN_PROGRESS` · `BLOCKED` · `DONE`
 
 ## Pertanyaan terbuka untuk pemilik
 1. Konfirmasi hex Merah Scarlet (tangkapan layar tidak terbaca).
-2. `data/approved-catalog.json` masih DRAFT, perlu persetujuan sebelum T2.
+2. `data/approved-catalog.json` belum ada di repo. Katalog perlu disiapkan dan disetujui sebelum seed T2.
 3. Model OpenRouter yang dipakai (nama model) dan batas biaya.
 4. Midtrans sandbox: apakah sudah punya Server Key dan Client Key?
 
@@ -46,5 +46,5 @@ Tidak ada.
 
 - 2026-12-17 sesi 1: T00 selesai. Fondasi Next.js, tema, dependensi, konfigurasi lingkungan dan skrip tersedia. Lint, typecheck, build, dan pemeriksaan HTTP lokal lulus.
 
-## Cara menjalankan (diisi T0)
+## Cara menjalankan
 Dari root repo ini, jalankan `npm ci` lalu `npm run dev`. Buka `http://localhost:3000`. Salin `.env.example` ke `.env` saat mulai menyiapkan integrasi lokal.
