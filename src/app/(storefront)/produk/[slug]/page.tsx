@@ -15,6 +15,9 @@ import { wishlists } from "@/db/schema";
 import { getUser } from "@/lib/access";
 import { slugInput } from "@/lib/catalog-input";
 import { getProduct } from "@/server/products";
+import specifications from "../../../../../data/stitch-product-specifications.json";
+
+const stitchSpecifications: Record<string, string[][]> = specifications;
 
 async function WishlistControl({ slug, productId }: { slug: string; productId: number }) {
   const request = await headers();
@@ -31,6 +34,7 @@ async function Detail({ params }: PageProps<"/produk/[slug]">) {
   if (!parsed.success) notFound();
   const product = await getProduct(parsed.data);
   if (!product) notFound();
+  const stitch = stitchSpecifications[product.slug];
   return <div className="space-y-4 pt-4 pb-14 lg:pt-0 lg:pb-0">
     <Breadcrumb items={[{ label: "Beranda", href: "/" }, { label: product.category, href: "/kategori/" + product.categorySlug }, { label: product.name }]} />
     <ProductDetail product={product} />
@@ -54,9 +58,13 @@ async function Detail({ params }: PageProps<"/produk/[slug]">) {
     <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-start">
       <section className="min-w-0 space-y-3 rounded-card border border-border bg-card p-4">
         <h2 className="font-heading text-section font-bold">Spesifikasi</h2>
-        {product.specs.length ? <dl>{product.specs.map(({ key, label, value }) => <div key={key} className="grid grid-cols-2 gap-3 border-b border-border py-2 text-sm">
+        {stitch?.length ? <dl>{stitch.map(([label, value], index) => <div key={index} className="grid grid-cols-2 gap-3 border-b border-border py-2 text-sm">
           <dt className="text-muted-foreground wrap-anywhere">{label}</dt><dd className="text-right font-medium wrap-anywhere">{value}</dd>
-        </div>)}</dl> : <p className="text-sm text-muted-foreground">Spesifikasi belum tersedia.</p>}
+        </div>)}</dl> : null}
+        {product.specs.length ? <details open={!stitch}><summary className="cursor-pointer text-sm font-bold">Spesifikasi katalog</summary>
+          <dl>{product.specs.map(({ key, label, value }) => <div key={key} className="grid grid-cols-2 gap-3 border-b border-border py-2 text-sm">
+          <dt className="text-muted-foreground wrap-anywhere">{label}</dt><dd className="text-right font-medium wrap-anywhere">{value}</dd>
+        </div>)}</dl></details> : !stitch && <p className="text-sm text-muted-foreground">Spesifikasi belum tersedia.</p>}
         <h2 className="font-heading text-section font-bold">Deskripsi Produk</h2>
         <p className="text-sm whitespace-pre-line wrap-anywhere">{product.description}</p>
       </section>

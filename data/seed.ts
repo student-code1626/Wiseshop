@@ -9,6 +9,11 @@ import {
 import { demoCategories, demoPassword, demoStores, type loadDemoProducts } from "./demo-catalog.ts";
 
 const buyerId = "demo-user-buyer";
+const originalOutOfStock: Record<string, number> = {
+  "samsung-galaxy-tab-s10-fe": 203,
+  "filosofi-teras": 30,
+  "casio-g-shock-ga-700-1b": 258,
+};
 
 const demoUsers = [
   { id: buyerId, name: "Rina Pratama", email: "buyer@wiseshop.test", role: "buyer" },
@@ -136,8 +141,17 @@ export async function seedDemo(connection: Connection, catalog: Awaited<ReturnTy
       const sku = `DEMO-${entry.slug.toUpperCase()}`;
       await tx.insert(productVariants).values(variants.map((name, variantIndex) => ({
         productId: product.id, sku: `${sku}-${variantIndex + 1}`, name, price: entry.price,
-        stock: index % 17 === 16 ? 0 : 4 + (index * 13 + variantIndex * 7) % 84,
+        stock: 4 + (index * 13 + variantIndex * 7) % 84,
       }))).onDuplicateKeyUpdate({ set: { id: sql`${productVariants.id}` } });
+      const originalSoldCount = originalOutOfStock[entry.slug];
+      if (originalSoldCount !== undefined) {
+        await tx.update(productVariants).set({ stock: 4 }).where(and(
+          eq(productVariants.productId, product.id), eq(productVariants.stock, 0),
+          eq(productVariants.sku, sku + "-1"), eq(productVariants.isActive, true),
+          sql`exists (select 1 from ${products} where ${products.id} = ${product.id} and ${products.soldCount} = ${originalSoldCount})`,
+          sql`not exists (select 1 from ${orderItems} where ${orderItems.variantId} = ${productVariants.id})`,
+        ));
+      }
 
       const [variant] = await tx.select({
         id: productVariants.id, name: productVariants.name, price: productVariants.price,
@@ -178,6 +192,13 @@ export async function seedDemo(connection: Connection, catalog: Awaited<ReturnTy
     await tx.insert(vouchers).values([
       { ...voucherPeriod, code: "DEMOHEMAT", discountType: "percent", discountValue: 8, maximumDiscount: 40_000, minimumSubtotal: 250_000, usageLimit: 100 },
       { ...voucherPeriod, code: "DEMO-LAPTOP", storeId: laptopStore, discountType: "fixed", discountValue: 75_000, minimumSubtotal: 3_000_000, usageLimit: 30 },
+      { ...voucherPeriod, code: "ONGKIR25", benefit: "shipping", discountType: "percent", discountValue: 100, maximumDiscount: 25_000, minimumSubtotal: 100_000, usageLimit: 150 },
+      { ...voucherPeriod, code: "CASHBACK5", benefit: "cashback", discountType: "percent", discountValue: 5, maximumDiscount: 30_000, minimumSubtotal: 150_000, usageLimit: 150 },
+      { ...voucherPeriod, code: "HEMAT20", discountType: "fixed", discountValue: 20_000, minimumSubtotal: 200_000, usageLimit: 150 },
+      { ...voucherPeriod, code: "ONGKIRSILVER", benefit: "shipping", memberTier: 1, discountType: "percent", discountValue: 100, maximumDiscount: 40_000, minimumSubtotal: 150_000, usageLimit: 100 },
+      { ...voucherPeriod, code: "SILVER10", memberTier: 1, discountType: "percent", discountValue: 10, maximumDiscount: 60_000, minimumSubtotal: 250_000, usageLimit: 100 },
+      { ...voucherPeriod, code: "GOLDCASHBACK", benefit: "cashback", memberTier: 2, discountType: "percent", discountValue: 12, maximumDiscount: 100_000, minimumSubtotal: 300_000, usageLimit: 100 },
+      { ...voucherPeriod, code: "ONGKIRGOLD", benefit: "shipping", memberTier: 2, discountType: "percent", discountValue: 100, maximumDiscount: 75_000, minimumSubtotal: 100_000, usageLimit: 100 },
     ]).onDuplicateKeyUpdate({ set: { id: sql`${vouchers.id}` } });
     const [laptopVoucher] = await tx.select({ id: vouchers.id }).from(vouchers).where(eq(vouchers.code, "DEMO-LAPTOP"));
     const laptopVoucherId = requireId(laptopVoucher?.id, "DEMO-LAPTOP");

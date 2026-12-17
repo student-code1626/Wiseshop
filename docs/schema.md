@@ -12,6 +12,8 @@ Definisi tabel ada di [src/db/schema.ts](../src/db/schema.ts). Migrasi SQL dan m
 | `vouchers`, `shipping_rates` | Voucher terkait toko atau berlaku di platform. Tarif ongkir unik per pasangan kota dan kurir. |
 | `payments`, `orders` | Satu pembayaran per checkout. Pembayaran dapat mencakup beberapa pesanan, satu per toko. Pesanan menyimpan alamat dan nominal saat checkout. |
 | `order_items`, `shipments`, `reviews` | Pesanan memiliki beberapa item serta maksimal satu pengiriman. Satu ulasan per item pesanan. Item menyimpan nama dan harga saat checkout. |
+| `vouchers.benefit`, `vouchers.member_tier` | Voucher dapat memberi diskon belanja, potongan ongkir, atau cashback simulasi. Tingkat minimum diperiksa berdasarkan nilai barang dari pesanan dibayar. |
+| `orders.shipping_discount`, `orders.cashback` | Potongan dan cashback disimpan saat checkout. `shipping_fee` menyimpan ongkir setelah potongan. Cashback masuk ke ringkasan member setelah pembayaran tercatat. |
 | `wishlists`, `notifications` | Wishlist unik per user dan produk. Notifikasi dimiliki satu user. |
 | `ai_conversations`, `ai_messages` | Satu percakapan dimiliki satu user dan menyimpan beberapa pesan berurutan. |
 

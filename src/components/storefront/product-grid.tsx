@@ -6,6 +6,7 @@ import { Badge, buttonClass } from "@/components/ui/controls";
 import { Dialog } from "@/components/ui/dialog";
 import { EmptyState, Skeleton } from "@/components/ui/feedback";
 import { Icon } from "@/components/ui/icon";
+import { CarouselTrack } from "./carousel-track";
 
 const grid = "grid min-w-0 grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 lg:gap-4";
 const number = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 1 });
@@ -64,6 +65,15 @@ export function ProductCard({ product }: { product: ProductSummary }) {
 export function ProductGrid({ products, empty = "Belum ada produk" }: { products: ProductSummary[]; empty?: string }) {
   return products.length > 0 ? <div className={grid}>{products.map((product) => <ProductCard key={product.id} product={product} />)}</div>
     : <EmptyState title={empty} />;
+}
+
+export function ProductCarousel({ products, label, empty = "Belum ada produk" }: { products: ProductSummary[]; label: string; empty?: string }) {
+  return products.length ? <CarouselTrack label={label}>
+    {products.map((product) => <div key={product.id}
+      className="grid min-w-0 shrink-0 basis-[calc((100%_-_0.75rem)/2)] snap-start sm:basis-[calc((100%_-_1.5rem)/3)] md:basis-[calc((100%_-_2.25rem)/4)] xl:basis-[calc((100%_-_3rem)/5)]">
+      <ProductCard product={product} />
+    </div>)}
+  </CarouselTrack> : <EmptyState title={empty} />;
 }
 
 export function ProductGridSkeleton() {

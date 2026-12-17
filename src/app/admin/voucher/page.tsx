@@ -4,6 +4,7 @@ import { Button, Input, Select } from "@/components/ui/controls";
 import { getDb } from "@/db";
 import { vouchers } from "@/db/schema";
 import { requireRole } from "@/lib/access";
+import { memberTiers, offerLabel } from "@/lib/checkout-offers";
 import { saveVoucher } from "../actions";
 
 type Voucher = typeof vouchers.$inferSelect;
@@ -18,12 +19,18 @@ function VoucherForm({ voucher }: { voucher?: Voucher }) {
   return <form action={saveVoucher} className="grid gap-3 sm:grid-cols-2">
     {voucher && <input type="hidden" name="id" value={voucher.id} />}
     <label className="grid gap-1 text-sm">Kode <Input name="code" required maxLength={80} defaultValue={voucher?.code} /></label>
-    <label className="grid gap-1 text-sm">Jenis diskon <Select name="discountType" defaultValue={voucher?.discountType}>
+    <label className="grid gap-1 text-sm">Manfaat <Select name="benefit" defaultValue={voucher?.benefit ?? "discount"}>
+      <option value="discount">Diskon belanja</option><option value="shipping">Potongan ongkir</option><option value="cashback">Cashback simulasi</option>
+    </Select></label>
+    <label className="grid gap-1 text-sm">Level member minimum <Select name="memberTier" defaultValue={voucher?.memberTier ?? 0}>
+      {memberTiers.map(({ name }, level) => <option key={name} value={level}>{name}</option>)}
+    </Select></label>
+    <label className="grid gap-1 text-sm">Satuan nilai <Select name="discountType" defaultValue={voucher?.discountType}>
       <option value="fixed">Rupiah</option><option value="percent">Persen</option>
     </Select></label>
-    <label className="grid gap-1 text-sm">Nilai diskon <Input name="discountValue" type="number" required min={1} defaultValue={voucher?.discountValue} /></label>
+    <label className="grid gap-1 text-sm">Nilai manfaat <Input name="discountValue" type="number" required min={1} defaultValue={voucher?.discountValue} /></label>
     <label className="grid gap-1 text-sm">Minimal belanja <Input name="minimumSubtotal" type="number" required min={0} defaultValue={voucher?.minimumSubtotal ?? 0} /></label>
-    <label className="grid gap-1 text-sm">Diskon maksimal <Input name="maximumDiscount" type="number" min={0} defaultValue={voucher?.maximumDiscount ?? undefined} /></label>
+    <label className="grid gap-1 text-sm">Batas potongan atau cashback <Input name="maximumDiscount" type="number" min={0} defaultValue={voucher?.maximumDiscount ?? undefined} /></label>
     <label className="grid gap-1 text-sm">Kuota <Input name="usageLimit" type="number" min={0} defaultValue={voucher?.usageLimit ?? undefined} /></label>
     <label className="grid gap-1 text-sm">Mulai <Input name="startsAt" type="date" required defaultValue={voucher ? date.format(voucher.startsAt) : undefined} /></label>
     <label className="grid gap-1 text-sm">Kedaluwarsa (00.00 WIB) <Input name="endsAt" type="date" required defaultValue={voucher ? date.format(voucher.endsAt) : undefined} /></label>
@@ -43,7 +50,7 @@ async function VoucherList({ searchParams }: Props) {
       <h2 className="font-bold">Tambah Voucher</h2><VoucherForm />
     </section>
     {entries.map((voucher) => <details key={voucher.id} className="rounded-card border border-border bg-card p-4">
-      <summary className="cursor-pointer font-bold">{voucher.code} · {voucher.isActive ? "Aktif" : "Nonaktif"}</summary>
+      <summary className="cursor-pointer font-bold">{voucher.code} · {offerLabel(voucher)} · {voucher.isActive ? "Aktif" : "Nonaktif"}</summary>
       <div className="mt-3"><VoucherForm voucher={voucher} /></div>
     </details>)}
   </div>;

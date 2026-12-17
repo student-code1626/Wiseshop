@@ -93,6 +93,8 @@ const money = z.coerce.number().int().min(0).max(4_294_967_295);
 const optionalMoney = z.preprocess((value) => value === "" || value === null ? undefined : value, money.optional());
 const voucherInput = z.object({
   code: z.string().trim().toUpperCase().regex(/^[A-Z0-9-]{2,80}$/),
+  benefit: z.enum(["discount", "shipping", "cashback"]).default("discount"),
+  memberTier: z.coerce.number().int().min(0).max(2).default(0),
   discountType: z.enum(["fixed", "percent"]),
   discountValue: money.refine((value) => value > 0),
   minimumSubtotal: money,

@@ -22,3 +22,4 @@ Alur beli sampai lunas di sandbox berjalan; manipulasi harga dari klien tidak be
 - Pengujian MySQL lokal lulus untuk perubahan stok, harga dan ongkir hasil hitung server, checkout dua toko, pengiriman formulir serentak, serta callback status lunas berulang memakai respons gateway simulasi. Stok berkurang sekali.
 - Pembayaran sampai lunas di Midtrans Sandbox menunggu `MIDTRANS_SERVER_KEY` dan `MIDTRANS_CLIENT_KEY`. Status tugas mengikuti Definition of Done.
 - Preview localhost menyediakan pembayaran simulasi yang diaktifkan melalui `PAYMENT_DEMO_MODE=true`. Pesanan simulasi memakai referensi tersendiri dan jalur transaksi stok yang sama. Tarif demo mencakup Bogor.
+- Checkout menghitung kuantitas, ongkir, dan voucher di layar lalu menolak pembuatan pesanan jika ringkasan berbeda dari hitungan server. Voucher mencakup diskon barang, potongan ongkir, dan cashback simulasi yang masuk ke ringkasan member setelah pembayaran.

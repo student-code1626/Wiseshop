@@ -1,6 +1,6 @@
-import { and, asc, eq } from "drizzle-orm";
+import { and, asc, eq, sql } from "drizzle-orm";
 import { getDb } from "@/db";
-import { cartItems, carts, products, productVariants, stores } from "@/db/schema";
+import { cartItems, carts, productImages, products, productVariants, stores } from "@/db/schema";
 
 type Transaction = Parameters<Parameters<ReturnType<typeof getDb>["transaction"]>[0]>[0];
 
@@ -19,6 +19,8 @@ export function readCart(userId: string, db: ReturnType<typeof getDb> | Transact
     quantity: cartItems.quantity,
     name: products.name,
     slug: products.slug,
+    image: sql<string | null>`(select ${productImages.url} from ${productImages}
+      where ${productImages.productId} = ${products.id} order by ${productImages.position}, ${productImages.id} limit 1)`,
     storeId: stores.id,
     store: stores.name,
     city: stores.city,

@@ -1,4 +1,4 @@
-import { and, avg, desc, eq } from "drizzle-orm";
+import { and, avg, desc, eq, sum } from "drizzle-orm";
 import { getDb } from "@/db";
 import { orderItems, orders, payments, products, productVariants, reviews, shipments, stores } from "@/db/schema";
 
@@ -24,6 +24,17 @@ export async function getOrder(userId: string, id: number) {
 export function listOrderItems(orderId: number) {
   return getDb().select({ item: orderItems, review: reviews }).from(orderItems)
     .leftJoin(reviews, eq(reviews.orderItemId, orderItems.id)).where(eq(orderItems.orderId, orderId));
+}
+
+export async function paymentOrderTotals(paymentId: number) {
+  const [totals] = await getDb().select({
+    subtotal: sum(orders.subtotal), discount: sum(orders.discount), shipping: sum(orders.shippingFee),
+    shippingDiscount: sum(orders.shippingDiscount), cashback: sum(orders.cashback),
+  }).from(orders).where(eq(orders.paymentId, paymentId));
+  return {
+    subtotal: Number(totals.subtotal), discount: Number(totals.discount), shipping: Number(totals.shipping),
+    shippingDiscount: Number(totals.shippingDiscount), cashback: Number(totals.cashback),
+  };
 }
 
 export function reviewOrderItem(userId: string, orderId: number, itemId: number, rating: number, body: string) {

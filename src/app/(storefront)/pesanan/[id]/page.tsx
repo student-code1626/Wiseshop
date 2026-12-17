@@ -28,6 +28,8 @@ async function OrderContent({ params, searchParams }: Props) {
     <section className="grid gap-2 rounded-card border border-border bg-card p-4">
       <h2 className="font-heading text-section font-bold">{store}</h2>
       <p>{orderStatus[order.status]} · {formatRupiah(order.total)}</p>
+      {order.shippingDiscount > 0 && <p className="text-sm text-brand-dark">Potongan ongkir {formatRupiah(order.shippingDiscount)}</p>}
+      {order.cashback > 0 && payment.status === "paid" && <p className="text-sm text-brand-dark">Cashback diterima {formatRupiah(order.cashback)}</p>}
       {payment.status === "pending" && <Link href={`/pesanan/${order.id}/bayar`} className="font-bold text-brand-dark">Lanjutkan Pembayaran</Link>}
     </section>
     <section className="grid gap-2 rounded-card border border-border bg-card p-4">

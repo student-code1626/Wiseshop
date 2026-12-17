@@ -22,7 +22,7 @@ export default function CheckoutPage({ searchParams }: Props) {
 async function CheckoutContent({ searchParams }: Props) {
   const user = await requireUser();
   const [options, { status }] = await Promise.all([checkoutOptions(user.id), searchParams]);
-  const available = options.groups.length > 0 && options.groups.flat().every((line) => isAvailable(line) && line.quantity <= line.stock);
+  const available = options.groups.length > 0 && options.groups.flat().every((line) => isAvailable(line) && line.stock > 0);
   return <section className="mx-auto grid max-w-6xl gap-4 p-4 sm:p-6">
     <Link href="/keranjang" className="text-sm font-bold text-brand-dark">Kembali ke keranjang</Link>
     <h1 className="font-heading text-headline font-extrabold">Checkout</h1>

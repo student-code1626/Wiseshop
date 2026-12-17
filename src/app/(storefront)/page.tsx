@@ -5,13 +5,14 @@ import { Suspense, type ReactNode } from "react";
 import { redirect } from "next/navigation";
 import { CategoryGrid } from "@/components/storefront/category-grid";
 import { HomeHero } from "@/components/storefront/home-hero";
-import { ProductGrid, ProductGridSkeleton } from "@/components/storefront/product-grid";
+import { ProductCarousel, ProductGridSkeleton } from "@/components/storefront/product-grid";
 import { buttonClass } from "@/components/ui/controls";
 import { CopyCode } from "@/components/ui/copy-code";
 import { EmptyState, ErrorState } from "@/components/ui/feedback";
 import { Icon } from "@/components/ui/icon";
 
 import { formatRupiah } from "@/lib/utils";
+import { offerLabel } from "@/lib/checkout-offers";
 import { getHome } from "@/server/home";
 import { pageInput, searchTerm, slugInput } from "@/lib/catalog-input";
 
@@ -53,7 +54,7 @@ async function HomeContent({ searchParams }: PageProps<"/">) {
             <article key={voucher.id} className="flex min-w-0 flex-wrap items-center justify-between gap-2 rounded-card border border-dashed border-promo bg-card p-4">
               <div className="min-w-0 space-y-0.5">
                 <p className="text-xs font-bold text-promo">{voucher.code}</p>
-                <h3 className="text-sm font-semibold">Diskon {voucher.discountType === "fixed" ? formatRupiah(voucher.discountValue) : voucher.discountValue + "%"}</h3>
+                <h3 className="text-sm font-semibold">{offerLabel(voucher)}</h3>
                 <p className="text-xs text-muted-foreground">Min. {formatRupiah(voucher.minimumSubtotal)} · s/d {date.format(voucher.endsAt)}</p>
               </div>
               <CopyCode code={voucher.code} />
@@ -66,7 +67,7 @@ async function HomeContent({ searchParams }: PageProps<"/">) {
       <CategoryGrid categories={data.categoryList} />
     </Section>
     <Section id="untuk-kamu" title="Untuk Kamu" icon="auto_awesome" className="order-1 lg:order-3">
-      <ProductGrid products={data.featured} />
+      <ProductCarousel products={data.featured} label="Untuk Kamu" />
     </Section>
     <Section id="toko" title="Toko Terverifikasi Pilihan" className="order-5 lg:order-4">
       {data.verifiedStores.length > 0 ? <div className="grid gap-3 md:grid-cols-3 lg:gap-4">
@@ -80,10 +81,11 @@ async function HomeContent({ searchParams }: PageProps<"/">) {
       </div> : <EmptyState title="Belum ada toko terverifikasi" />}
     </Section>
     <Section id="flash-sale" title="Flash Sale" icon="local_fire_department" className="order-4 lg:order-5">
-      <ProductGrid products={data.discounts} empty="Belum ada produk diskon" />
+      <ProductCarousel products={data.discounts} label="Flash Sale" empty="Belum ada produk diskon" />
     </Section>
     <Section id="terbaru" title="Produk Terbaru" icon="new_releases" className="order-6">
-      <ProductGrid products={data.newest} />
+      <Link href="/cari" className="text-sm font-bold text-brand-dark">Lihat semua produk</Link>
+      <ProductCarousel products={data.newest} label="Produk Terbaru" />
     </Section>
     <section className="order-7 flex flex-wrap items-center justify-between gap-4 rounded-card border border-border bg-card p-6 shadow-card">
       <h2 className="font-heading text-section font-bold">Punya barang untuk dijual? Buka toko di WiseShop.</h2>

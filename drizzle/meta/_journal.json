@@ -15,6 +15,13 @@
       "when": 1797532218951,
       "tag": "0001_address-village",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1797534610400,
+      "tag": "0002_member-vouchers",
+      "breakpoints": true
     }
   ]
 }
