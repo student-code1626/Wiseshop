@@ -2,7 +2,7 @@
 
 > Agent: baca file ini di awal sesi dan **perbarui di akhir sesi**. Ini satu-satunya "ingatan" antar sesi, selain git.
 
-Terakhir diperbarui: 17 Des 2026 (sesi 6, layout dan responsivitas)
+Terakhir diperbarui: 17 Des 2026 (sesi 7, katalog)
 
 ## Status tugas
 
@@ -13,7 +13,7 @@ Terakhir diperbarui: 17 Des 2026 (sesi 6, layout dan responsivitas)
 | T2 | Data demo (seed) | DONE | t02-seed | t02-done |
 | T3 | Autentikasi & peran | IN_PROGRESS | t03-auth | |
 | T4 | Layout & komponen dasar | IN_PROGRESS | t04-layout | |
-| T5 | Katalog, pencarian, detail produk | TODO | t05-catalog | |
+| T5 | Katalog, pencarian, detail produk | IN_PROGRESS | t05-catalog | |
 | T6 | Keranjang, checkout, pembayaran, pesanan | TODO | t06-checkout | |
 | T7 | Dashboard penjual | TODO | t07-seller | |
 | T8 | Dashboard admin | TODO | t08-admin | |
@@ -26,6 +26,8 @@ Status: `TODO` · `IN_PROGRESS` · `BLOCKED` · `DONE`
 **T3** sudah memiliki alur autentikasi dan guard server di branch `t03-auth`. Uji callback Google dengan kredensial asli dan pemeriksaan visual lima lebar masih terbuka.
 
 **T4** berjalan paralel di `t04-layout` dengan basis kode T3. Pemilik menetapkan Stitch sebagai acuan visual dan mempertahankan basis 1440 px untuk beranda, penjual, dan admin.
+
+**T5** berjalan di `t05-catalog` dengan basis layout T4, sesuai arahan pemilik untuk melanjutkan tahap berikutnya.
 
 ## Keputusan terkunci
 - Multi-seller, satu akun bisa jadi penjual setelah disetujui admin.
@@ -62,6 +64,8 @@ Status: `TODO` · `IN_PROGRESS` · `BLOCKED` · `DONE`
 - 2026-12-17 sesi 5: Better Auth terhubung ke Drizzle MySQL. Uji untuk tiga peran, akses langsung lintas peran, pembatasan permintaan, verifikasi OTP, reset kata sandi, dan revokasi sesi lulus.
 
 - 2026-12-17 sesi 6: Beranda berbasis MySQL, layout penjual dan admin, responsivitas autentikasi, komponen bersama, dan tampilan 404/error ditambahkan di `t04-layout`.
+
+- 2026-12-17 sesi 7: T05 menambahkan pencarian, kategori, detail produk, toko, banding, dan wishlist. Kueri acuan MySQL, interaksi Chromium, serta pengukuran overflow enam halaman lulus. Rangkaian screenshot desktop belum lengkap dan T05 masih berada di atas branch T04.
 
 ## Cara menjalankan
 Dari root repo ini, jalankan `npm ci` lalu `npm run dev`. Buka `http://localhost:3000`. Salin `.env.example` ke `.env` saat mulai menyiapkan integrasi lokal.
