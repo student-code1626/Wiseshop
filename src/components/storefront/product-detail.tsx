@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { addCartItem } from "@/app/(storefront)/cart-actions";
 import { Badge, Button, Select } from "@/components/ui/controls";
 import { Icon } from "@/components/ui/icon";
 import { formatRupiah } from "@/lib/utils";
@@ -50,11 +51,12 @@ export function ProductDetail({ product }: { product: Product }) {
         </label>
         <p className="text-sm" aria-live="polite">{variant?.stock ? "Stok " + variant.stock + " buah" : "Stok habis"}</p>
         <p className="border-t border-border pt-3 text-sm">Dikirim dari <strong>{product.city}</strong></p>
-        <div className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-20 grid grid-cols-2 gap-2 border-t border-border bg-card p-2 lg:static lg:flex lg:flex-wrap lg:border-0 lg:p-0">
-          <Button variant="outline" disabled title="Keranjang tersedia pada tahap checkout">+ Keranjang</Button>
-          <Button disabled title="Pembelian tersedia pada tahap checkout">Beli Sekarang</Button>
-        </div>
-        <p className="text-xs text-muted-foreground">Pemesanan tersedia setelah fitur checkout aktif.</p>
+        <form action={addCartItem} className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-20 grid grid-cols-2 gap-2 border-t border-border bg-card p-2 lg:static lg:flex lg:flex-wrap lg:border-0 lg:p-0">
+          <input name="slug" type="hidden" value={product.slug} />
+          <input name="variantId" type="hidden" value={variant?.id ?? ""} />
+          <Button type="submit" name="intent" value="add" variant="outline" disabled={!variant?.stock}>+ Keranjang</Button>
+          <Button type="submit" name="intent" value="buy" disabled={!variant?.stock}>Beli Sekarang</Button>
+        </form>
       </div>
     </div>
   </>;

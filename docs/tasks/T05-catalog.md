@@ -1,6 +1,6 @@
 # T5 — Katalog, pencarian, detail produk
 
-Status: IN_PROGRESS · Branch: `t05-catalog` · Dependensi: T2, T4
+Status: DONE · Branch: `t05-catalog` · Dependensi: T2, T4
 
 ## Checklist
 - [x] `/kategori/[slug]` dan `/cari`: filter harga, rating, lokasi, spesifikasi dinamis, sort, pagination, dan state kosong.
@@ -21,7 +21,7 @@ Filter menghasilkan hasil benar terhadap data seed; detail produk lengkap; mobil
 - Penambahan dan penghapusan wishlist memeriksa sesi dan kepemilikan di server. Tombol Keranjang dan Beli Sekarang menunggu integrasi T06.
 - Branch memakai basis `t04-layout`. Penggabungan ke `main` mengikuti integrasi T03 dan T04.
 - Lint, typecheck, dan build lulus. Filter gabungan laptop menghasilkan tiga produk dalam urutan yang sama dengan kueri pembanding MySQL. Autocomplete, pilihan varian, serta simpan dan hapus wishlist lulus di Chromium.
-- Enam layar katalog lulus pengukuran overflow dan skala font dari 360 hingga 3840 px. Screenshot mobile tersedia untuk enam layar. Pengambilan rangkaian screenshot desktop terhenti di Chromium. Kesamaan visual piksel dengan ekspor Stitch masih belum terverifikasi.
+- Edge Headless mengambil 60 screenshot untuk enam layar pada 10 lebar dari 360 hingga 3840 px. Semua pengukuran overflow, skala font, dan tabel lulus. Tinjauan visual pada 390 dan 1440 px menunjukkan konten dan kontrol utama terbaca serta tabel banding dapat digulir di perangkat sempit. Ekspor Stitch menjadi acuan tata letak. Kesamaan piksel belum diukur.
 
 ## Cara uji
 

@@ -1,0 +1,78 @@
+import { and, asc, eq } from "drizzle-orm";
+import { getDb } from "@/db";
+import { cartItems, carts, products, productVariants, stores } from "@/db/schema";
+
+type Transaction = Parameters<Parameters<ReturnType<typeof getDb>["transaction"]>[0]>[0];
+
+export async function lockCart(tx: Transaction, userId: string) {
+  await tx.insert(carts).values({ userId }).onDuplicateKeyUpdate({ set: { userId } });
+  const [cart] = await tx.select({ id: carts.id }).from(carts).where(eq(carts.userId, userId)).for("update");
+  return cart.id;
+}
+
+export function readCart(userId: string, db: ReturnType<typeof getDb> | Transaction = getDb()) {
+  return db.select({
+    variantId: productVariants.id,
+    variant: productVariants.name,
+    stock: productVariants.stock,
+    price: productVariants.price,
+    quantity: cartItems.quantity,
+    name: products.name,
+    slug: products.slug,
+    storeId: stores.id,
+    store: stores.name,
+    city: stores.city,
+    variantActive: productVariants.isActive,
+    productStatus: products.status,
+    storeStatus: stores.status,
+  }).from(carts)
+    .innerJoin(cartItems, eq(cartItems.cartId, carts.id))
+    .innerJoin(productVariants, eq(productVariants.id, cartItems.variantId))
+    .innerJoin(products, eq(products.id, productVariants.productId))
+    .innerJoin(stores, eq(stores.id, products.storeId))
+    .where(eq(carts.userId, userId))
+    .orderBy(asc(stores.name), asc(products.name), asc(productVariants.id));
+}
+
+export type CartLine = Awaited<ReturnType<typeof readCart>>[number];
+
+export function isAvailable(line: Pick<CartLine, "variantActive" | "productStatus" | "storeStatus">) {
+  return line.variantActive && line.productStatus === "active" && line.storeStatus === "approved";
+}
+
+export function groupCart(lines: CartLine[]) {
+  const groups = new Map<number, CartLine[]>();
+  for (const line of lines) {
+    const group = groups.get(line.storeId);
+    if (group) group.push(line);
+    else groups.set(line.storeId, [line]);
+  }
+  return [...groups.values()];
+}
+
+export function changeCart(userId: string, variantId: number, quantity: number, mode: "add" | "set" | "remove") {
+  return getDb().transaction(async (tx) => {
+    const cartId = await lockCart(tx, userId);
+    const key = and(eq(cartItems.cartId, cartId), eq(cartItems.variantId, variantId));
+    if (mode === "remove") {
+      await tx.delete(cartItems).where(key);
+      return true;
+    }
+    const [variant] = await tx.select({
+      stock: productVariants.stock,
+      variantActive: productVariants.isActive,
+      productStatus: products.status,
+      storeStatus: stores.status,
+    }).from(productVariants)
+      .innerJoin(products, eq(products.id, productVariants.productId))
+      .innerJoin(stores, eq(stores.id, products.storeId))
+      .where(eq(productVariants.id, variantId)).for("update");
+    const [previous] = await tx.select({ quantity: cartItems.quantity }).from(cartItems).where(key);
+    const next = mode === "add" ? quantity + (previous?.quantity ?? 0) : quantity;
+    if (!variant || !isAvailable(variant) || next > variant.stock || next > 99) return false;
+    if (mode === "set" && !previous) return false;
+    await tx.insert(cartItems).values({ cartId, variantId, quantity: next })
+      .onDuplicateKeyUpdate({ set: { quantity: next } });
+    return true;
+  });
+}

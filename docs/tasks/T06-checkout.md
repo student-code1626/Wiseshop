@@ -1,19 +1,23 @@
 # T6 — Keranjang, checkout, pembayaran, pesanan
 
-Status: TODO · Branch: `t06-checkout` · Dependensi: T3, T5
+Status: IN_PROGRESS · Branch: `t06-checkout` · Dependensi: T3, T5
 
 ## Checklist
-- [ ] Keranjang per toko, ubah jumlah, hapus, validasi stok di server.
-- [ ] Voucher (platform dan toko), validasi aturan.
-- [ ] Alamat pengiriman (CRUD) dan pilihan kurir dengan ongkir dari tabel tarif simulasi.
-- [ ] Checkout membuat satu `order` per toko; harga dihitung ulang di server (jangan percaya klien).
-- [ ] Midtrans Snap sandbox: buat transaksi, halaman bayar, webhook notifikasi dengan verifikasi signature, halaman status `/pesanan/[id]/bayar`.
-- [ ] Stok dikurangi saat pembayaran sukses; batalkan otomatis bila kedaluwarsa.
-- [ ] `/pesanan` dan `/pesanan/[id]`: status, lacak simulasi, konfirmasi diterima, ulasan.
-- [ ] Notifikasi dalam aplikasi untuk perubahan status.
+- [x] Keranjang per toko, ubah jumlah, hapus, validasi stok di server.
+- [x] Voucher (platform dan toko), validasi aturan.
+- [x] Alamat pengiriman (CRUD) dan pilihan kurir dengan ongkir dari tabel tarif simulasi.
+- [x] Checkout membuat satu `order` per toko; harga dihitung ulang di server (jangan percaya klien).
+- [x] Midtrans Snap sandbox: buat transaksi, halaman bayar, webhook notifikasi dengan verifikasi signature, halaman status `/pesanan/[id]/bayar`.
+- [x] Stok dikurangi saat pembayaran sukses; batalkan otomatis bila kedaluwarsa.
+- [x] `/pesanan` dan `/pesanan/[id]`: status, lacak simulasi, konfirmasi diterima, ulasan.
+- [x] Notifikasi dalam aplikasi untuk perubahan status.
 
 ## Definition of Done
 Alur beli sampai lunas di sandbox berjalan; manipulasi harga dari klien tidak berpengaruh; stok konsisten.
 
 ## Catatan serah terima
-(diisi agent)
+- Checkout menyimpan satu pembayaran untuk seluruh keranjang dan satu pesanan per toko. Pilihan kurir memakai tarif per asal dan tujuan. Seed mengisi tarif simulasi untuk kota demo.
+- Satu kode voucher dapat dipakai per toko sesuai relasi `orders.voucher_id`. Voucher platform atau toko diperiksa terhadap waktu, subtotal, batas diskon, dan kuota. Pesanan pending menahan stok sampai status pembayaran diketahui.
+- Webhook `POST /api/pembayaran/midtrans` memeriksa tanda tangan dan membaca status langsung dari Midtrans. Pemeriksaan kedaluwarsa berjalan saat server Node aktif. Halaman pembayaran menyediakan pemeriksaan status untuk demo lokal. Pengujian webhook secara langsung memerlukan URL HTTPS yang bisa dijangkau Midtrans.
+- Pengujian MySQL lokal lulus untuk perubahan stok, harga dan ongkir hasil hitung server, checkout dua toko, pengiriman formulir serentak, serta callback status lunas berulang memakai respons gateway simulasi. Stok berkurang sekali.
+- Pembayaran sampai lunas di Midtrans Sandbox menunggu `MIDTRANS_SERVER_KEY` dan `MIDTRANS_CLIENT_KEY`. Status tugas mengikuti Definition of Done.

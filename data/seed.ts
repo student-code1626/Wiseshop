@@ -4,7 +4,7 @@ import { drizzle } from "drizzle-orm/mysql2";
 import type { Connection } from "mysql2/promise";
 import {
   account, addresses, categories, orderItems, orders, payments, productImages,
-  productSpecs, productVariants, products, reviews, shipments, stores, user, vouchers, wishlists,
+  productSpecs, productVariants, products, reviews, shipments, shippingRates, stores, user, vouchers, wishlists,
 } from "../src/db/schema.ts";
 import { demoCategories, demoPassword, demoStores, type loadDemoProducts } from "./demo-catalog.ts";
 
@@ -156,6 +156,15 @@ export async function seedDemo(connection: Connection, catalog: Awaited<ReturnTy
     if (!address) {
       await tx.insert(addresses).values({ ...shippingAddress, userId: buyerId, label: "Rumah", isDefault: true });
     }
+
+    const cities = [...new Set([shippingAddress.city, ...demoStores.map(({ city }) => city)])];
+    await tx.insert(shippingRates).values(cities.flatMap((originCity) => cities.flatMap((destinationCity) => {
+      const regular = originCity === destinationCity ? 9_000 : 18_000;
+      return [
+        { originCity, destinationCity, courier: "Reguler (simulasi)", fee: regular },
+        { originCity, destinationCity, courier: "Kilat (simulasi)", fee: regular + 8_000 },
+      ];
+    }))).onDuplicateKeyUpdate({ set: { id: sql`${shippingRates.id}` } });
 
     const laptopStore = requireId(storeIds.get("ruang-komputasi"), "ruang-komputasi");
     const voucherPeriod = { startsAt: new Date("2026-01-01T00:00:00Z"), endsAt: new Date("2031-01-01T00:00:00Z") };

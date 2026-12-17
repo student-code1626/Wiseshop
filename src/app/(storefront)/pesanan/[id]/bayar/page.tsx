@@ -1,0 +1,48 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { Button } from "@/components/ui/controls";
+import { PaymentButton } from "@/components/storefront/payment-button";
+import { requireUser } from "@/lib/access";
+import { checkoutId } from "@/lib/checkout-input";
+import { formatRupiah } from "@/lib/utils";
+import { getOrder } from "@/server/orders";
+import { refreshPayment } from "../../actions";
+
+type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ status?: string }> };
+const labels = {
+  pending: "Menunggu Pembayaran", paid: "Pembayaran Berhasil", failed: "Pembayaran Gagal",
+  expired: "Pembayaran Kedaluwarsa", cancelled: "Pembayaran Dibatalkan",
+};
+
+export default function PaymentPage(props: Props) {
+  return <Suspense fallback={<p className="p-4" role="status">Memuat pembayaran…</p>}><PaymentContent {...props} /></Suspense>;
+}
+
+async function PaymentContent({ params, searchParams }: Props) {
+  const [user, { id }, { status }] = await Promise.all([requireUser(), params, searchParams]);
+  const parsed = checkoutId.safeParse(id);
+  if (!parsed.success) notFound();
+  const result = await getOrder(user.id, parsed.data);
+  if (!result) notFound();
+  const { order, payment } = result;
+  const refresh = refreshPayment.bind(null, order.id);
+  const clientKey = process.env.MIDTRANS_CLIENT_KEY;
+  return <section className="mx-auto grid max-w-xl gap-4 p-4 sm:p-6">
+    <h1 className="font-heading text-headline font-extrabold">{labels[payment.status]}</h1>
+    <div className="grid gap-3 rounded-card border border-border bg-card p-4">
+      <p>Referensi <span className="break-all">{payment.reference}</span></p>
+      <p>Total pembayaran <strong>{formatRupiah(payment.amount)}</strong></p>
+      {payment.status === "pending" && <>
+        {payment.expiresAt && <p>Batas pembayaran {new Intl.DateTimeFormat("id-ID", {
+          dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Jakarta",
+        }).format(payment.expiresAt)} WIB</p>}
+        {clientKey && process.env.MIDTRANS_SERVER_KEY ? <PaymentButton orderId={order.id} clientKey={clientKey} />
+          : <p>Pembayaran Sandbox belum terhubung.</p>}
+        <form action={refresh}><Button type="submit" variant="outline">Periksa Status</Button></form>
+      </>}
+      {status === "gagal" && <p role="alert" className="text-promo">Status pembayaran belum dapat diperiksa. Coba lagi.</p>}
+      <Link href={`/pesanan/${order.id}`} className="font-bold text-brand-dark">Lihat Detail Pesanan</Link>
+    </div>
+  </section>;
+}

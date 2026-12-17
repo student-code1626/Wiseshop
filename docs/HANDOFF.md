@@ -2,7 +2,7 @@
 
 > Agent: baca file ini di awal sesi dan **perbarui di akhir sesi**. Ini satu-satunya "ingatan" antar sesi, selain git.
 
-Terakhir diperbarui: 17 Des 2026 (sesi 7, katalog)
+Terakhir diperbarui: 17 Des 2026 (sesi 8, audit katalog dan checkout)
 
 ## Status tugas
 
@@ -13,8 +13,8 @@ Terakhir diperbarui: 17 Des 2026 (sesi 7, katalog)
 | T2 | Data demo (seed) | DONE | t02-seed | t02-done |
 | T3 | Autentikasi & peran | IN_PROGRESS | t03-auth | |
 | T4 | Layout & komponen dasar | IN_PROGRESS | t04-layout | |
-| T5 | Katalog, pencarian, detail produk | IN_PROGRESS | t05-catalog | |
-| T6 | Keranjang, checkout, pembayaran, pesanan | TODO | t06-checkout | |
+| T5 | Katalog, pencarian, detail produk | DONE | t05-catalog | |
+| T6 | Keranjang, checkout, pembayaran, pesanan | IN_PROGRESS | t06-checkout | |
 | T7 | Dashboard penjual | TODO | t07-seller | |
 | T8 | Dashboard admin | TODO | t08-admin | |
 | T9 | WiseAI | TODO | t09-wiseai | |
@@ -27,7 +27,9 @@ Status: `TODO` · `IN_PROGRESS` · `BLOCKED` · `DONE`
 
 **T4** berjalan paralel di `t04-layout` dengan basis kode T3. Pemilik menetapkan Stitch sebagai acuan visual dan mempertahankan basis 1440 px untuk beranda, penjual, dan admin.
 
-**T5** berjalan di `t05-catalog` dengan basis layout T4, sesuai arahan pemilik untuk melanjutkan tahap berikutnya.
+**T5** memenuhi Definition of Done di atas layout T4. Catatan audit lanjutan berada di branch `t06-checkout`. Penggabungan ke `main` menunggu integrasi T03 dan T04.
+
+**T6** dimulai di `t06-checkout` dengan basis kode T5. Verifikasi integrasi sebelumnya tetap mengikuti catatan T03–T05.
 
 ## Keputusan terkunci
 - Multi-seller, satu akun bisa jadi penjual setelah disetujui admin.
@@ -49,6 +51,7 @@ Status: `TODO` · `IN_PROGRESS` · `BLOCKED` · `DONE`
 
 - Callback sukses Google memerlukan `GOOGLE_CLIENT_ID` dan `GOOGLE_CLIENT_SECRET` pada lingkungan demo lokal.
 - Perbedaan terhadap Stitch yang memerlukan data atau fitur tambahan dicatat di T04. Status T03 tetap mengikuti catatan tugasnya.
+- Verifikasi pembayaran T06 memerlukan Midtrans Sandbox. Pengujian MySQL memakai respons gateway simulasi.
 
 ## Log sesi
 - 2026-12-17 sesi 0: dokumen perencanaan dibuat (AGENTS, PRD, DESIGN, HANDOFF, tugas T0-T10). Belum ada kode.
@@ -66,6 +69,9 @@ Status: `TODO` · `IN_PROGRESS` · `BLOCKED` · `DONE`
 - 2026-12-17 sesi 6: Beranda berbasis MySQL, layout penjual dan admin, responsivitas autentikasi, komponen bersama, dan tampilan 404/error ditambahkan di `t04-layout`.
 
 - 2026-12-17 sesi 7: T05 menambahkan pencarian, kategori, detail produk, toko, banding, dan wishlist. Kueri acuan MySQL, interaksi Chromium, serta pengukuran overflow enam halaman lulus. Rangkaian screenshot desktop belum lengkap dan T05 masih berada di atas branch T04.
+
+- 2026-12-17 sesi 8: Lint, typecheck, build, pengukuran responsif 60 kombinasi, serta interaksi browser T05 lulus. Edge Headless menyelesaikan tangkapan mobile dan desktop yang sebelumnya terhenti.
+- 2026-12-17 sesi 8: T06 menambahkan keranjang, alamat, checkout per toko, pembayaran, daftar pesanan, ulasan, dan notifikasi. Pengujian checkout dan callback status simulasi lulus. Integrasi Sandbox masih menunggu konfigurasi.
 
 ## Cara menjalankan
 Dari root repo ini, jalankan `npm ci` lalu `npm run dev`. Buka `http://localhost:3000`. Salin `.env.example` ke `.env` saat mulai menyiapkan integrasi lokal.
