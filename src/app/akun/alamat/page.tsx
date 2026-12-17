@@ -8,7 +8,7 @@ import { requireUser } from "@/lib/access";
 import { removeAddress, saveAddress } from "./actions";
 
 type Address = typeof addresses.$inferSelect;
-type Props = { searchParams: Promise<{ status?: string }> };
+type Props = { searchParams: Promise<{ status?: string; lanjut?: string }> };
 
 const fields = [
   { name: "label", label: "Label alamat", max: 80 },
@@ -21,9 +21,10 @@ const fields = [
   { name: "streetAddress", label: "Alamat lengkap", max: 500 },
 ] as const;
 
-function AddressForm({ address }: { address?: Address }) {
+function AddressForm({ address, checkout }: { address?: Address; checkout: boolean }) {
   return <form action={saveAddress} className="grid gap-3 sm:grid-cols-2">
     {address && <input type="hidden" name="id" value={address.id} />}
+    {checkout && <input type="hidden" name="lanjut" value="checkout" />}
     {fields.map((field) => <label key={field.name} className="grid gap-1 text-sm">
       {field.label}
       <Input name={field.name} maxLength={field.max} required defaultValue={address?.[field.name]}
@@ -61,7 +62,7 @@ async function AddressesContent({ searchParams }: Props) {
     {entries.map((address) => <details key={address.id} className="rounded-card border border-border bg-card p-4">
       <summary className="cursor-pointer font-bold">{address.label}{address.isDefault ? " · Utama" : ""}</summary>
       <div className="mt-3 grid gap-3">
-        <AddressForm address={address} />
+        <AddressForm address={address} checkout={params.lanjut === "checkout"} />
         <form action={removeAddress}>
           <input type="hidden" name="id" value={address.id} />
           <Button type="submit" variant="outline">Hapus Alamat</Button>
@@ -70,7 +71,7 @@ async function AddressesContent({ searchParams }: Props) {
     </details>)}
     <section className="grid gap-3 rounded-card border border-border bg-card p-4">
       <h2 className="font-heading text-section font-bold">Tambah Alamat</h2>
-      <AddressForm />
+      <AddressForm checkout={params.lanjut === "checkout"} />
     </section>
   </main>;
 }

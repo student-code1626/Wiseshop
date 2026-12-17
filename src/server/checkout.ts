@@ -5,6 +5,8 @@ import {
   addresses, cartItems, notifications, orderItems, orders, payments, productVariants, shipments, shippingRates, vouchers,
 } from "@/db/schema";
 import { groupCart, isAvailable, lockCart, readCart } from "./cart";
+import { shippingCity } from "@/lib/shipping-city";
+import { demoPaymentPrefix } from "./payment-mode";
 
 export class CheckoutError extends Error {}
 
@@ -14,16 +16,17 @@ export async function checkoutOptions(userId: string) {
     readCart(userId),
     db.select().from(addresses).where(eq(addresses.userId, userId)).orderBy(addresses.id),
   ]);
-  const rates = basket.length && savedAddresses.length ? await db.select().from(shippingRates).where(and(
+  const destinations = new Set(savedAddresses.map((address) => shippingCity(address.city)));
+  const rates = basket.length && destinations.size ? await db.select().from(shippingRates).where(
     inArray(shippingRates.originCity, [...new Set(basket.map((line) => line.city))]),
-    inArray(shippingRates.destinationCity, [...new Set(savedAddresses.map((address) => address.city))]),
-  )).orderBy(shippingRates.fee) : [];
-  return { groups: groupCart(basket), addresses: savedAddresses, rates };
+  ).orderBy(shippingRates.fee) : [];
+  return { groups: groupCart(basket), addresses: savedAddresses,
+    rates: rates.filter((rate) => destinations.has(shippingCity(rate.destinationCity))) };
 }
 
 type ShopSelection = { rateId: number; voucherCode: string };
 
-export function placeOrder(userId: string, addressId: number, selection: Map<number, ShopSelection>) {
+export function placeOrder(userId: string, addressId: number, selection: Map<number, ShopSelection>, mode: "midtrans" | "demo" = "midtrans") {
   return getDb().transaction(async (tx) => {
     const cartId = await lockCart(tx, userId);
     const lines = await readCart(userId, tx);
@@ -62,7 +65,8 @@ export function placeOrder(userId: string, addressId: number, selection: Map<num
       const { storeId, city } = group[0];
       const choice = selection.get(storeId)!;
       const rate = rates.find((entry) => entry.id === choice.rateId
-        && entry.originCity === city && entry.destinationCity === address.city);
+        && shippingCity(entry.originCity) === shippingCity(city)
+        && shippingCity(entry.destinationCity) === shippingCity(address.city));
       if (!rate) throw new CheckoutError("Tarif kurir tidak tersedia untuk alamat ini.");
       const subtotal = group.reduce((total, line) => total + line.quantity * line.price, 0);
       let discount = 0;
@@ -94,7 +98,8 @@ export function placeOrder(userId: string, addressId: number, selection: Map<num
       throw new CheckoutError("Total pesanan berada di luar batas pembayaran.");
     }
     const [payment] = await tx.insert(payments).values({
-      userId, reference: randomUUID(), amount, expiresAt: new Date(now.getTime() + 60 * 60 * 1000),
+      userId, reference: (mode === "demo" ? demoPaymentPrefix : "") + randomUUID(), amount,
+      expiresAt: new Date(now.getTime() + 60 * 60 * 1000),
     }).$returningId();
     const shippingAddress = {
       recipient: address.recipient, phone: address.phone, province: address.province, city: address.city,

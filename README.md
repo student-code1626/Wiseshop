@@ -39,6 +39,10 @@ Untuk mengaktifkan Google, isi `GOOGLE_CLIENT_ID` dan `GOOGLE_CLIENT_SECRET` dar
 
 Lihat [skema dan setup database](docs/schema.md) untuk langkah migrasi dan reset.
 
+## Pembayaran demo lokal
+
+Untuk mencoba checkout lokal tanpa kredensial Midtrans, isi `PAYMENT_DEMO_MODE=true` dan gunakan `BETTER_AUTH_URL` dengan host localhost. Mulai ulang server, buat pesanan, lalu klik **Bayar dengan Simulasi**. Pengisian kedua kunci Midtrans mengarahkan pesanan baru ke Sandbox. Jalankan `npm run db:seed` untuk menambahkan tarif demo, termasuk tujuan Bogor.
+
 ## Akun demo
 
 Setelah seed, gunakan pilihan **Masuk dengan kata sandi** di `/masuk` untuk menguji akun berikut.

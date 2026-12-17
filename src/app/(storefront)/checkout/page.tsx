@@ -4,6 +4,7 @@ import { CheckoutForm } from "@/components/storefront/checkout-form";
 import { requireUser } from "@/lib/access";
 import { isAvailable } from "@/server/cart";
 import { checkoutOptions } from "@/server/checkout";
+import { paymentMode } from "@/server/payment-mode";
 
 type Props = { searchParams: Promise<{ status?: string }> };
 const messages: Record<string, string> = {
@@ -26,6 +27,6 @@ async function CheckoutContent({ searchParams }: Props) {
     <Link href="/keranjang" className="text-sm font-bold text-brand-dark">Kembali ke keranjang</Link>
     <h1 className="font-heading text-headline font-extrabold">Checkout</h1>
     {status && <p role="alert" className="text-promo">{Object.hasOwn(messages, status) ? messages[status] : status}</p>}
-    {available ? <CheckoutForm {...options} /> : <p>Keranjang kosong atau stok barang berubah.</p>}
+    {available ? <CheckoutForm {...options} mode={paymentMode()} /> : <p>Keranjang kosong atau stok barang berubah.</p>}
   </section>;
 }

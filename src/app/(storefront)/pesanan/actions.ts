@@ -8,7 +8,23 @@ import { notifications, orders, shipments } from "@/db/schema";
 import { requireUser } from "@/lib/access";
 import { checkoutId } from "@/lib/checkout-input";
 import { getOrder, reviewOrderItem } from "@/server/orders";
-import { createSnapToken, syncPayment } from "@/server/payment";
+import { completeDemoPayment, createSnapToken, syncPayment } from "@/server/payment";
+import { demoPaymentsEnabled, isDemoPayment } from "@/server/payment-mode";
+
+export async function payDemoOrder(orderId: number) {
+  const user = await requireUser();
+  const parsed = checkoutId.safeParse(orderId);
+  if (!parsed.success || !demoPaymentsEnabled()) notFound();
+  const order = await getOrder(user.id, parsed.data);
+  if (!order || !isDemoPayment(order.payment.reference)) notFound();
+  const path = `/pesanan/${order.order.id}/bayar`;
+  try {
+    await completeDemoPayment(order.payment);
+  } catch {
+    redirect(path + "?status=gagal-demo");
+  }
+  redirect(path);
+}
 
 export async function startPayment(orderId: number) {
   const user = await requireUser();

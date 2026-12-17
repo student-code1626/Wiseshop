@@ -3,6 +3,7 @@ import { and, asc, eq, gt, inArray, isNotNull, lte, sql } from "drizzle-orm";
 import { z } from "zod";
 import { getDb } from "@/db";
 import { notifications, orderItems, orders, payments, products, productVariants } from "@/db/schema";
+import { demoPaymentsEnabled, isDemoPayment } from "./payment-mode";
 
 const snap = "https://app.sandbox.midtrans.com";
 const core = "https://api.sandbox.midtrans.com";
@@ -45,7 +46,7 @@ export function createSnapToken(paymentId: number, userId: string) {
   return getDb().transaction(async (tx) => {
     const [payment] = await tx.select().from(payments)
       .where(and(eq(payments.id, paymentId), eq(payments.userId, userId))).for("update");
-    if (!payment || payment.status !== "pending" || !payment.expiresAt) return null;
+    if (!payment || isDemoPayment(payment.reference) || payment.status !== "pending" || !payment.expiresAt) return null;
     const remaining = Math.floor((payment.expiresAt.getTime() - Date.now()) / 60_000);
     if (remaining <= 0) return null;
     if (payment.snapToken) return payment.snapToken;
@@ -68,6 +69,10 @@ export async function syncPayment(reference: string) {
   const [knownPayment] = await getDb().select().from(payments).where(eq(payments.reference, reference));
   if (!knownPayment || knownPayment.status !== "pending") return;
   const expired = knownPayment.expiresAt && knownPayment.expiresAt.getTime() <= Date.now();
+  if (isDemoPayment(reference)) {
+    if (expired) await applyPaymentStatus(reference, knownPayment.amount, "expired");
+    return;
+  }
   const response = await gateway(endpoint + "/status");
   const raw: unknown = await response.json();
   const code = z.object({ status_code: z.string() }).safeParse(raw);
@@ -102,11 +107,18 @@ function applyGatewayStatus(reference: string, status: z.infer<typeof transactio
   if (Object.hasOwn(terminal, status.transaction_status)) return applyPaymentStatus(reference, amount, terminal[status.transaction_status]);
 }
 
-function applyPaymentStatus(reference: string, amount: number, status: "paid" | "expired" | "failed" | "cancelled") {
+export function completeDemoPayment(payment: Pick<typeof payments.$inferSelect, "reference" | "amount">) {
+  if (!demoPaymentsEnabled() || !isDemoPayment(payment.reference)) throw new Error("Demo payment unavailable.");
+  return applyPaymentStatus(payment.reference, payment.amount, "paid");
+}
+
+function applyPaymentStatus(reference: string, amount: number, requestedStatus: "paid" | "expired" | "failed" | "cancelled") {
   return getDb().transaction(async (tx) => {
     const [payment] = await tx.select().from(payments).where(eq(payments.reference, reference)).for("update");
     if (!payment || payment.status !== "pending") return;
     if (amount !== payment.amount) throw new Error("Payment amount does not match the order.");
+    const status = isDemoPayment(reference) && (!payment.expiresAt || payment.expiresAt.getTime() <= Date.now())
+      ? "expired" : requestedStatus;
     const related = await tx.select({ id: orders.id }).from(orders)
       .where(and(eq(orders.paymentId, payment.id), eq(orders.status, "pending")));
     if (!related.length) throw new Error("Payment has no pending orders.");
@@ -134,7 +146,7 @@ function applyPaymentStatus(reference: string, amount: number, status: "paid" | 
 }
 
 export async function updateExpiredPayments() {
-  if (!process.env.DATABASE_URL || !process.env.MIDTRANS_SERVER_KEY) return;
+  if (!process.env.DATABASE_URL) return;
   let cursor = 0;
   while (true) {
     const batch = await getDb().select({ id: payments.id, reference: payments.reference }).from(payments).where(and(
@@ -143,7 +155,7 @@ export async function updateExpiredPayments() {
     if (!batch.length) return;
     for (const payment of batch) {
       try {
-        await syncPayment(payment.reference);
+        if (isDemoPayment(payment.reference) || process.env.MIDTRANS_SERVER_KEY) await syncPayment(payment.reference);
       } catch (error) {
         console.error("WiseShop payment reconciliation failed", payment.reference, error instanceof Error ? error.message : "Unknown error");
       }

@@ -9,9 +9,10 @@ import { addressInput, checkoutId } from "@/lib/checkout-input";
 
 export async function saveAddress(formData: FormData) {
   const owner = await requireUser();
+  const checkout = formData.get("lanjut") === "checkout";
   const id = checkoutId.safeParse(formData.get("id"));
   const input = addressInput.safeParse({ ...Object.fromEntries(formData), isDefault: formData.has("isDefault") });
-  if (!input.success || (formData.has("id") && !id.success)) redirect("/akun/alamat?status=invalid");
+  if (!input.success || (formData.has("id") && !id.success)) redirect("/akun/alamat?status=invalid" + (checkout ? "&lanjut=checkout" : ""));
   await getDb().transaction(async (tx) => {
     await tx.select({ id: user.id }).from(user).where(eq(user.id, owner.id)).for("update");
     const entries = await tx.select({ id: addresses.id }).from(addresses).where(eq(addresses.userId, owner.id));
@@ -26,7 +27,7 @@ export async function saveAddress(formData: FormData) {
       await tx.insert(addresses).values({ ...values, userId: owner.id });
     }
   });
-  redirect("/akun/alamat");
+  redirect(checkout ? "/checkout" : "/akun/alamat");
 }
 
 export async function removeAddress(formData: FormData) {

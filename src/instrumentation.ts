@@ -1,5 +1,6 @@
 export async function register() {
-  if (process.env.NEXT_RUNTIME !== "nodejs" || !process.env.MIDTRANS_SERVER_KEY || !process.env.DATABASE_URL) return;
+  if (process.env.NEXT_RUNTIME !== "nodejs" || !process.env.DATABASE_URL) return;
+  if (!process.env.MIDTRANS_SERVER_KEY && process.env.PAYMENT_DEMO_MODE !== "true") return;
   const { updateExpiredPayments } = await import("./server/payment");
   const run = async () => {
     try {

@@ -164,7 +164,7 @@ export async function seedDemo(connection: Connection, catalog: Awaited<ReturnTy
       await tx.insert(addresses).values({ ...shippingAddress, userId: buyerId, label: "Rumah", isDefault: true });
     }
 
-    const cities = [...new Set([shippingAddress.city, ...demoStores.map(({ city }) => city)])];
+    const cities = [...new Set([shippingAddress.city, "Bogor", ...demoStores.map(({ city }) => city)])];
     await tx.insert(shippingRates).values(cities.flatMap((originCity) => cities.flatMap((destinationCity) => {
       const regular = originCity === destinationCity ? 9_000 : 18_000;
       return [
