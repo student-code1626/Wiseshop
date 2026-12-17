@@ -74,6 +74,33 @@ Target data: minimal 5 toko demo, 60-90 produk, tiap produk memiliki 1-3 varian,
 
 Prinsip: spesifikasi disimpan **terstruktur** agar AI dan filter bisa melakukan query akurat (misal `ram_gb >= 16`, `panel = IPS`, `price <= 15000000`).
 
+### 6.1 Kontrak fisik MySQL (T1)
+
+Gunakan tabel `user`, `session`, `account`, dan `verification` sesuai nama model inti Better Auth. Nama kolom fisik memakai snake_case. Kolom inti mengikuti kontrak Better Auth; `user` menambah `role` (default `buyer`) dan `suspended_at`. Model katalog, transaksi, dan AI memakai ID integer unsigned; FK pengguna mengikuti ID string Better Auth. Semua tabel memakai `created_at` dan `updated_at`.
+
+| Tabel | Relasi dan kolom domain |
+| --- | --- |
+| `stores` | `owner_id` unik, `name`, `slug`, `description`, `logo_url`, `city`, `status` |
+| `categories` | `parent_id`, `name`, `slug`, `spec_fields` JSON (key, label, type, unit opsional) |
+| `products` | `store_id`, `category_id`, `name`, `slug`, `description`, `price` (harga varian terendah), `compare_at_price`, `status` (draft, active, hidden), `rating`, `sold_count` |
+| `product_variants` | `product_id`, `sku`, `name`, `price`, `stock`, `is_active` |
+| `product_images` | `product_id`, `url`, `alt_text`, `position` |
+| `product_specs` | `product_id`, `spec_key`, `spec_value`, `spec_num` (desimal opsional); unik per produk dan nama spesifikasi |
+| `addresses` | `user_id`, `label`, `recipient`, `phone`, `province`, `city`, `district`, `postal_code`, `street_address`, `is_default` |
+| `carts`, `cart_items` | Satu keranjang per `user_id`; setiap item menyimpan `cart_id`, `variant_id`, `quantity` |
+| `vouchers` | `store_id` opsional untuk voucher platform, `code`, `discount_type` (fixed, percent), `discount_value`, `minimum_subtotal`, `maximum_discount`, `usage_limit`, `starts_at`, `ends_at`, `is_active` |
+| `shipping_rates` | `courier`, `origin_city`, `destination_city`, `fee` untuk ongkir simulasi |
+| `payments` | Satu transaksi gateway per checkout, dengan `user_id`, `reference` unik, `amount`, `status` (pending, paid, failed, expired, cancelled), `snap_token`, `paid_at`, `expires_at` |
+| `orders` | Satu pesanan per toko untuk setiap `payment_id`; `user_id`, `store_id`, `voucher_id`, `status` (pending, paid, processing, shipped, delivered, completed, cancelled), `subtotal`, `discount`, `shipping_fee`, `total`, dan snapshot `shipping_address` JSON |
+| `order_items` | `order_id`, `variant_id`, `product_name`, `variant_name`, `unit_price`, `quantity`; nama dan harga merupakan snapshot |
+| `shipments` | Satu pengiriman per `order_id`; `courier`, `tracking_number`, `status` (pending, shipped, delivered), `shipped_at`, `delivered_at` |
+| `reviews` | Satu ulasan per `order_item_id`, dengan `rating` 1–5 dan `body`. Pemilik ulasan ditelusuri dari pesanan |
+| `wishlists`, `notifications` | Wishlist unik per `user_id` dan `product_id`; notifikasi menyimpan `user_id`, `title`, `body`, `href`, `read_at` |
+| `ai_conversations`, `ai_messages` | Percakapan milik `user_id`, memiliki `title`; pesan menyimpan `conversation_id`, `role` (user, assistant, tool), `content` JSON untuk teks dan hasil tool |
+
+Saldo toko simulasi dihitung dari pesanan selesai, sehingga tidak ada kredit ganda dari webhook. Status pembayaran dan pengurangan stok diproses bersama dalam transaksi checkout. Jumlah uang memakai integer rupiah unsigned. Harga, nama, dan alamat yang diperlukan untuk riwayat disalin ke pesanan saat checkout.
+
+
 ## 7. Rute utama
 
 Publik: `/`, `/kategori/[slug]`, `/cari`, `/produk/[slug]`, `/toko/[slug]`, `/bandingkan`, `/wiseai`, `/masuk`, `/daftar`.

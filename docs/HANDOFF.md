@@ -2,14 +2,14 @@
 
 > Agent: baca file ini di awal sesi dan **perbarui di akhir sesi**. Ini satu-satunya "ingatan" antar sesi, selain git.
 
-Terakhir diperbarui: 17 Des 2026 (sesi 1, setup proyek)
+Terakhir diperbarui: 17 Des 2026 (sesi 2, skema database)
 
 ## Status tugas
 
 | ID | Tugas | Status | Branch | Tag |
 |---|---|---|---|---|
 | T0 | Setup proyek & tooling | DONE | t00-setup | t00-done |
-| T1 | Skema database & migrasi | TODO | t01-database | |
+| T1 | Skema database & migrasi | DONE | t01-database | t01-done |
 | T2 | Data demo (seed) | TODO | t02-seed | |
 | T3 | Autentikasi & peran | TODO | t03-auth | |
 | T4 | Layout & komponen dasar | TODO | t04-layout | |
@@ -23,7 +23,7 @@ Terakhir diperbarui: 17 Des 2026 (sesi 1, setup proyek)
 Status: `TODO` · `IN_PROGRESS` · `BLOCKED` · `DONE`
 
 ## Tugas aktif
-**T1** siap dimulai dengan skema database dan migrasi.
+**T2** berikutnya. Siapkan dan minta persetujuan katalog sebelum menjalankan seed.
 
 ## Keputusan terkunci
 - Multi-seller, satu akun bisa jadi penjual setelah disetujui admin.
@@ -46,5 +46,9 @@ Tidak ada.
 
 - 2026-12-17 sesi 1: T00 selesai. Fondasi Next.js, tema, dependensi, konfigurasi lingkungan dan skrip tersedia. Lint, typecheck, build, dan pemeriksaan HTTP lokal lulus.
 
+- 2026-12-17 sesi 2: T01 selesai. Skema 24 tabel, migrasi bersih, reset lokal, dan uji constraint lulus pada MySQL 8.0.46.
+
 ## Cara menjalankan
 Dari root repo ini, jalankan `npm ci` lalu `npm run dev`. Buka `http://localhost:3000`. Salin `.env.example` ke `.env` saat mulai menyiapkan integrasi lokal.
+
+Ikuti [langkah database lokal](schema.md) untuk membuat database MySQL, menyiapkan `.env`, dan menjalankan `npm run db:migrate`.
