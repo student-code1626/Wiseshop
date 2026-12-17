@@ -1,0 +1,82 @@
+{
+  "status": "DRAFT",
+  "reviewScope": "Daftar produk dan kategorinya. SKU atau edisi, spesifikasi, harga, varian, stok, dan gambar masih perlu disiapkan dan diverifikasi sebelum seed.",
+  "categories": {
+    "laptop": [
+      {"name": "Apple MacBook Neo", "source": "stitch", "stitchId": "L01"},
+      {"name": "ASUS Vivobook S 14 OLED", "source": "stitch", "stitchId": "L05"},
+      {"name": "Acer Aspire Lite 14 (AL14-31P)", "source": "stitch", "stitchId": "L06"},
+      {"name": "Acer Nitro V 16S (ANV16S-41)", "source": "stitch", "stitchId": "L07"},
+      {"name": "Lenovo IdeaPad Slim 5 14 OLED", "source": "stitch"},
+      {"name": "Lenovo ThinkPad E14 Gen 6", "source": "usulan"},
+      {"name": "Lenovo ThinkBook 14 G7", "source": "usulan"},
+      {"name": "Dell Inspiron 14 5440", "source": "usulan"}
+    ],
+    "hp": [
+      {"name": "Samsung Galaxy A57 5G", "source": "stitch", "stitchId": "P04"},
+      {"name": "Apple iPhone 17", "source": "stitch", "stitchId": "P06"},
+      {"name": "Xiaomi 15 Ultra 5G", "source": "stitch", "stitchId": "P07"},
+      {"name": "Samsung Galaxy A56 5G", "source": "usulan"},
+      {"name": "Google Pixel 9a", "source": "usulan"},
+      {"name": "Xiaomi Redmi Note 14 Pro 5G", "source": "usulan"},
+      {"name": "POCO X7 Pro", "source": "usulan"}
+    ],
+    "tablet": [
+      {"name": "Apple iPad Air 11 inci (M2)", "source": "stitch", "stitchId": "E02"},
+      {"name": "Samsung Galaxy Tab S10 FE", "source": "stitch", "stitchId": "E03"},
+      {"name": "Xiaomi Pad 7", "source": "usulan"},
+      {"name": "Lenovo Tab P12", "source": "usulan"}
+    ],
+    "gadget": [
+      {"name": "Logitech MX Master 3S", "source": "stitch", "stitchId": "A01"},
+      {"name": "JBL Tune 520BT", "source": "stitch", "stitchId": "A03"},
+      {"name": "Keychron K2 Pro", "source": "stitch", "stitchId": "A04"},
+      {"name": "Sony WH-1000XM5", "source": "stitch", "stitchId": "A05"},
+      {"name": "UGREEN Nexode 100W", "source": "stitch", "stitchId": "A06"},
+      {"name": "Anker PowerCore 20000mAh", "source": "stitch", "stitchId": "E01"},
+      {"name": "TP-Link Tapo C210", "source": "stitch", "stitchId": "E04"},
+      {"name": "LG UltraGear 27 inci 180 Hz", "source": "stitch", "stitchId": "E05"},
+      {"name": "Philips Air Fryer 4,1 L", "source": "stitch", "stitchId": "E06"},
+      {"name": "Epson EcoTank L3210", "source": "stitch", "stitchId": "E07"},
+      {"name": "Logitech G304 LIGHTSPEED", "source": "usulan"},
+      {"name": "Samsung Portable SSD T7 Shield", "source": "usulan"}
+    ],
+    "buku": [
+      {"name": "Funiculi Funicula", "source": "stitch", "stitchId": "B02"},
+      {"name": "Atomic Habits", "source": "stitch", "stitchId": "B05"},
+      {"name": "Filosofi Teras", "source": "stitch", "stitchId": "B06"},
+      {"name": "The Psychology of Money", "source": "stitch", "stitchId": "B07"},
+      {"name": "Sapiens", "source": "stitch", "stitchId": "B08"},
+      {"name": "Designing Data-Intensive Applications", "source": "stitch", "stitchId": "B09"},
+      {"name": "Deep Work", "source": "usulan"},
+      {"name": "The Design of Everyday Things", "source": "usulan"}
+    ],
+    "komik": [
+      {"name": "One Piece Vol. 108", "source": "stitch", "stitchId": "K01"},
+      {"name": "Jujutsu Kaisen Vol. 26", "source": "stitch", "stitchId": "K02"},
+      {"name": "Kimetsu no Yaiba Vol. 23", "source": "stitch", "stitchId": "K03"},
+      {"name": "Spy × Family Vol. 13", "source": "stitch", "stitchId": "K04"},
+      {"name": "Detektif Conan Vol. 104", "source": "stitch", "stitchId": "K05"},
+      {"name": "Doraemon Vol. 1", "source": "usulan"}
+    ],
+    "novel": [
+      {"name": "Laut Bercerita", "source": "stitch", "stitchId": "N01"},
+      {"name": "Bumi", "source": "stitch", "stitchId": "N02"},
+      {"name": "Cantik Itu Luka", "source": "stitch", "stitchId": "N03"},
+      {"name": "Yellowface", "source": "stitch", "stitchId": "N04"},
+      {"name": "Pulang — Leila S. Chudori", "source": "usulan"}
+    ],
+    "jam-tangan": [
+      {"name": "Casio G-Shock GA-700-1B", "source": "stitch", "stitchId": "J01"},
+      {"name": "Casio Baby-G BA-110X", "source": "stitch", "stitchId": "J02"},
+      {"name": "Seiko 5 Sports", "source": "stitch", "stitchId": "J03"},
+      {"name": "Casio Edifice Slim", "source": "stitch", "stitchId": "J04"},
+      {"name": "Garmin Forerunner 165", "source": "stitch", "stitchId": "J05"},
+      {"name": "Alba Prestige Chrono", "source": "stitch", "stitchId": "J06"},
+      {"name": "Daniel Wellington Quadro Melrose", "source": "stitch", "stitchId": "J07"},
+      {"name": "Casio Sheen Rose Gold", "source": "stitch", "stitchId": "J08"},
+      {"name": "Fossil Jacqueline", "source": "stitch", "stitchId": "J09"},
+      {"name": "Apple Watch SE Gen 2", "source": "stitch", "stitchId": "J10"}
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # T2 — Data demo (seed)
 
-Status: TODO · Branch: `t02-seed` · Dependensi: T1 · **Syarat: `data/approved-catalog.json` disetujui pemilik**
+Status: IN_PROGRESS · Branch: `t02-seed` · Dependensi: T1 · **Syarat: `data/approved-catalog.json` disetujui pemilik**
 
 ## Tujuan
 Data demo realistis agar semua layar dan WiseAI terlihat nyata.
@@ -20,4 +20,5 @@ Data demo realistis agar semua layar dan WiseAI terlihat nyata.
 Setelah `db:reset`, query sampel (`ram_gb >= 16 AND panel = 'IPS' AND price <= 15000000`) mengembalikan hasil bermakna.
 
 ## Catatan serah terima
-(diisi agent)
+- `data/approved-catalog.json` masih `DRAFT` dan berisi 60 calon produk dalam delapan kategori, termasuk 45 dari referensi Stitch dan 15 usulan tambahan.
+- Persetujuan saat ini mencakup daftar produk dan kategorinya. Setelah disetujui, tetapkan SKU atau edisi, verifikasi spesifikasi dan gambar, lalu lengkapi data demo dan jalankan verifikasi T02.
