@@ -107,7 +107,7 @@ Publik: `/`, `/kategori/[slug]`, `/cari`, `/produk/[slug]`, `/toko/[slug]`, `/ba
 Pembeli: `/keranjang`, `/checkout`, `/pesanan`, `/pesanan/[id]`, `/akun`, `/akun/alamat`, `/wishlist`.
 Penjual: `/penjual`, `/penjual/produk`, `/penjual/produk/baru`, `/penjual/pesanan`, `/penjual/saldo`, `/penjual/daftar`.
 Unggahan foto produk penjual disajikan melalui `/products/unggahan/[filename]`.
-Admin: `/admin`, `/admin/toko`, `/admin/produk`, `/admin/pengguna`, `/admin/pesanan`, `/admin/voucher`, `/admin/wiseai`.
+Admin: `/admin`, `/admin/toko`, `/admin/produk`, `/admin/pengguna`, `/admin/pesanan`, `/admin/kategori`, `/admin/voucher`, `/admin/wiseai`.
 Lainnya: `/404`, halaman error, status pembayaran `/pesanan/[id]/bayar`.
 
 ## 8. Non-fungsional
