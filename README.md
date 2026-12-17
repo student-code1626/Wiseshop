@@ -43,6 +43,8 @@ Lihat [skema dan setup database](docs/schema.md) untuk langkah migrasi dan reset
 
 Untuk mencoba checkout lokal tanpa kredensial Midtrans, isi `PAYMENT_DEMO_MODE=true` dan gunakan `BETTER_AUTH_URL` dengan host localhost. Mulai ulang server, buat pesanan, lalu klik **Bayar dengan Simulasi**. Pengisian kedua kunci Midtrans mengarahkan pesanan baru ke Sandbox. Jalankan `npm run db:seed` untuk menambahkan tarif demo, termasuk tujuan Bogor.
 
+Referensi pencarian alamat tersedia sebagai `data/address-regions.json.gz`. Ini adalah salinan ringkas 83.712 baris dari [Kode Pos Indonesia oleh Fadil](https://github.com/mrayhanfadil/kodepos-id), bersumber dari nomor.net. Salinan hanya memuat kode wilayah, desa/kelurahan, kecamatan, kabupaten/kota, provinsi, dan kode pos. SHA-256 CSV sumber adalah `5e43dfa7dccf0b183c1c1b7a84d70cbd2462024f159b2f460a794bd2114ce44f`. Pencarian wilayah dan tarif kurir demo memakai sumber data masing-masing.
+
 ## Akun demo
 
 Setelah seed, gunakan pilihan **Masuk dengan kata sandi** di `/masuk` untuk menguji akun berikut.

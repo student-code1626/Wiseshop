@@ -32,7 +32,10 @@ async function OrderContent({ params, searchParams }: Props) {
     </section>
     <section className="grid gap-2 rounded-card border border-border bg-card p-4">
       <h2 className="font-heading text-section font-bold">Pengiriman</h2>
-      <p>{order.shippingAddress.recipient} · {order.shippingAddress.streetAddress}, {order.shippingAddress.city}</p>
+      <p>{order.shippingAddress.recipient} · {[
+        order.shippingAddress.streetAddress, order.shippingAddress.village, order.shippingAddress.district,
+        order.shippingAddress.city, order.shippingAddress.province, order.shippingAddress.postalCode,
+      ].filter(Boolean).join(", ")}</p>
       {shipment && <p>{shipment.courier} · {shipment.trackingNumber ? `Resi ${shipment.trackingNumber}` : "Resi belum tersedia"}</p>}
       {(order.status === "shipped" || order.status === "delivered") && <form action={finishOrder}>
         <input type="hidden" name="id" value={order.id} />

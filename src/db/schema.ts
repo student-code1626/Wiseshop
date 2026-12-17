@@ -175,6 +175,7 @@ type ShippingAddress = {
   province: string;
   city: string;
   district: string;
+  village?: string;
   postalCode: string;
   streetAddress: string;
 };
@@ -188,6 +189,7 @@ export const addresses = mysqlTable("addresses", {
   province: varchar("province", { length: 100 }).notNull(),
   city: varchar("city", { length: 100 }).notNull(),
   district: varchar("district", { length: 100 }).notNull(),
+  village: varchar("village", { length: 100 }),
   postalCode: varchar("postal_code", { length: 10 }).notNull(),
   streetAddress: text("street_address").notNull(),
   isDefault: boolean("is_default").notNull().default(false),

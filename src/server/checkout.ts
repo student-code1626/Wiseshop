@@ -103,7 +103,7 @@ export function placeOrder(userId: string, addressId: number, selection: Map<num
     }).$returningId();
     const shippingAddress = {
       recipient: address.recipient, phone: address.phone, province: address.province, city: address.city,
-      district: address.district, postalCode: address.postalCode, streetAddress: address.streetAddress,
+      district: address.district, village: address.village ?? undefined, postalCode: address.postalCode, streetAddress: address.streetAddress,
     };
     const created: number[] = [];
     for (const entry of breakdown) {
