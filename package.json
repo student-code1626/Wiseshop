@@ -23,6 +23,7 @@
     "clsx": "latest",
     "drizzle-orm": "latest",
     "lucide-react": "latest",
+    "material-symbols": "^0.50.0",
     "midtrans-client": "latest",
     "mysql2": "latest",
     "next": "16.5.2",

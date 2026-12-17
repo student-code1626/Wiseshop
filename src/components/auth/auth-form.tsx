@@ -1,12 +1,13 @@
 "use client";
 
-import { ArrowLeft, CircleAlert, CircleUserRound, Mail, MailCheck } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
 import { afterSignIn } from "@/lib/access-paths";
 import { authClient } from "@/lib/auth-client";
+import { Icon } from "@/components/ui/icon";
 import { authInput, authLink, authPrimary, authSecondary, AuthShell } from "./auth-shell";
+import { OtpField } from "./otp-field";
 
 type StartMode = "login" | "register" | "reset";
 type Mode = StartMode | "verify";
@@ -16,7 +17,7 @@ const storageKey = "wiseshop.auth.otp";
 const subscribe = () => () => {};
 const readChallenge = () => sessionStorage.getItem(storageKey);
 const startPaths = { login: "/masuk", register: "/daftar", reset: "/lupa-kata-sandi" };
-const titles = { login: "Masuk ke WiseShop", register: "Daftar WiseShop", reset: "Lupa kata sandi", verify: "Masukkan kode OTP" };
+const titles = { login: "Masuk ke WiseShop", register: "Daftar WiseShop", reset: "Lupa kata sandi", verify: "Masukkan Kode OTP" };
 
 function requestCode(email: string, mode: StartMode) {
   if (mode === "reset") return authClient.emailOtp.requestPasswordReset({ email });
@@ -150,29 +151,30 @@ export function AuthForm({ mode, next, google, notice }: {
 
   const changingPassword = challenge?.mode === "reset";
   const submitLabel = mode === "verify"
-    ? changingPassword ? "Simpan kata sandi baru" : "Verifikasi dan masuk"
-    : mode === "login" && passwordLogin ? "Masuk" : "Kirim kode OTP ke email";
+    ? changingPassword ? "Simpan kata sandi baru" : "Verifikasi & Masuk"
+    : mode === "login" && passwordLogin ? "Masuk" : "Kirim Kode OTP ke Email";
 
   return (
     <AuthShell back={mode === "verify" && challenge && (
       <Link href={startPaths[challenge.mode]} className={authLink}>
-        <ArrowLeft className="mr-2" aria-hidden="true" size={16} /> Ubah email
+        <Icon name="arrow_back" className="mr-1 !text-base" /> Ubah Email
       </Link>
     )}>
-      <div className="space-y-6">
-        <div className="space-y-2 text-center">
+      <div className="space-y-4">
+        <div className="space-y-1 text-center">
           {mode === "verify" && (
-            <span className="mx-auto mb-3 grid size-14 place-items-center rounded-full bg-brand-tint text-brand-dark">
-              <MailCheck aria-hidden="true" size={28} />
+            <span className="mx-auto mb-2 grid size-14 place-items-center rounded-full bg-brand-tint text-brand-dark">
+              <Icon name="mark_email_read" className="!text-[1.75rem]" />
             </span>
           )}
-          <h1 className="font-heading text-2xl font-extrabold tracking-tight">{titles[mode]}</h1>
+          <h1 className="font-heading text-headline font-extrabold">{titles[mode]}</h1>
+          {mode === "login" && <p className="text-detail text-muted-foreground">Belanja laptop, gadget, buku, dan jam tangan terkurasi dengan bantuan WiseAI.</p>}
           {mode === "register" && <p className="text-sm text-muted-foreground">Siapkan akun dengan memverifikasi email.</p>}
           {mode === "reset" && <p className="text-sm text-muted-foreground">Gunakan kode email untuk mengatur kata sandi baru.</p>}
           {challenge && (
             <p className="text-sm text-muted-foreground">
               Jika permintaan dapat diproses, kode 6 digit dikirim ke{" "}
-              <strong className="break-all text-foreground">{challenge.email}</strong>.
+              <strong className="wrap-anywhere text-foreground">{challenge.email}</strong>.
             </p>
           )}
         </div>
@@ -180,10 +182,10 @@ export function AuthForm({ mode, next, google, notice }: {
         {mode === "login" && (
           <>
             <button type="button" className={authSecondary + " w-full"} onClick={signInWithGoogle} disabled={!google || pending}>
-              <CircleUserRound aria-hidden="true" size={20} />
-              {google ? "Lanjutkan dengan Google" : "Google belum tersedia"}
+              <Icon name="account_circle" className="text-brand-dark" />
+              Lanjutkan dengan Google
             </button>
-            <div className="flex items-center gap-3 text-sm text-muted-foreground before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">
+            <div className="flex items-center gap-3 text-xs text-muted-foreground before:h-[var(--stitch-line)] before:flex-1 before:bg-border after:h-[var(--stitch-line)] after:flex-1 after:bg-border">
               atau masuk dengan email
             </div>
           </>
@@ -195,21 +197,18 @@ export function AuthForm({ mode, next, google, notice }: {
             <Link href="/masuk" className={authLink}>Kembali ke halaman masuk</Link>
           </div>
         ) : (
-          <form onSubmit={submit} className="space-y-4" aria-busy={pending}>
+          <form onSubmit={submit} className="space-y-3" aria-busy={pending}>
             {mode === "register" && (
-              <label className="block space-y-1.5 text-sm font-semibold">
+              <label className="block space-y-1 text-xs font-medium">
                 <span>Nama</span>
                 <input className={authInput} name="name" autoComplete="name" maxLength={100} required />
               </label>
             )}
             {mode === "verify" ? (
-              <label className="block space-y-1.5 text-sm font-semibold">
-                <span>Kode OTP</span>
-                <input className={authInput + " text-center font-heading tracking-[0.65em] tabular-nums"} name="otp" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required />
-              </label>
+              <OtpField />
             ) : (
-              <label className="block space-y-1.5 text-sm font-semibold">
-                <span>Alamat email</span>
+              <label className="block space-y-1 text-xs font-medium">
+                <span>Alamat Email</span>
                 <input className={authInput} name="email" type="email" autoComplete="email" maxLength={254} placeholder="nama@email.com" required />
               </label>
             )}
@@ -222,7 +221,7 @@ export function AuthForm({ mode, next, google, notice }: {
             )}
             {(error || notice) && (
               <p role="alert" className={error ? "flex gap-2 text-sm text-destructive" : "text-sm text-foreground"}>
-                {error && <CircleAlert aria-hidden="true" size={18} className="shrink-0" />}
+                {error && <Icon name="error" className="shrink-0" />}
                 {error || notice}
               </p>
             )}
@@ -240,9 +239,9 @@ export function AuthForm({ mode, next, google, notice }: {
         )}
 
         {mode === "login" && !passwordLogin && (
-          <p className="flex items-start gap-2 rounded-md bg-brand-tint p-3 text-sm">
-            <Mail aria-hidden="true" size={18} className="shrink-0 text-brand-dark" />
-            Gunakan kode 6 digit dari email untuk masuk.
+          <p className="flex items-start gap-2 rounded-md bg-brand-tint p-3 text-xs">
+            <Icon name="mail" className="shrink-0 text-brand-dark" />
+            Kode OTP 6 digit akan dikirim langsung ke kotak masuk email kamu tanpa kata sandi.
           </p>
         )}
 

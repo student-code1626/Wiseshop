@@ -1,68 +1,147 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "material-symbols/outlined.css" layer(base);
 
 :root {
   --brand: #2C99D6;
-  --bg: #F8FAFC;
-  --accent: #FF3B2F;
   --surface: #FFFFFF;
-  --text: #0F172A;
-  --text-2: #64748B;
-  --border: #E2E8F0;
-  --brand-dark: #1B7AB1;
-  --accent-dark: #D92A20;
+  --page: #F8FAFC;
+  --subtle: #F1F5F9;
+  --ink: #0F172A;
+  --muted: #475569;
+  --line: #E2E8F0;
+  --action: #176FA3;
   --brand-tint: #E8F4FB;
-  --success: #16A34A;
-  --warning: #F59E0B;
-
-  --radius: 10px;
-  --card-radius: 12px;
-  --image-radius: 8px;
-  --card-shadow: 0 1px 2px rgb(15 23 42 / 6%);
+  --ai-gradient-end: #1B6FD1;
+  --scarlet: #FF3B2F;
+  --scarlet-dark: #E02A1E;
+  --scarlet-soft: #FFEDEA;
+  --success: #11803B;
+  --success-soft: #DCFCE7;
+  --warning: #925E06;
+  --warning-soft: #FEF3C7;
+  --error: #B42318;
+  --error-soft: #FEE4E2;
+  --admin-muted: #94A3B8;
+  --stitch-line: max(1px, 0.0625rem);
+  --stitch-shadow: 0 0.125rem 0.5rem rgb(15 23 42 / 6%);
 }
 
 @theme inline {
   --color-brand: var(--brand);
-  --color-brand-dark: var(--brand-dark);
+  --color-brand-dark: var(--action);
   --color-brand-tint: var(--brand-tint);
-  --color-background: var(--bg);
-  --color-foreground: var(--text);
+  --color-ai-end: var(--ai-gradient-end);
+  --color-background: var(--page);
+  --color-foreground: var(--ink);
   --color-card: var(--surface);
-  --color-card-foreground: var(--text);
+  --color-card-foreground: var(--ink);
   --color-popover: var(--surface);
-  --color-popover-foreground: var(--text);
-  --color-primary: var(--accent);
-  --color-primary-foreground: var(--text);
+  --color-popover-foreground: var(--ink);
+  --color-primary: var(--scarlet-dark);
+  --color-primary-foreground: var(--surface);
   --color-secondary: var(--brand-tint);
-  --color-secondary-foreground: var(--text);
-  --color-muted: var(--bg);
-  --color-muted-foreground: var(--text-2);
+  --color-secondary-foreground: var(--action);
+  --color-muted: var(--subtle);
+  --color-muted-foreground: var(--muted);
   --color-accent: var(--brand-tint);
-  --color-accent-foreground: var(--text);
-  --color-promo: var(--accent);
-  --color-destructive: var(--accent-dark);
+  --color-accent-foreground: var(--ink);
+  --color-promo: var(--scarlet-dark);
+  --color-promo-soft: var(--scarlet-soft);
+  --color-destructive: var(--error);
+  --color-destructive-soft: var(--error-soft);
   --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
   --color-warning: var(--warning);
-  --color-border: var(--border);
-  --color-input: var(--border);
-  --color-ring: var(--brand-dark);
+  --color-warning-soft: var(--warning-soft);
+  --color-admin-muted: var(--admin-muted);
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-ring: var(--action);
   --font-sans: var(--font-inter);
   --font-heading: var(--font-jakarta);
-  --radius-md: var(--radius);
-  --radius-lg: var(--radius);
-  --radius-card: var(--card-radius);
-  --radius-image: var(--image-radius);
-  --shadow-card: var(--card-shadow);
+  --shadow-card: var(--stitch-shadow);
+}
+
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-card: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-image: 0.5rem;
+  --text-display: 2.5rem;
+  --text-display--line-height: 2.875rem;
+  --text-display--letter-spacing: -0.05rem;
+  --text-display-mobile: 1.75rem;
+  --text-display-mobile--line-height: 2.125rem;
+  --text-display-mobile--letter-spacing: -0.03125rem;
+  --text-headline: 1.5rem;
+  --text-headline--line-height: 1.875rem;
+  --text-headline--letter-spacing: -0.025rem;
+  --text-section: 1.125rem;
+  --text-section--line-height: 1.5rem;
+  --text-section--letter-spacing: -0.0125rem;
+  --text-title: 0.9375rem;
+  --text-title--line-height: 1.25rem;
+  --text-detail: 0.8125rem;
+  --text-detail--line-height: 1.125rem;
 }
 
 @layer base {
+  html {
+    font-size: 16px;
+    scroll-padding-top: 6.75rem;
+  }
+
+  @media (min-width: 1280px) {
+    html:not(:has([data-stitch-canvas="1440"])) {
+      font-size: min(1.25vw, 48px);
+    }
+  }
+
+  @media (min-width: 1440px) {
+    html:has([data-stitch-canvas="1440"]) {
+      font-size: calc(100vw / 90);
+    }
+  }
+
+  @media (min-width: 3840px) {
+    html:has([data-stitch-canvas="1440"]) {
+      font-size: 42.6667px;
+    }
+  }
+
   body {
     @apply bg-background font-sans text-foreground;
   }
 
   :focus-visible {
-    outline: 2px solid var(--brand-dark);
-    outline-offset: 2px;
+    outline: max(2px, 0.125rem) solid var(--action);
+    outline-offset: 0.125rem;
+  }
+
+  button:not(:disabled) { cursor: pointer; }
+}
+
+@layer utilities {
+  .border { border-width: var(--stitch-line); }
+  .border-t { border-top-width: var(--stitch-line); }
+  .border-b { border-bottom-width: var(--stitch-line); }
+  .border-r { border-right-width: var(--stitch-line); }
+
+  .stitch-icon.material-symbols-outlined {
+    width: 1em;
+    height: 1em;
+    font-size: 1.25rem;
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+    vertical-align: middle;
+    overflow: hidden;
+    flex: none;
   }
 }
