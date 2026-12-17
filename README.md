@@ -47,6 +47,8 @@ Referensi pencarian alamat tersedia sebagai `data/address-regions.json.gz`. Ini 
 
 ## Akun demo
 
+Foto profil dapat diunggah dari `/akun`. Foto disimpan sebagai WebP di `data/uploads/profiles` dan disajikan melalui `/akun/foto/[filename]` untuk pemilik akun. Folder unggahan perlu dipertahankan jika memindahkan data demo ke mesin lain.
+
 Setelah seed, gunakan pilihan **Masuk dengan kata sandi** di `/masuk` untuk menguji akun berikut.
 
 | Peran | Email |

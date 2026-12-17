@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Icon } from "@/components/ui/icon";
 import { StorefrontHeader } from "./storefront-header";
+import { StorefrontSidebar } from "./storefront-sidebar";
 
 const mobileLinks = [
   { label: "Beranda", href: "/", icon: "home" },
@@ -9,14 +10,6 @@ const mobileLinks = [
   { label: "WiseAI", href: "/wiseai", icon: "auto_awesome" },
   { label: "Keranjang", href: "/keranjang", icon: "shopping_cart" },
   { label: "Akun", href: "/akun", icon: "person" },
-];
-
-const sidebarLinks = [
-  ...mobileLinks.filter(({ label }) => label !== "Kategori"),
-  { label: "Kategori", href: "/#kategori", icon: "grid_view" },
-  { label: "Wishlist", href: "/wishlist", icon: "favorite" },
-  { label: "Bandingkan Produk", href: "/bandingkan", icon: "compare_arrows" },
-  { label: "Seller Center", href: "/penjual", icon: "storefront" },
 ];
 
 function MobileNav() {
@@ -31,20 +24,6 @@ function MobileNav() {
       </Link>
     ))}
   </nav>;
-}
-
-function StorefrontSidebar() {
-  return (
-    <aside className="hidden border-r border-border bg-card lg:block">
-      <nav aria-label="Menu navigasi" className="sticky top-25 space-y-1 px-3 py-4">
-        <p className="mb-3 border-b border-border px-2 pb-3 text-xs font-semibold tracking-wide text-muted-foreground uppercase">Menu navigasi</p>
-        {sidebarLinks.map(({ label, href, icon }) => <Link key={href} href={href} prefetch={false}
-          className="flex min-h-11 items-center gap-3 rounded-card px-3 text-sm font-semibold hover:bg-brand-tint hover:text-brand-dark">
-          <Icon name={icon} className="text-brand-dark" />{label}
-        </Link>)}
-      </nav>
-    </aside>
-  );
 }
 
 function Footer() {
@@ -70,10 +49,7 @@ export function StorefrontShell({ children }: { children: ReactNode }) {
     <div data-stitch-canvas="1440" className="min-h-dvh pb-[calc(3.5rem+env(safe-area-inset-bottom))] lg:pb-0">
       <a href="#main-content" className="sr-only z-50 rounded-md bg-card p-3 text-brand-dark focus:not-sr-only focus:absolute">Ke konten utama</a>
       <StorefrontHeader />
-      <div className="grid w-full grid-cols-[minmax(0,1fr)] lg:grid-cols-[15rem_minmax(0,1fr)]">
-        <StorefrontSidebar />
-        <main id="main-content" className="w-full min-w-0 px-4 pb-8 lg:p-6 lg:pb-12">{children}</main>
-      </div>
+      <StorefrontSidebar>{children}</StorefrontSidebar>
       <Footer />
       <MobileNav />
     </div>

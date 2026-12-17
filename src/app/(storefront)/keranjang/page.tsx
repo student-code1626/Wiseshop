@@ -47,7 +47,7 @@ async function CartContent({ searchParams }: Props) {
     </section>)}
     {!!lines.length && <div className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-border bg-card p-4">
       <p>Subtotal <strong>{formatRupiah(subtotal)}</strong></p>
-      {canCheckout ? <Link className="rounded-md bg-accent px-4 py-3 font-bold text-white" href="/checkout">Lanjut ke Checkout</Link>
+      {canCheckout ? <Link className="rounded-md bg-primary px-4 py-3 font-bold text-primary-foreground hover:bg-destructive" href="/checkout">Lanjut ke Checkout</Link>
         : <p className="text-sm text-muted-foreground">Sesuaikan jumlah atau hapus barang yang tidak tersedia.</p>}
     </div>}
   </section>;
