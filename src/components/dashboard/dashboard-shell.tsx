@@ -6,7 +6,7 @@ import { Icon } from "@/components/ui/icon";
 
 const adminGroups = [
   { label: "Verifikasi", entries: [["Verifikasi Penjual", "verified_user", "/admin/toko"], ["Moderasi Produk", "fact_check", "/admin/produk"]] },
-  { label: "Katalog", entries: [["Kategori & Atribut", "category"]] },
+  { label: "Katalog", entries: [["Kategori & Atribut", "category", "/admin/kategori"]] },
   { label: "Transaksi", entries: [["Pesanan", "receipt_long", "/admin/pesanan"], ["Voucher", "confirmation_number", "/admin/voucher"]] },
   { label: "AI & Pengguna", entries: [["Log WiseAI", "auto_awesome", "/admin/wiseai"], ["Pengguna", "group", "/admin/pengguna"]] },
 ];

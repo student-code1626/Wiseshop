@@ -16,7 +16,7 @@ Terakhir diperbarui: 17 Des 2026 (sesi 8, audit katalog dan checkout)
 | T5 | Katalog, pencarian, detail produk | DONE | t05-catalog | |
 | T6 | Keranjang, checkout, pembayaran, pesanan | IN_PROGRESS | t06-checkout | |
 | T7 | Dashboard penjual | IN_PROGRESS | t07-seller | |
-| T8 | Dashboard admin | TODO | t08-admin | |
+| T8 | Dashboard admin | DONE | t08-admin | |
 | T9 | WiseAI | TODO | t09-wiseai | |
 | T10 | Polesan, QA, dokumentasi demo | TODO | t10-polish | |
 
@@ -32,6 +32,8 @@ Status: `TODO` · `IN_PROGRESS` · `BLOCKED` · `DONE`
 **T6** dimulai di `t06-checkout` dengan basis kode T5. Verifikasi integrasi sebelumnya tetap mengikuti catatan T03–T05.
 
 **T7** dilanjutkan di `t07-seller` dengan basis checkout T06.
+
+**T8** telah memenuhi Definition of Done di branch `t08-admin`. Penggabungan ke `main` mengikuti branch sebelumnya.
 
 ## Keputusan terkunci
 - Multi-seller, satu akun bisa jadi penjual setelah disetujui admin.
@@ -74,6 +76,7 @@ Status: `TODO` · `IN_PROGRESS` · `BLOCKED` · `DONE`
 
 - 2026-12-17 sesi 8: Lint, typecheck, build, pengukuran responsif 60 kombinasi, serta interaksi browser T05 lulus. Edge Headless menyelesaikan tangkapan mobile dan desktop yang sebelumnya terhenti.
 - 2026-12-17 sesi 8: T06 menambahkan keranjang, alamat, checkout per toko, pembayaran, daftar pesanan, ulasan, dan notifikasi. Pengujian checkout dan callback status simulasi lulus. Integrasi Sandbox masih menunggu konfigurasi.
+- 2026-12-17 sesi 8: T07 dan T08 menambahkan Seller Center dan halaman operasional admin. Edge memverifikasi pendaftaran, persetujuan, unggah produk, publikasi, dan batas akses lintas peran serta lintas toko.
 
 ## Cara menjalankan
 Dari root repo ini, jalankan `npm ci` lalu `npm run dev`. Buka `http://localhost:3000`. Salin `.env.example` ke `.env` saat mulai menyiapkan integrasi lokal.
