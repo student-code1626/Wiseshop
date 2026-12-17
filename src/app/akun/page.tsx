@@ -22,6 +22,7 @@ async function Account({ searchParams }: PageProps<"/akun">) {
       {user.role !== "admin" && <Link className={authLink} href="/wishlist">Wishlist Saya</Link>}
       <Link className={authLink} href="/akun/alamat">Alamat Pengiriman</Link>
       <Link className={authLink} href="/pesanan">Pesanan Saya</Link>
+      {user.role === "buyer" && <Link className={authLink} href="/penjual/daftar">Daftar sebagai Penjual</Link>}
       {home !== "/akun" && <Link className={authLink} href={home}>Buka area {user.role === "seller" ? "penjual" : "admin"}</Link>}
       <section aria-labelledby="account-notifications" className="mt-2 grid gap-2 text-sm">
         <h2 id="account-notifications" className="font-bold">Notifikasi</h2>

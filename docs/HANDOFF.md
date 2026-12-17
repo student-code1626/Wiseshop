@@ -15,7 +15,7 @@ Terakhir diperbarui: 17 Des 2026 (sesi 8, audit katalog dan checkout)
 | T4 | Layout & komponen dasar | IN_PROGRESS | t04-layout | |
 | T5 | Katalog, pencarian, detail produk | DONE | t05-catalog | |
 | T6 | Keranjang, checkout, pembayaran, pesanan | IN_PROGRESS | t06-checkout | |
-| T7 | Dashboard penjual | TODO | t07-seller | |
+| T7 | Dashboard penjual | IN_PROGRESS | t07-seller | |
 | T8 | Dashboard admin | TODO | t08-admin | |
 | T9 | WiseAI | TODO | t09-wiseai | |
 | T10 | Polesan, QA, dokumentasi demo | TODO | t10-polish | |
@@ -30,6 +30,8 @@ Status: `TODO` · `IN_PROGRESS` · `BLOCKED` · `DONE`
 **T5** memenuhi Definition of Done di atas layout T4. Catatan audit lanjutan berada di branch `t06-checkout`. Penggabungan ke `main` menunggu integrasi T03 dan T04.
 
 **T6** dimulai di `t06-checkout` dengan basis kode T5. Verifikasi integrasi sebelumnya tetap mengikuti catatan T03–T05.
+
+**T7** dilanjutkan di `t07-seller` dengan basis checkout T06.
 
 ## Keputusan terkunci
 - Multi-seller, satu akun bisa jadi penjual setelah disetujui admin.

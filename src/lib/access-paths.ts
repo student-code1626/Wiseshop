@@ -8,7 +8,7 @@ function isWithin(path: string, root: string) {
 
 export function roleForPath(path: string): Role | undefined {
   if (isWithin(path, "/admin")) return "admin";
-  if (isWithin(path, "/penjual")) return "seller";
+  if (isWithin(path, "/penjual") && path !== "/penjual/daftar") return "seller";
 }
 
 export function roleHome(role: Role) {

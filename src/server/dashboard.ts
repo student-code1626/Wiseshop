@@ -14,7 +14,7 @@ export async function getSellerDashboard(ownerId: string) {
   const paid = and(recent, inArray(orders.status, soldStatuses));
   const activeProducts = and(eq(products.storeId, store.id), eq(products.status, "active"));
 
-  const [[performance], [units], [rating], counts, stock, best] = await Promise.all([
+  const [[performance], [units], [rating], counts, stock, best, salesRows] = await Promise.all([
     db.select({ sales: sum(orders.subtotal), orderCount: count() }).from(orders).where(paid),
     db.select({ total: sum(orderItems.quantity) }).from(orderItems).innerJoin(orders, eq(orders.id, orderItems.orderId)).where(paid),
     db.select({ value: avg(products.rating) }).from(products).where(and(activeProducts, gte(products.rating, 1))),
@@ -25,9 +25,15 @@ export async function getSellerDashboard(ownerId: string) {
       .where(activeProducts).groupBy(products.id).having(({ total }) => eq(total, "0")),
     db.select({ id: products.id, name: products.name, price: products.price, sold: products.soldCount })
       .from(products).where(activeProducts).orderBy(desc(products.soldCount), desc(products.id)).limit(4),
+    db.select({ subtotal: orders.subtotal, created: orders.createdAt }).from(orders).where(paid),
   ]);
+  const date = new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", day: "numeric", month: "short" });
+  const salesByDay = Array.from({ length: 7 }, (_, index) => {
+    const label = date.format(new Date(Date.now() - (6 - index) * day));
+    return { label, total: salesRows.filter(({ created }) => date.format(created) === label).reduce((total, row) => total + row.subtotal, 0) };
+  });
   return {
-    store, best, sales: Number(performance.sales), orderCount: performance.orderCount, units: Number(units.total),
+    store, best, salesByDay, sales: Number(performance.sales), orderCount: performance.orderCount, units: Number(units.total),
     rating: Number(rating.value), outOfStock: stock.length,
     toShip: counts.filter(({ status }) => status !== "cancelled").reduce((total, row) => total + row.total, 0),
     cancelled: counts.find(({ status }) => status === "cancelled")?.total ?? 0,

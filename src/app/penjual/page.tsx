@@ -38,9 +38,17 @@ async function Seller() {
           <Metric label="Perlu Dikirim" value={data.toShip} />
           <Metric label="Pembatalan" value={data.cancelled} />
           <Metric label="Produk Stok Habis" value={data.outOfStock} />
-          <Metric label="Perlu Revisi" value="—" />
-          <Metric label="Pertanyaan Belum Dijawab" value="—" />
         </div>
+      </DashboardPanel>
+      <DashboardPanel title="Penjualan Harian">
+        <ul className="grid gap-2 p-4">
+          {data.salesByDay.map(({ label, total }) => <li key={label} className="grid grid-cols-[4rem_minmax(0,1fr)_auto] items-center gap-2 text-sm">
+            <span>{label}</span>
+            <meter className="w-full" aria-label={`Penjualan ${label}`} value={total}
+              max={Math.max(1, ...data.salesByDay.map((entry) => entry.total))} />
+            <span>{formatRupiah(total)}</span>
+          </li>)}
+        </ul>
       </DashboardPanel>
       <DashboardPanel title="Performa Toko" action={<Badge tone="neutral">7 Hari Terakhir</Badge>}>
         <div className="grid grid-cols-2 divide-border lg:grid-cols-4 lg:divide-x">
