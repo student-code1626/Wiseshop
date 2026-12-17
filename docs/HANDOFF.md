@@ -2,7 +2,7 @@
 
 > Agent: baca file ini di awal sesi dan **perbarui di akhir sesi**. Ini satu-satunya "ingatan" antar sesi, selain git.
 
-Terakhir diperbarui: 17 Des 2026 (sesi 5, autentikasi dan peran)
+Terakhir diperbarui: 17 Des 2026 (sesi 6, layout dan responsivitas)
 
 ## Status tugas
 
@@ -12,7 +12,7 @@ Terakhir diperbarui: 17 Des 2026 (sesi 5, autentikasi dan peran)
 | T1 | Skema database & migrasi | DONE | t01-database | t01-done |
 | T2 | Data demo (seed) | DONE | t02-seed | t02-done |
 | T3 | Autentikasi & peran | IN_PROGRESS | t03-auth | |
-| T4 | Layout & komponen dasar | TODO | t04-layout | |
+| T4 | Layout & komponen dasar | IN_PROGRESS | t04-layout | |
 | T5 | Katalog, pencarian, detail produk | TODO | t05-catalog | |
 | T6 | Keranjang, checkout, pembayaran, pesanan | TODO | t06-checkout | |
 | T7 | Dashboard penjual | TODO | t07-seller | |
@@ -24,6 +24,8 @@ Status: `TODO` · `IN_PROGRESS` · `BLOCKED` · `DONE`
 
 ## Tugas aktif
 **T3** sudah memiliki alur autentikasi dan guard server di branch `t03-auth`. Uji callback Google dengan kredensial asli dan pemeriksaan visual lima lebar masih terbuka.
+
+**T4** berjalan paralel di `t04-layout` dengan basis kode T3. Pemilik menetapkan Stitch sebagai acuan visual dan mempertahankan basis 1440 px untuk beranda, penjual, dan admin.
 
 ## Keputusan terkunci
 - Multi-seller, satu akun bisa jadi penjual setelah disetujui admin.
@@ -39,12 +41,12 @@ Status: `TODO` · `IN_PROGRESS` · `BLOCKED` · `DONE`
 
 ## Referensi frontend
 - Pengguna meminta layout T04 mengikuti Google Stitch. Ekspor HTML dan tangkapan layar tersedia secara lokal di `docs/stitch/`.
-- Gunakan token dari DESIGN.md dan verifikasi layout hasil implementasi terhadap layar Stitch saat referensi tersedia.
+- Untuk T04, pemilik menetapkan token visual dari Stitch. Basis 1440 px dipakai untuk beranda dan dashboard. Basis 1280 px dipakai untuk autentikasi.
 
 ## Blocker
 
 - Callback sukses Google memerlukan `GOOGLE_CLIENT_ID` dan `GOOGLE_CLIENT_SECRET` pada lingkungan demo lokal.
-- Pemeriksaan visual lima lebar memerlukan browser uji. Empat halaman autentikasi sudah diperiksa melalui respons HTTP build produksi.
+- Perbedaan terhadap Stitch yang memerlukan data atau fitur tambahan dicatat di T04. Status T03 tetap mengikuti catatan tugasnya.
 
 ## Log sesi
 - 2026-12-17 sesi 0: dokumen perencanaan dibuat (AGENTS, PRD, DESIGN, HANDOFF, tugas T0-T10). Belum ada kode.
@@ -58,6 +60,8 @@ Status: `TODO` · `IN_PROGRESS` · `BLOCKED` · `DONE`
 - 2026-12-17 sesi 4: Pemilik menyetujui daftar produk dan penggunaan spesifikasi asli. T02 selesai dengan 60 produk, 5 toko, akun tiga peran, dan contoh transaksi. Reset, seed ulang bersamaan, dan filter laptop lulus pada MySQL 8.0.46.
 
 - 2026-12-17 sesi 5: Better Auth terhubung ke Drizzle MySQL. Uji untuk tiga peran, akses langsung lintas peran, pembatasan permintaan, verifikasi OTP, reset kata sandi, dan revokasi sesi lulus.
+
+- 2026-12-17 sesi 6: Beranda berbasis MySQL, layout penjual dan admin, responsivitas autentikasi, komponen bersama, dan tampilan 404/error ditambahkan di `t04-layout`.
 
 ## Cara menjalankan
 Dari root repo ini, jalankan `npm ci` lalu `npm run dev`. Buka `http://localhost:3000`. Salin `.env.example` ke `.env` saat mulai menyiapkan integrasi lokal.
