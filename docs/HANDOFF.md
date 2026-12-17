@@ -2,7 +2,7 @@
 
 > Agent: baca file ini di awal sesi dan **perbarui di akhir sesi**. Ini satu-satunya "ingatan" antar sesi, selain git.
 
-Terakhir diperbarui: 17 Des 2026 (sesi 2, skema database)
+Terakhir diperbarui: 17 Des 2026 (sesi 4, seed data demo)
 
 ## Status tugas
 
@@ -10,7 +10,7 @@ Terakhir diperbarui: 17 Des 2026 (sesi 2, skema database)
 |---|---|---|---|---|
 | T0 | Setup proyek & tooling | DONE | t00-setup | t00-done |
 | T1 | Skema database & migrasi | DONE | t01-database | t01-done |
-| T2 | Data demo (seed) | TODO | t02-seed | |
+| T2 | Data demo (seed) | DONE | t02-seed | t02-done |
 | T3 | Autentikasi & peran | TODO | t03-auth | |
 | T4 | Layout & komponen dasar | TODO | t04-layout | |
 | T5 | Katalog, pencarian, detail produk | TODO | t05-catalog | |
@@ -23,7 +23,7 @@ Terakhir diperbarui: 17 Des 2026 (sesi 2, skema database)
 Status: `TODO` · `IN_PROGRESS` · `BLOCKED` · `DONE`
 
 ## Tugas aktif
-**T2** berikutnya. Siapkan dan minta persetujuan katalog sebelum menjalankan seed.
+**T3** berikutnya. Gunakan akun dari seed untuk menguji autentikasi dan akses tiga peran.
 
 ## Keputusan terkunci
 - Multi-seller, satu akun bisa jadi penjual setelah disetujui admin.
@@ -34,12 +34,11 @@ Status: `TODO` · `IN_PROGRESS` · `BLOCKED` · `DONE`
 
 ## Pertanyaan terbuka untuk pemilik
 1. Konfirmasi hex Merah Scarlet (tangkapan layar tidak terbaca).
-2. `data/approved-catalog.json` belum ada di repo. Katalog perlu disiapkan dan disetujui sebelum seed T2.
-3. Model OpenRouter yang dipakai (nama model) dan batas biaya.
-4. Midtrans sandbox: apakah sudah punya Server Key dan Client Key?
+2. Model OpenRouter yang dipakai (nama model) dan batas biaya.
+3. Midtrans sandbox: apakah sudah punya Server Key dan Client Key?
 
 ## Referensi frontend
-- Pengguna meminta layout T04 mengikuti Google Stitch. Referensi menunggu tautan proyek/layar atau ekspor HTML dan tangkapan layar.
+- Pengguna meminta layout T04 mengikuti Google Stitch. Ekspor HTML dan tangkapan layar tersedia secara lokal di `docs/stitch/`.
 - Gunakan token dari DESIGN.md dan verifikasi layout hasil implementasi terhadap layar Stitch saat referensi tersedia.
 
 ## Blocker
@@ -51,6 +50,10 @@ Tidak ada.
 - 2026-12-17 sesi 1: T00 selesai. Fondasi Next.js, tema, dependensi, konfigurasi lingkungan dan skrip tersedia. Lint, typecheck, build, dan pemeriksaan HTTP lokal lulus.
 
 - 2026-12-17 sesi 2: T01 selesai. Skema 24 tabel, migrasi bersih, reset lokal, dan uji constraint lulus pada MySQL 8.0.46.
+
+- 2026-12-17 sesi 3: Daftar calon produk disusun dari referensi Stitch dan usulan tambahan agar memenuhi batas minimum 60 produk. Status katalog `DRAFT`.
+
+- 2026-12-17 sesi 4: Pemilik menyetujui daftar produk dan penggunaan spesifikasi asli. T02 selesai dengan 60 produk, 5 toko, akun tiga peran, dan contoh transaksi. Reset, seed ulang bersamaan, dan filter laptop lulus pada MySQL 8.0.46.
 
 ## Cara menjalankan
 Dari root repo ini, jalankan `npm ci` lalu `npm run dev`. Buka `http://localhost:3000`. Salin `.env.example` ke `.env` saat mulai menyiapkan integrasi lokal.

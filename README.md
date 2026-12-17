@@ -28,13 +28,21 @@ Buka [localhost:3000](http://localhost:3000). Gunakan kredensial lokal di `.env`
 | `npm run typecheck` | Membuat tipe rute dan memeriksa TypeScript |
 | `npm run db:generate` | Menghasilkan migrasi Drizzle dari perubahan skema |
 | `npm run db:migrate` | Menerapkan migrasi ke database yang sudah dibuat |
-| `npm run db:seed` | Memuat data demo mulai T02 |
-| `npm run db:reset -- --confirm wiseshop` | Menghapus dan membuat ulang database demo lokal, lalu menjalankan migrasi |
+| `npm run db:seed` | Mengisi database yang sudah dimigrasikan dengan katalog dan akun demo |
+| `npm run db:reset -- --confirm wiseshop` | Menghapus dan membuat ulang database demo lokal, lalu menjalankan migrasi dan seed |
 
 Lihat [skema dan setup database](docs/schema.md) untuk langkah migrasi dan reset.
 
 ## Akun demo
 
-Akun pembeli, penjual, dan admin akan dibuat di T02. Kredensial demo diisi setelah seed tersedia.
+Setelah seed, database lokal berisi tiga akun berikut. T03 menyediakan alur masuk dan verifikasi email.
+
+| Peran | Email |
+| --- | --- |
+| Pembeli | `buyer@wiseshop.test` |
+| Penjual | `seller@wiseshop.test` |
+| Admin | `admin@wiseshop.test` |
+
+Ketiga akun memakai kata sandi `WiseShop-Demo-2026!` untuk demo lokal.
 
 Lihat [status tugas](docs/HANDOFF.md) untuk perkembangan proyek.
