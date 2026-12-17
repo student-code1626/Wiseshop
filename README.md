@@ -17,7 +17,9 @@ npm run dev
 
 Buka [localhost:3000](http://localhost:3000). Gunakan kredensial lokal di `.env` saat mulai bekerja dengan database dan integrasi.
 
-Untuk autentikasi, siapkan MySQL sesuai [langkah database lokal](docs/schema.md), isi `BETTER_AUTH_URL` dengan URL aplikasi, dan atur `BETTER_AUTH_SECRET` ke nilai acak minimal 32 karakter. Jalankan `node -p "require('node:crypto').randomBytes(32).toString('base64')"` untuk membuat secret lokal. Saat memakai `npm run dev`, kode OTP tampil di terminal server dengan label `[WiseShop OTP]` dan berlaku lima menit. Pengiriman OTP untuk build produksi memerlukan transport email.
+Untuk autentikasi, siapkan MySQL sesuai [langkah database lokal](docs/schema.md), isi `BETTER_AUTH_URL` dengan URL aplikasi, dan atur `BETTER_AUTH_SECRET` ke nilai acak minimal 32 karakter. Jalankan `node -p "require('node:crypto').randomBytes(32).toString('base64')"` untuk membuat secret lokal.
+
+Untuk menerima OTP lewat email, isi `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, dan `SMTP_FROM` di `.env` lokal lalu mulai ulang server. Gunakan port 465 untuk TLS langsung atau port STARTTLS dari penyedia, biasanya 587. `SMTP_FROM` memakai alamat pengirim yang diizinkan penyedia. OTP berlaku lima menit. Dalam mode `npm run dev` dengan semua variabel SMTP kosong, OTP dicetak ke terminal server untuk pengujian lokal.
 
 Untuk mengaktifkan Google, isi `GOOGLE_CLIENT_ID` dan `GOOGLE_CLIENT_SECRET` dari OAuth client tipe Web application. Daftarkan `http://localhost:3000/api/auth/callback/google` sebagai authorized redirect URI jika aplikasi memakai port standar. Akun Google baru mendapat peran pembeli. Jika email sudah terdaftar lewat OTP, gunakan metode masuk yang sudah terhubung.
 

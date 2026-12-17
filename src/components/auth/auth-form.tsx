@@ -25,6 +25,7 @@ function requestCode(email: string, mode: StartMode) {
 }
 
 function errorMessage(status: number, fallback: string) {
+  if (status === 503) return "Layanan email OTP belum tersedia. Coba lagi nanti.";
   return status === 429 ? "Terlalu banyak percobaan. Coba lagi sebentar." : fallback;
 }
 

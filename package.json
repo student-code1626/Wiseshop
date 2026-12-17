@@ -27,6 +27,7 @@
     "midtrans-client": "latest",
     "mysql2": "latest",
     "next": "16.5.2",
+    "nodemailer": "^10.6.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "shadcn": "latest",

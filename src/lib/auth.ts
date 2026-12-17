@@ -7,6 +7,7 @@ import { z } from "zod";
 import { getDb } from "@/db";
 import { account, session, user, verification } from "@/db/schema";
 import { emailInput, nameInput, otpInput, passwordInput } from "./auth-input";
+import { sendOtpEmail } from "./otp-email";
 
 export function googleEnabled() {
   return Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
@@ -112,10 +113,7 @@ function createAuth() {
         storeOTP: "encrypted",
         rateLimit: { window: 60, max: 3 },
         async sendVerificationOTP({ email, otp, type }) {
-          if (process.env.NODE_ENV !== "development") {
-            throw new APIError("SERVICE_UNAVAILABLE", { message: "Pengiriman kode belum tersedia." });
-          }
-          console.info(`[WiseShop OTP] ${type} ${email} ${otp}`);
+          await sendOtpEmail(email, otp, type);
         },
       }),
     ],
