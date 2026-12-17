@@ -37,8 +37,9 @@ function gateway(url: string, payload?: object) {
 }
 
 export function validNotification(payload: z.infer<typeof notificationInput>) {
+  const signatureSecret = process.env.MIDTRANS_SIGNATURE_SECRET_KEY?.trim() || serverKey();
   const expected = createHash("sha512")
-    .update(payload.order_id + payload.status_code + payload.gross_amount + serverKey()).digest();
+    .update(payload.order_id + payload.status_code + payload.gross_amount + signatureSecret).digest();
   return timingSafeEqual(expected, Buffer.from(payload.signature_key, "hex"));
 }
 
