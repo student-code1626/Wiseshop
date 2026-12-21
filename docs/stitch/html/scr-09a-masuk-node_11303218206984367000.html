@@ -1,0 +1,162 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCR-09a Masuk — WiseShop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="82bc72e0b4f149be===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sky-blue': '#2C99D6',
+        'sky-blue-dark': '#1B7FB8',
+        'sky-blue-soft': '#E8F4FB',
+        'ai-gradient-end': '#1B6FD1',
+        'scarlet': '#FF3B2F',
+        'scarlet-dark': '#E02A1E',
+        'scarlet-soft': '#FFEDEA',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-page': '#F8FAFC',
+        'surface-seller': '#F1F5F9',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'border': '#E2E8F0',
+        'admin-sidebar': '#0F172A',
+        'on-admin-sidebar': '#F8FAFC',
+        'admin-sidebar-muted': '#94A3B8',
+        'primary': '#176FA3',
+        'on-primary': '#FFFFFF',
+        'secondary': '#E02A1E',
+        'on-secondary': '#FFFFFF',
+        'success': '#11803B',
+        'success-soft': '#DCFCE7',
+        'warning': '#925E06',
+        'warning-soft': '#FEF3C7',
+        'error': '#B42318',
+        'error-soft': '#FEE4E2',
+        'neutral-badge': '#64748B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'price': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'price-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'price-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-page text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Minimal Auth Header -->
+  <header class="bg-surface border-b border-border py-md">
+    <div class="max-w-[1200px] mx-auto px-lg flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-xs text-primary">
+        <span class="material-symbols-outlined text-[28px]" aria-hidden="true">shopping_bag</span>
+        <span class="font-headline text-headline-lg">WiseShop</span>
+      </a>
+      <a href="#help" class="font-label text-label-sm text-primary hover:underline">Butuh Bantuan?</a>
+    </div>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center px-lg py-xl">
+    <section class="w-full max-w-[440px] bg-surface border border-border rounded-md p-xl shadow-[0_2px_8px_rgba(15,23,42,0.06)] flex flex-col gap-lg">
+      <div class="text-center flex flex-col gap-xs">
+        <h1 class="font-headline text-headline-lg text-on-surface">Masuk ke WiseShop</h1>
+        <p class="text-body-sm text-on-surface-muted text-pretty">Belanja laptop, gadget, buku, dan jam tangan terkurasi dengan bantuan WiseAI.</p>
+      </div>
+
+      <!-- Google Sign-In (D4) -->
+      <button type="button" class="min-h-[44px] w-full rounded border border-border bg-surface hover:bg-surface-page font-label text-label-lg text-on-surface inline-flex items-center justify-center gap-sm">
+        <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">account_circle</span>
+        <span>Lanjutkan dengan Google</span>
+      </button>
+
+      <div class="flex items-center gap-md text-label-sm text-on-surface-muted">
+        <span class="flex-1 h-px bg-border"></span>
+        <span>atau masuk dengan email</span>
+        <span class="flex-1 h-px bg-border"></span>
+      </div>
+
+      <!-- Email OTP Form (D4) -->
+      <form class="flex flex-col gap-md">
+        <div class="flex flex-col gap-xs">
+          <label for="email" class="font-label text-label-sm text-on-surface">Alamat Email</label>
+          <input id="email" type="email" value="rina@wiseshop.id" placeholder="nama@email.com" class="min-h-[44px] rounded border-border text-body-md px-md focus:border-primary focus:ring-primary">
+        </div>
+        <button type="submit" class="min-h-[44px] w-full rounded bg-secondary text-on-secondary font-label text-label-lg hover:opacity-95">
+          Kirim Kode OTP ke Email
+        </button>
+      </form>
+
+      <div class="p-md rounded bg-sky-blue-soft/60 text-label-sm text-on-surface flex items-start gap-sm">
+        <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">mail</span>
+        <span>Kode OTP 6 digit akan dikirim langsung ke kotak masuk email kamu tanpa kata sandi.</span>
+      </div>
+
+      <p class="text-center text-label-sm text-on-surface-muted">
+        Dengan masuk, kamu menyetujui <a href="#terms" class="text-primary hover:underline">Syarat &amp; Ketentuan</a> WiseShop.
+      </p>
+    </section>
+  </main>
+
+
+
+</body></html>

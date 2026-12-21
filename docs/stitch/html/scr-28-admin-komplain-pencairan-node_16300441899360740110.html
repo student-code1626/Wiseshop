@@ -1,0 +1,216 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCR-28 Admin Komplain &amp; Pencairan — WiseShop Admin Console</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="82bc72e0b4f149be===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sky-blue': '#2C99D6',
+        'sky-blue-dark': '#1B7FB8',
+        'sky-blue-soft': '#E8F4FB',
+        'ai-gradient-end': '#1B6FD1',
+        'scarlet': '#FF3B2F',
+        'scarlet-dark': '#E02A1E',
+        'scarlet-soft': '#FFEDEA',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-page': '#F8FAFC',
+        'surface-seller': '#F1F5F9',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'border': '#E2E8F0',
+        'admin-sidebar': '#0F172A',
+        'on-admin-sidebar': '#F8FAFC',
+        'admin-sidebar-muted': '#94A3B8',
+        'primary': '#176FA3',
+        'on-primary': '#FFFFFF',
+        'secondary': '#E02A1E',
+        'on-secondary': '#FFFFFF',
+        'success': '#11803B',
+        'success-soft': '#DCFCE7',
+        'warning': '#925E06',
+        'warning-soft': '#FEF3C7',
+        'error': '#B42318',
+        'error-soft': '#FEE4E2',
+        'neutral-badge': '#64748B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'price': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'price-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'price-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-page text-on-surface font-body min-h-screen flex">
+
+  <!-- Dark Ink Left Sidebar (#0F172A, 256px) -->
+  <aside class="w-64 bg-admin-sidebar text-on-admin-sidebar flex flex-col py-lg shrink-0 min-h-screen">
+    <div class="px-lg pb-lg border-b border-on-surface-muted/20 flex items-center gap-sm">
+      <span class="font-headline text-headline-md text-on-admin-sidebar">WiseShop</span>
+      <span class="px-sm py-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm font-semibold">Admin</span>
+    </div>
+
+    <nav aria-label="Menu Admin Console" class="flex-1 py-lg flex flex-col gap-lg">
+      <a href="#dashboard" class="px-lg py-sm text-on-admin-sidebar/90 hover:bg-primary/20 font-body text-body-sm flex items-center gap-md">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">space_dashboard</span>
+        <span>Dashboard</span>
+      </a>
+      <div class="flex flex-col gap-xs">
+        <span class="px-lg font-label text-label-sm text-admin-sidebar-muted uppercase">Verifikasi</span>
+        <a href="#sellers" class="px-lg py-sm text-on-admin-sidebar/90 hover:bg-primary/20 font-body text-body-sm flex items-center justify-between">
+          <span class="inline-flex items-center gap-md"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>Verifikasi Penjual</span>
+          <span class="px-sm rounded-full bg-secondary text-on-secondary font-label text-label-sm">2</span>
+        </a>
+        <a href="#moderation" class="px-lg py-sm text-on-admin-sidebar/90 hover:bg-primary/20 font-body text-body-sm flex items-center justify-between">
+          <span class="inline-flex items-center gap-md"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>Moderasi Produk</span>
+          <span class="px-sm rounded-full bg-secondary text-on-secondary font-label text-label-sm">4</span>
+        </a>
+      </div>
+      <div class="flex flex-col gap-xs">
+        <span class="px-lg font-label text-label-sm text-admin-sidebar-muted uppercase">Transaksi</span>
+        <a href="#disputes" aria-current="page" class="px-lg py-sm bg-primary/30 border-l-4 border-sky-blue text-on-admin-sidebar font-label text-label-lg flex items-center justify-between">
+          <span class="inline-flex items-center gap-md"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">gavel</span>Komplain &amp; Pencairan</span>
+          <span class="px-sm rounded-full bg-secondary text-on-secondary font-label text-label-sm">2</span>
+        </a>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- Right Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="sticky top-0 z-40 h-14 bg-surface border-b border-border px-xl flex items-center justify-between">
+      <span class="font-label text-label-sm text-on-surface-muted">Admin Console / Komplain &amp; Pencairan Dana</span>
+      <div class="flex items-center gap-sm">
+        <span class="w-8 h-8 rounded-full bg-admin-sidebar text-on-admin-sidebar font-label text-label-sm font-bold inline-flex items-center justify-center">A</span>
+        <span class="font-label text-label-sm text-on-surface font-semibold">Admin WiseShop</span>
+      </div>
+    </header>
+
+    <main class="flex-1 p-xl flex flex-col gap-lg">
+      <h1 class="font-headline text-headline-lg text-on-surface">Komplain Manual &amp; Pencairan Dana</h1>
+
+      <!-- Komplain Terbuka (D6) -->
+      <section class="bg-surface border border-border rounded-md p-xl flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface">Komplain Pembeli Aktif (Dana Ditahan)</h2>
+          <span class="px-sm py-xs rounded-full bg-error-soft text-error font-label text-label-sm">2 Kasus Perlu Keputusan</span>
+        </div>
+
+        <div class="border border-border rounded-md p-lg flex items-center justify-between gap-lg">
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center gap-sm">
+              <span class="font-semibold text-primary tabular-nums">WS-261213-004</span>
+              <span class="text-label-sm text-on-surface-muted">· Pembeli: Andi Wijaya vs Toko: Aksesoris Jakarta</span>
+            </div>
+            <p class="text-body-sm text-on-surface">Alasan: <em>&#34;Kotak mouse penyok dan dongle USB tidak ada di dalam paket.&#34;</em></p>
+            <p class="text-label-sm text-on-surface-muted tabular-nums">Dana ditahan: <strong>Rp1.511.000</strong> · Bukti foto terlampir (2)</p>
+          </div>
+          <div class="flex items-center gap-sm shrink-0">
+            <button type="button" class="min-h-10 px-md rounded bg-secondary text-on-secondary font-label text-label-sm">Refund Pembeli</button>
+            <button type="button" class="min-h-10 px-md rounded bg-success text-on-primary font-label text-label-sm">Lepas ke Penjual</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Permintaan Pencairan Penjual -->
+      <section class="bg-surface border border-border rounded-md overflow-hidden">
+        <div class="px-xl py-md border-b border-border">
+          <h2 class="font-headline text-headline-md text-on-surface">Antrean Pencairan Saldo Penjual</h2>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-body-sm">
+            <thead class="bg-surface-page border-b border-border">
+              <tr class="h-10">
+                <th class="px-lg font-label text-label-sm text-on-surface-muted uppercase">ID Pencairan</th>
+                <th class="px-lg font-label text-label-sm text-on-surface-muted uppercase">Toko</th>
+                <th class="px-lg font-label text-label-sm text-on-surface-muted uppercase">Rekening Tujuan</th>
+                <th class="px-lg font-label text-label-sm text-on-surface-muted uppercase text-right">Nominal</th>
+                <th class="px-lg font-label text-label-sm text-on-surface-muted uppercase text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+              <tr class="h-12">
+                <td class="px-lg font-semibold tabular-nums">WD-261216-001</td>
+                <td class="px-lg">Bandung Laptop Hub</td>
+                <td class="px-lg tabular-nums">BCA 1234567890 a.n. Budi Santoso</td>
+                <td class="px-lg text-right font-semibold tabular-nums">Rp10.000.000</td>
+                <td class="px-lg text-right"><button type="button" class="px-md py-xs rounded bg-success text-on-primary font-label text-label-sm">Setujui Transfer</button></td>
+              </tr>
+              <tr class="h-12">
+                <td class="px-lg font-semibold tabular-nums">WD-261216-002</td>
+                <td class="px-lg">Toko Jam Bandung</td>
+                <td class="px-lg tabular-nums">Mandiri 13100998877 a.n. Hendra</td>
+                <td class="px-lg text-right font-semibold tabular-nums">Rp3.200.000</td>
+                <td class="px-lg text-right"><button type="button" class="px-md py-xs rounded bg-success text-on-primary font-label text-label-sm">Setujui Transfer</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,698 @@
+{
+  "projectId": "4079345849973596701",
+  "screens": [
+    {
+      "id": "node_2478789646782010676",
+      "title": "SCR-01 Beranda",
+      "device": "DESKTOP",
+      "width": 1440,
+      "height": 3018,
+      "html": "html/scr-01-beranda-node_2478789646782010676.html",
+      "png": "png/scr-01-beranda-node_2478789646782010676.png"
+    },
+    {
+      "id": "node_8599768371136627451",
+      "title": "SCR-01 Beranda (Mobile)",
+      "device": "MOBILE",
+      "width": 390,
+      "height": 1190,
+      "html": "html/scr-01-beranda-mobile-node_8599768371136627451.html",
+      "png": "png/scr-01-beranda-mobile-node_8599768371136627451.png"
+    },
+    {
+      "id": "node_11446944292252114073",
+      "title": "SCR-04 WiseAI",
+      "device": "DESKTOP",
+      "width": 1440,
+      "height": 1092,
+      "html": "html/scr-04-wiseai-node_11446944292252114073.html",
+      "png": "png/scr-04-wiseai-node_11446944292252114073.png"
+    },
+    {
+      "id": "node_16300184522284782841",
+      "title": "SCR-15 Seller Beranda",
+      "device": "DESKTOP",
+      "width": 1440,
+      "height": 1024,
+      "html": "html/scr-15-seller-beranda-node_16300184522284782841.html",
+      "png": "png/scr-15-seller-beranda-node_16300184522284782841.png"
+    },
+    {
+      "id": "node_10357858409543861636",
+      "title": "SCR-22 Admin Dashboard",
+      "device": "DESKTOP",
+      "width": 1440,
+      "height": 1024,
+      "html": "html/scr-22-admin-dashboard-node_10357858409543861636.html",
+      "png": "png/scr-22-admin-dashboard-node_10357858409543861636.png"
+    },
+    {
+      "id": "node_7342884045941772872",
+      "title": "SCR-02 Hasil Pencarian dan Kategori",
+      "device": "DESKTOP",
+      "width": 1440,
+      "height": 3867,
+      "html": "html/scr-02-hasil-pencarian-dan-kategori-node_7342884045941772872.html",
+      "png": "png/scr-02-hasil-pencarian-dan-kategori-node_7342884045941772872.png"
+    },
+    {
+      "id": "node_4744746841797466594",
+      "title": "SCR-03 Detail Produk",
+      "device": "DESKTOP",
+      "width": 1440,
+      "height": 1550,
+      "html": "html/scr-03-detail-produk-node_4744746841797466594.html",
+      "png": "png/scr-03-detail-produk-node_4744746841797466594.png"
+    },
+    {
+      "id": "node_8573945373446971499",
+      "title": "SCR-06 Keranjang",
+      "device": "DESKTOP",
+      "width": 1440,
+      "height": 1069,
+      "html": "html/scr-06-keranjang-node_8573945373446971499.html",
+      "png": "png/scr-06-keranjang-node_8573945373446971499.png"
+    },
+    {
+      "id": "node_3290599085675347337",
+      "title": "SCR-07 Checkout",
+      "device": "DESKTOP",
+      "width": 1440,
+      "height": 1024,
+      "html": "html/scr-07-checkout-node_3290599085675347337.html",
+      "png": "png/scr-07-checkout-node_3290599085675347337.png"
+    },
+    {
+      "id": "node_1952124444374439947",
+      "title": "SCR-16 Seller Produk Saya",
+      "device": "DESKTOP",
+      "width": 1440,
+      "height": 1024,
+      "html": "html/scr-16-seller-produk-saya-node_1952124444374439947.html",
+      "png": "png/scr-16-seller-produk-saya-node_1952124444374439947.png"
+    },
+    {
+      "id": "node_13537652753513753603",
+      "title": "SCR-18 Seller Pesanan",
+      "device": "DESKTOP",
+      "width": 1440,
+      "height": 1024,
+      "html": "html/scr-18-seller-pesanan-node_13537652753513753603.html",
+      "png": "png/scr-18-seller-pesanan-node_13537652753513753603.png"
+    },
+    {
+      "id": "node_13791948124540279715",
+      "title": "SCR-23 Admin Verifikasi Penjual",
+      "device": "DESKTOP",
+      "width": 1440,
+      "height": 1024,
+      "html": "html/scr-23-admin-verifikasi-penjual-node_13791948124540279715.html",
+      "png": "png/scr-23-admin-verifikasi-penjual-node_13791948124540279715.png"
+    },
+    {
+      "id": "node_12804223866193219390",
+      "title": "SCR-26b Admin Moderasi Produk Tinjau",
+      "device": "DESKTOP",
+      "width": 1440,
+      "height": 1024,
+      "html": "html/scr-26b-admin-moderasi-produk-tinjau-node_12804223866193219390.html",
+      "png": "png/scr-26b-admin-moderasi-produk-tinjau-node_12804223866193219390.png"
+    },
+    {
+      "id": "node_4063229586426157127",
+      "title": "SCR-08a Pembayaran Menunggu",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1024,
+      "html": "html/scr-08a-pembayaran-menunggu-node_4063229586426157127.html",
+      "png": "png/scr-08a-pembayaran-menunggu-node_4063229586426157127.png"
+    },
+    {
+      "id": "node_2912124903875922409",
+      "title": "SCR-08b Pembayaran Berhasil",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1024,
+      "html": "html/scr-08b-pembayaran-berhasil-node_2912124903875922409.html",
+      "png": "png/scr-08b-pembayaran-berhasil-node_2912124903875922409.png"
+    },
+    {
+      "id": "node_17684309361572589930",
+      "title": "SCR-12a Pesanan Saya",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1024,
+      "html": "html/scr-12a-pesanan-saya-node_17684309361572589930.html",
+      "png": "png/scr-12a-pesanan-saya-node_17684309361572589930.png"
+    },
+    {
+      "id": "node_545003862479050101",
+      "title": "SCR-12b Detail Pesanan",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1024,
+      "html": "html/scr-12b-detail-pesanan-node_545003862479050101.html",
+      "png": "png/scr-12b-detail-pesanan-node_545003862479050101.png"
+    },
+    {
+      "id": "node_11303218206984367000",
+      "title": "SCR-09a Masuk",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1024,
+      "html": "html/scr-09a-masuk-node_11303218206984367000.html",
+      "png": "png/scr-09a-masuk-node_11303218206984367000.png"
+    },
+    {
+      "id": "node_9540596796569729249",
+      "title": "SCR-09b Verifikasi OTP",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1024,
+      "html": "html/scr-09b-verifikasi-otp-node_9540596796569729249.html",
+      "png": "png/scr-09b-verifikasi-otp-node_9540596796569729249.png"
+    },
+    {
+      "id": "node_10387078630981787994",
+      "title": "SCR-17 Seller Tambah Produk",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1450,
+      "html": "html/scr-17-seller-tambah-produk-node_10387078630981787994.html",
+      "png": "png/scr-17-seller-tambah-produk-node_10387078630981787994.png"
+    },
+    {
+      "id": "node_6895189192821773692",
+      "title": "SCR-05 Bandingkan Produk",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1372,
+      "html": "html/scr-05-bandingkan-produk-node_6895189192821773692.html",
+      "png": "png/scr-05-bandingkan-produk-node_6895189192821773692.png"
+    },
+    {
+      "id": "node_17440667709039042532",
+      "title": "SCR-13 Wishlist",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1024,
+      "html": "html/scr-13-wishlist-node_17440667709039042532.html",
+      "png": "png/scr-13-wishlist-node_17440667709039042532.png"
+    },
+    {
+      "id": "node_12984712357863246084",
+      "title": "SCR-14 Profil Toko Publik",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1024,
+      "html": "html/scr-14-profil-toko-publik-node_12984712357863246084.html",
+      "png": "png/scr-14-profil-toko-publik-node_12984712357863246084.png"
+    },
+    {
+      "id": "node_4390732075641161301",
+      "title": "SCR-20 Seller Saldo & Pencairan",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1024,
+      "html": "html/scr-20-seller-saldo-pencairan-node_4390732075641161301.html",
+      "png": "png/scr-20-seller-saldo-pencairan-node_4390732075641161301.png"
+    },
+    {
+      "id": "node_8254841389477600213",
+      "title": "SCR-24 Admin Kategori & Komisi",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1024,
+      "html": "html/scr-24-admin-kategori-komisi-node_8254841389477600213.html",
+      "png": "png/scr-24-admin-kategori-komisi-node_8254841389477600213.png"
+    },
+    {
+      "id": "node_8141163232750015309",
+      "title": "SCR-25 Admin Voucher & Promo",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1024,
+      "html": "html/scr-25-admin-voucher-promo-node_8141163232750015309.html",
+      "png": "png/scr-25-admin-voucher-promo-node_8141163232750015309.png"
+    },
+    {
+      "id": "node_12287237933134651006",
+      "title": "SCR-19 Seller Ulasan & Tanya Jawab",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1024,
+      "html": "html/scr-19-seller-ulasan-tanya-jawab-node_12287237933134651006.html",
+      "png": "png/scr-19-seller-ulasan-tanya-jawab-node_12287237933134651006.png"
+    },
+    {
+      "id": "node_9664306836659731126",
+      "title": "SCR-26a Admin Moderasi Produk",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1024,
+      "html": "html/scr-26a-admin-moderasi-produk-node_9664306836659731126.html",
+      "png": "png/scr-26a-admin-moderasi-produk-node_9664306836659731126.png"
+    },
+    {
+      "id": "node_16300441899360740110",
+      "title": "SCR-28 Admin Komplain & Pencairan",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1024,
+      "html": "html/scr-28-admin-komplain-pencairan-node_16300441899360740110.html",
+      "png": "png/scr-28-admin-komplain-pencairan-node_16300441899360740110.png"
+    },
+    {
+      "id": "node_15047781673510741743",
+      "title": "SCR-03 Detail Produk (Mobile)",
+      "device": "MOBILE",
+      "width": 390,
+      "height": 988,
+      "html": "html/scr-03-detail-produk-mobile-node_15047781673510741743.html",
+      "png": "png/scr-03-detail-produk-mobile-node_15047781673510741743.png"
+    },
+    {
+      "id": "node_13127565275393171686",
+      "title": "SCR-07 Checkout (Mobile)",
+      "device": "MOBILE",
+      "width": 390,
+      "height": 884,
+      "html": "html/scr-07-checkout-mobile-node_13127565275393171686.html",
+      "png": "png/scr-07-checkout-mobile-node_13127565275393171686.png"
+    },
+    {
+      "id": "node_15589466755358139437",
+      "title": "SCR-03 [L07] Acer Nitro V 16S",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1516,
+      "html": "html/scr-03-l07-acer-nitro-v-16s-node_15589466755358139437.html",
+      "png": "png/scr-03-l07-acer-nitro-v-16s-node_15589466755358139437.png"
+    },
+    {
+      "id": "node_9788698775746330027",
+      "title": "SCR-03 [P04] Samsung Galaxy A57 5G",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1540,
+      "html": "html/scr-03-p04-samsung-galaxy-a57-5g-node_9788698775746330027.html",
+      "png": "png/scr-03-p04-samsung-galaxy-a57-5g-node_9788698775746330027.png"
+    },
+    {
+      "id": "node_15943116146634588196",
+      "title": "SCR-03 [P06] iPhone 17",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1540,
+      "html": "html/scr-03-p06-iphone-17-node_15943116146634588196.html",
+      "png": "png/scr-03-p06-iphone-17-node_15943116146634588196.png"
+    },
+    {
+      "id": "node_1281354091833552083",
+      "title": "SCR-03 [A03] JBL Tune 520BT",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1540,
+      "html": "html/scr-03-a03-jbl-tune-520bt-node_1281354091833552083.html",
+      "png": "png/scr-03-a03-jbl-tune-520bt-node_1281354091833552083.png"
+    },
+    {
+      "id": "node_8935120124450615219",
+      "title": "SCR-03 [L01] Apple MacBook Neo",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1540,
+      "html": "html/scr-03-l01-apple-macbook-neo-node_8935120124450615219.html",
+      "png": "png/scr-03-l01-apple-macbook-neo-node_8935120124450615219.png"
+    },
+    {
+      "id": "node_11012665444757847027",
+      "title": "SCR-03 [L05] ASUS Vivobook S 14 OLED",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1516,
+      "html": "html/scr-03-l05-asus-vivobook-s-14-oled-node_11012665444757847027.html",
+      "png": "png/scr-03-l05-asus-vivobook-s-14-oled-node_11012665444757847027.png"
+    },
+    {
+      "id": "node_5544467355029409705",
+      "title": "SCR-03 [A01] Logitech MX Master 3S",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1540,
+      "html": "html/scr-03-a01-logitech-mx-master-3s-node_5544467355029409705.html",
+      "png": "png/scr-03-a01-logitech-mx-master-3s-node_5544467355029409705.png"
+    },
+    {
+      "id": "node_6255402689058107993",
+      "title": "SCR-03 [B02] Funiculi Funicula",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1516,
+      "html": "html/scr-03-b02-funiculi-funicula-node_6255402689058107993.html",
+      "png": "png/scr-03-b02-funiculi-funicula-node_6255402689058107993.png"
+    },
+    {
+      "id": "node_2529676480005013967",
+      "title": "SCR-03 [J01] Casio G-Shock GA-700-1B",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1516,
+      "html": "html/scr-03-j01-casio-g-shock-ga-700-1b-node_2529676480005013967.html",
+      "png": "png/scr-03-j01-casio-g-shock-ga-700-1b-node_2529676480005013967.png"
+    },
+    {
+      "id": "node_4536973038681556044",
+      "title": "SCR-03 K01 Komik One Piece Vol. 108",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1384,
+      "html": "html/scr-03-k01-komik-one-piece-vol-108-node_4536973038681556044.html",
+      "png": "png/scr-03-k01-komik-one-piece-vol-108-node_4536973038681556044.png"
+    },
+    {
+      "id": "node_10380350067919541133",
+      "title": "SCR-03 B05 Atomic Habits",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1402,
+      "html": "html/scr-03-b05-atomic-habits-node_10380350067919541133.html",
+      "png": "png/scr-03-b05-atomic-habits-node_10380350067919541133.png"
+    },
+    {
+      "id": "node_6888781831202377982",
+      "title": "SCR-03 J02 Casio Baby-G BA-110X",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1402,
+      "html": "html/scr-03-j02-casio-baby-g-ba-110x-node_6888781831202377982.html",
+      "png": "png/scr-03-j02-casio-baby-g-ba-110x-node_6888781831202377982.png"
+    },
+    {
+      "id": "node_16615995090919096762",
+      "title": "SCR-03 E01 Anker PowerCore 20000mAh",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1408,
+      "html": "html/scr-03-e01-anker-powercore-20000mah-node_16615995090919096762.html",
+      "png": "png/scr-03-e01-anker-powercore-20000mah-node_16615995090919096762.png"
+    },
+    {
+      "id": "node_5853739361498392266",
+      "title": "SCR-03 A04 Keychron K2 Pro",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1426,
+      "html": "html/scr-03-a04-keychron-k2-pro-node_5853739361498392266.html",
+      "png": "png/scr-03-a04-keychron-k2-pro-node_5853739361498392266.png"
+    },
+    {
+      "id": "node_7664504035170617467",
+      "title": "SCR-03 E02 iPad Air M2 11 inci",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1444,
+      "html": "html/scr-03-e02-ipad-air-m2-11-inci-node_7664504035170617467.html",
+      "png": "png/scr-03-e02-ipad-air-m2-11-inci-node_7664504035170617467.png"
+    },
+    {
+      "id": "node_6888781831202378463",
+      "title": "SCR-03 L06 Acer Aspire Lite 14",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1384,
+      "html": "html/scr-03-l06-acer-aspire-lite-14-node_6888781831202378463.html",
+      "png": "png/scr-03-l06-acer-aspire-lite-14-node_6888781831202378463.png"
+    },
+    {
+      "id": "node_8018970781038296126",
+      "title": "SCR-00 Survei Personalisasi",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1024,
+      "html": "html/scr-00-survei-personalisasi-node_8018970781038296126.html",
+      "png": "png/scr-00-survei-personalisasi-node_8018970781038296126.png"
+    },
+    {
+      "id": "node_5043796790869024492",
+      "title": "SCR-00 Survei Personalisasi (Mobile)",
+      "device": "MOBILE",
+      "width": 390,
+      "height": 884,
+      "html": "html/scr-00-survei-personalisasi-mobile-node_5043796790869024492.html",
+      "png": "png/scr-00-survei-personalisasi-mobile-node_5043796790869024492.png"
+    },
+    {
+      "id": "node_16591767001660303511",
+      "title": "SCR-03 P07 Xiaomi 15 Ultra 5G",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1552,
+      "html": "html/scr-03-p07-xiaomi-15-ultra-5g-node_16591767001660303511.html",
+      "png": "png/scr-03-p07-xiaomi-15-ultra-5g-node_16591767001660303511.png"
+    },
+    {
+      "id": "node_8648621371392121662",
+      "title": "SCR-03 E03 Galaxy Tab S10 FE",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1516,
+      "html": "html/scr-03-e03-galaxy-tab-s10-fe-node_8648621371392121662.html",
+      "png": "png/scr-03-e03-galaxy-tab-s10-fe-node_8648621371392121662.png"
+    },
+    {
+      "id": "node_8775553540161960978",
+      "title": "SCR-03 A05 Sony WH-1000XM5",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1517,
+      "html": "html/scr-03-a05-sony-wh-1000xm5-node_8775553540161960978.html",
+      "png": "png/scr-03-a05-sony-wh-1000xm5-node_8775553540161960978.png"
+    },
+    {
+      "id": "node_13788596603698553794",
+      "title": "SCR-03 A06 UGREEN Nexode 100W",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1517,
+      "html": "html/scr-03-a06-ugreen-nexode-100w-node_13788596603698553794.html",
+      "png": "png/scr-03-a06-ugreen-nexode-100w-node_13788596603698553794.png"
+    },
+    {
+      "id": "node_1990298891254036863",
+      "title": "SCR-03 N01 Laut Bercerita",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1499,
+      "html": "html/scr-03-n01-laut-bercerita-node_1990298891254036863.html",
+      "png": "png/scr-03-n01-laut-bercerita-node_1990298891254036863.png"
+    },
+    {
+      "id": "node_12499491850391688572",
+      "title": "SCR-03 N02 Bumi Tere Liye",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1446,
+      "html": "html/scr-03-n02-bumi-tere-liye-node_12499491850391688572.html",
+      "png": "png/scr-03-n02-bumi-tere-liye-node_12499491850391688572.png"
+    },
+    {
+      "id": "node_9438382999969018609",
+      "title": "SCR-03 N03 Cantik Itu Luka",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1446,
+      "html": "html/scr-03-n03-cantik-itu-luka-node_9438382999969018609.html",
+      "png": "png/scr-03-n03-cantik-itu-luka-node_9438382999969018609.png"
+    },
+    {
+      "id": "node_15602644237449461106",
+      "title": "SCR-03 N04 Yellowface",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1446,
+      "html": "html/scr-03-n04-yellowface-node_15602644237449461106.html",
+      "png": "png/scr-03-n04-yellowface-node_15602644237449461106.png"
+    },
+    {
+      "id": "node_13409136437199103377",
+      "title": "SCR-03 K02 Jujutsu Kaisen Vol. 26",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1446,
+      "html": "html/scr-03-k02-jujutsu-kaisen-vol-26-node_13409136437199103377.html",
+      "png": "png/scr-03-k02-jujutsu-kaisen-vol-26-node_13409136437199103377.png"
+    },
+    {
+      "id": "node_4373832775830076185",
+      "title": "SCR-03 K03 Kimetsu no Yaiba Vol. 23",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1446,
+      "html": "html/scr-03-k03-kimetsu-no-yaiba-vol-23-node_4373832775830076185.html",
+      "png": "png/scr-03-k03-kimetsu-no-yaiba-vol-23-node_4373832775830076185.png"
+    },
+    {
+      "id": "node_3193203653009133222",
+      "title": "SCR-03 K04 Spy x Family Vol. 13",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1446,
+      "html": "html/scr-03-k04-spy-x-family-vol-13-node_3193203653009133222.html",
+      "png": "png/scr-03-k04-spy-x-family-vol-13-node_3193203653009133222.png"
+    },
+    {
+      "id": "node_1088448280237375016",
+      "title": "SCR-03 K05 Detektif Conan Vol. 104",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1446,
+      "html": "html/scr-03-k05-detektif-conan-vol-104-node_1088448280237375016.html",
+      "png": "png/scr-03-k05-detektif-conan-vol-104-node_1088448280237375016.png"
+    },
+    {
+      "id": "node_12538766785323498013",
+      "title": "SCR-03 B06 Filosofi Teras",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1446,
+      "html": "html/scr-03-b06-filosofi-teras-node_12538766785323498013.html",
+      "png": "png/scr-03-b06-filosofi-teras-node_12538766785323498013.png"
+    },
+    {
+      "id": "node_4934012420728430935",
+      "title": "SCR-03 B07 The Psychology of Money",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1446,
+      "html": "html/scr-03-b07-the-psychology-of-money-node_4934012420728430935.html",
+      "png": "png/scr-03-b07-the-psychology-of-money-node_4934012420728430935.png"
+    },
+    {
+      "id": "node_1213148358425250079",
+      "title": "SCR-03 B08 Sapiens",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1446,
+      "html": "html/scr-03-b08-sapiens-node_1213148358425250079.html",
+      "png": "png/scr-03-b08-sapiens-node_1213148358425250079.png"
+    },
+    {
+      "id": "node_1501579886756133646",
+      "title": "SCR-03 B09 Designing Data-Intensive Apps",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1499,
+      "html": "html/scr-03-b09-designing-data-intensive-apps-node_1501579886756133646.html",
+      "png": "png/scr-03-b09-designing-data-intensive-apps-node_1501579886756133646.png"
+    },
+    {
+      "id": "node_7442997702715179255",
+      "title": "SCR-03 J03 Seiko 5 Sports",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1499,
+      "html": "html/scr-03-j03-seiko-5-sports-node_7442997702715179255.html",
+      "png": "png/scr-03-j03-seiko-5-sports-node_7442997702715179255.png"
+    },
+    {
+      "id": "node_7620273679179516617",
+      "title": "SCR-03 J04 Casio Edifice Slim",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1481,
+      "html": "html/scr-03-j04-casio-edifice-slim-node_7620273679179516617.html",
+      "png": "png/scr-03-j04-casio-edifice-slim-node_7620273679179516617.png"
+    },
+    {
+      "id": "node_11864270453581320158",
+      "title": "SCR-03 J05 Garmin Forerunner 165",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1517,
+      "html": "html/scr-03-j05-garmin-forerunner-165-node_11864270453581320158.html",
+      "png": "png/scr-03-j05-garmin-forerunner-165-node_11864270453581320158.png"
+    },
+    {
+      "id": "node_12633097711871802089",
+      "title": "SCR-03 J06 Alba Prestige Chrono",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1481,
+      "html": "html/scr-03-j06-alba-prestige-chrono-node_12633097711871802089.html",
+      "png": "png/scr-03-j06-alba-prestige-chrono-node_12633097711871802089.png"
+    },
+    {
+      "id": "node_9949870951996893557",
+      "title": "SCR-03 J07 DW Quadro Melrose",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1499,
+      "html": "html/scr-03-j07-dw-quadro-melrose-node_9949870951996893557.html",
+      "png": "png/scr-03-j07-dw-quadro-melrose-node_9949870951996893557.png"
+    },
+    {
+      "id": "node_1498591846340151723",
+      "title": "SCR-03 J08 Casio Sheen Rose Gold",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1499,
+      "html": "html/scr-03-j08-casio-sheen-rose-gold-node_1498591846340151723.html",
+      "png": "png/scr-03-j08-casio-sheen-rose-gold-node_1498591846340151723.png"
+    },
+    {
+      "id": "node_395570416531234467",
+      "title": "SCR-03 J09 Fossil Jacqueline",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1481,
+      "html": "html/scr-03-j09-fossil-jacqueline-node_395570416531234467.html",
+      "png": "png/scr-03-j09-fossil-jacqueline-node_395570416531234467.png"
+    },
+    {
+      "id": "node_17379639759749326729",
+      "title": "SCR-03 J10 Apple Watch SE Gen 2",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1499,
+      "html": "html/scr-03-j10-apple-watch-se-gen-2-node_17379639759749326729.html",
+      "png": "png/scr-03-j10-apple-watch-se-gen-2-node_17379639759749326729.png"
+    },
+    {
+      "id": "node_11549159210874229343",
+      "title": "SCR-03 E04 TP-Link Tapo C210",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1517,
+      "html": "html/scr-03-e04-tp-link-tapo-c210-node_11549159210874229343.html",
+      "png": "png/scr-03-e04-tp-link-tapo-c210-node_11549159210874229343.png"
+    },
+    {
+      "id": "node_4438496011932259055",
+      "title": "SCR-03 E05 LG 27 UltraGear 180Hz",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1499,
+      "html": "html/scr-03-e05-lg-27-ultragear-180hz-node_4438496011932259055.html",
+      "png": "png/scr-03-e05-lg-27-ultragear-180hz-node_4438496011932259055.png"
+    },
+    {
+      "id": "node_1082052481216164619",
+      "title": "SCR-03 E06 Philips Air Fryer 4.1L",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1517,
+      "html": "html/scr-03-e06-philips-air-fryer-4-1l-node_1082052481216164619.html",
+      "png": "png/scr-03-e06-philips-air-fryer-4-1l-node_1082052481216164619.png"
+    },
+    {
+      "id": "node_2644769268682677772",
+      "title": "SCR-03 E07 Epson EcoTank L3210",
+      "device": "DESKTOP",
+      "width": 1280,
+      "height": 1517,
+      "html": "html/scr-03-e07-epson-ecotank-l3210-node_2644769268682677772.html",
+      "png": "png/scr-03-e07-epson-ecotank-l3210-node_2644769268682677772.png"
+    }
+  ]
+}
