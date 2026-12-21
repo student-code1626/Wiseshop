@@ -67,7 +67,7 @@ async function HomeContent({ searchParams }: PageProps<"/">) {
       <CategoryGrid categories={data.categoryList} />
     </Section>
     <Section id="untuk-kamu" title="Untuk Kamu" icon="auto_awesome" className="order-1 lg:order-3">
-      <ProductCarousel products={data.featured} label="Untuk Kamu" />
+      <ProductCarousel products={data.featured} label="Untuk Kamu" interval={5000} />
     </Section>
     <Section id="toko" title="Toko Terverifikasi Pilihan" className="order-5 lg:order-4">
       {data.verifiedStores.length > 0 ? <div className="grid gap-3 md:grid-cols-3 lg:gap-4">
@@ -81,11 +81,11 @@ async function HomeContent({ searchParams }: PageProps<"/">) {
       </div> : <EmptyState title="Belum ada toko terverifikasi" />}
     </Section>
     <Section id="flash-sale" title="Flash Sale" icon="local_fire_department" className="order-4 lg:order-5">
-      <ProductCarousel products={data.discounts} label="Flash Sale" empty="Belum ada produk diskon" />
+      <ProductCarousel products={data.discounts} label="Flash Sale" interval={5500} empty="Belum ada produk diskon" />
     </Section>
     <Section id="terbaru" title="Produk Terbaru" icon="new_releases" className="order-6">
       <Link href="/cari" className="text-sm font-bold text-brand-dark">Lihat semua produk</Link>
-      <ProductCarousel products={data.newest} label="Produk Terbaru" />
+      <ProductCarousel products={data.newest} label="Produk Terbaru" interval={6000} />
     </Section>
     <section className="order-7 flex flex-wrap items-center justify-between gap-4 rounded-card border border-border bg-card p-6 shadow-card">
       <h2 className="font-heading text-section font-bold">Punya barang untuk dijual? Buka toko di WiseShop.</h2>

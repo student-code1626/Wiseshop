@@ -5,20 +5,24 @@ import { redirect } from "next/navigation";
 import { getDb } from "@/db";
 import { addresses, user } from "@/db/schema";
 import { requireUser } from "@/lib/access";
-import { addressInput, checkoutId } from "@/lib/checkout-input";
+import { addressInput, checkoutHref, checkoutId, checkoutSelectionValue, readCheckoutSelection } from "@/lib/checkout-input";
 import { regionByCode } from "@/server/address-regions";
 
 export async function saveAddress(formData: FormData) {
   const owner = await requireUser();
   const checkout = formData.get("lanjut") === "checkout";
+  const selection = checkout ? readCheckoutSelection(formData.get("pilih")) : undefined;
   const id = checkoutId.safeParse(formData.get("id"));
   const input = addressInput.safeParse({ ...Object.fromEntries(formData), isDefault: formData.has("isDefault") });
-  const invalid = "/akun/alamat?status=invalid" + (checkout ? "&lanjut=checkout" : "");
+  const query = new URLSearchParams({ status: "invalid" });
+  if (checkout) query.set("lanjut", "checkout");
+  if (selection) query.set("pilih", checkoutSelectionValue(selection));
+  const invalid = "/akun/alamat?" + query;
   if (!input.success || (formData.has("id") && !id.success)) redirect(invalid);
   const { region: code, ...fields } = input.data;
   const region = code ? await regionByCode(code) : undefined;
   if ((!region && code) || (!region && !id.success)) redirect(invalid);
-  await getDb().transaction(async (tx) => {
+  const savedId = await getDb().transaction(async (tx) => {
     await tx.select({ id: user.id }).from(user).where(eq(user.id, owner.id)).for("update");
     const entries = await tx.select({ id: addresses.id }).from(addresses).where(eq(addresses.userId, owner.id));
     if (id.success && !entries.some((entry) => entry.id === id.data)) return;
@@ -31,15 +35,25 @@ export async function saveAddress(formData: FormData) {
     }
     if (id.success) {
       await tx.update(addresses).set({ ...values, ...location }).where(and(eq(addresses.id, id.data), eq(addresses.userId, owner.id)));
+      return id.data;
     } else if (location) {
-      await tx.insert(addresses).values({ ...values, ...location, userId: owner.id });
+      const [created] = await tx.insert(addresses).values({ ...values, ...location, userId: owner.id }).$returningId();
+      return created.id;
     }
   });
-  redirect(checkout ? "/checkout" : "/akun/alamat");
+  if (!savedId) redirect(invalid);
+  redirect(checkout ? checkoutHref(selection, { alamat: String(savedId) }) : "/akun/alamat");
 }
 
 export async function removeAddress(formData: FormData) {
   const owner = await requireUser();
+  const query = new URLSearchParams();
+  if (formData.get("lanjut") === "checkout") {
+    query.set("lanjut", "checkout");
+    const selection = readCheckoutSelection(formData.get("pilih"));
+    if (selection) query.set("pilih", checkoutSelectionValue(selection));
+  }
+  const path = query.size ? "/akun/alamat?" + query : "/akun/alamat";
   const id = checkoutId.safeParse(formData.get("id"));
   if (!id.success) redirect("/akun/alamat?status=invalid");
   await getDb().transaction(async (tx) => {
@@ -55,5 +69,5 @@ export async function removeAddress(formData: FormData) {
       }
     }
   });
-  redirect("/akun/alamat");
+  redirect(path);
 }

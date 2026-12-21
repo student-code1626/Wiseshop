@@ -32,6 +32,8 @@ Untuk mengaktifkan Google, isi `GOOGLE_CLIENT_ID` dan `GOOGLE_CLIENT_SECRET` dar
 | `npm run start` | Menjalankan build produksi |
 | `npm run lint` | Memeriksa kode dengan ESLint |
 | `npm run typecheck` | Membuat tipe rute dan memeriksa TypeScript |
+| `npm run test:payments` | Menguji pembayaran, webhook, stok, dan pembatalan dengan respons Midtrans tiruan |
+| `npm run test:payments:sandbox` | Membuat dua pesanan uji BNI dan memeriksa pelunasan serta pembatalan di Midtrans Sandbox |
 | `npm run db:generate` | Menghasilkan migrasi Drizzle dari perubahan skema |
 | `npm run db:migrate` | Menerapkan migrasi ke database yang sudah dibuat |
 | `npm run db:seed` | Mengisi database yang sudah dimigrasikan dengan katalog dan akun demo |
@@ -41,11 +43,19 @@ Lihat [skema dan setup database](docs/schema.md) untuk langkah migrasi dan reset
 
 ## Pembayaran demo lokal
 
-Untuk mencoba checkout lokal tanpa kredensial Midtrans, isi `PAYMENT_DEMO_MODE=true` dan gunakan `BETTER_AUTH_URL` dengan host localhost. Mulai ulang server, buat pesanan, lalu klik **Bayar dengan Simulasi**. Pengisian kedua kunci Midtrans mengarahkan pesanan baru ke Sandbox. Jalankan `npm run db:seed` untuk menambahkan tarif demo, termasuk tujuan Bogor.
+Untuk mencoba checkout lokal tanpa kredensial Midtrans, isi `PAYMENT_DEMO_MODE=true` dan gunakan `BETTER_AUTH_URL` dengan host localhost. Mulai ulang server, pilih **Pembayaran Uji Lokal** saat checkout, lalu klik **Selesaikan Pembayaran Uji**. Jika `MIDTRANS_SERVER_KEY` tersedia, checkout baru memakai Virtual Account Midtrans Sandbox. Pada **Pesanan Saya → Belum Bayar**, pembeli dapat membuka kode Virtual Account atau mengganti bank selama batas waktu masih tersedia. Jalankan `npm run db:seed` untuk menambahkan tarif demo, termasuk tujuan Bogor.
 
 Untuk menerima webhook Midtrans, konfigurasi `MIDTRANS_SIGNATURE_SECRET_KEY` dari Access Keys dan daftarkan URL HTTPS yang meneruskan ke `/api/pembayaran/midtrans`. Pada preview localhost, **Periksa Status** membaca status pembayaran langsung dari Midtrans tanpa memerlukan URL webhook publik.
 
+Server Key untuk Virtual Account memerlukan izin **Core API → Write**. Aktifkan **Cancel transaction → Write** agar pengguna bisa mengganti kode yang sudah terbit atau membatalkan transaksi belum lunas, serta **Expire transaction → Write** untuk rekonsiliasi batas waktu. Simpan kunci baru hanya di `.env` lokal dan mulai ulang server setelah menggantinya.
+
+Opsi **Semua kanal Midtrans** memerlukan `MIDTRANS_CLIENT_KEY` dan izin **Snap Checkout → Write** pada Server Key. Snap menampilkan kanal yang aktif di pengaturan Sandbox merchant, termasuk kanal tambahan yang diaktifkan kemudian.
+
+Kedua tes pembayaran memakai MySQL lokal yang sudah dimigrasi dan membersihkan pesanan, produk, serta akun fixture setelah pengujian. Tes Sandbox memakai simulator resmi BNI dan memerlukan Server Key Sandbox dengan izin **Core API → Write** dan **Cancel transaction → Write**. Jika Midtrans menolak pembatalan, tes memastikan status di WiseShop tetap menunggu pembayaran lalu melaporkan kegagalan, beserta referensi transaksi Sandbox yang dibuat khusus untuk uji itu.
+
 Checkout menampilkan subtotal, ongkir, diskon, dan total saat kuantitas, kurir, atau voucher berubah. Satu voucher dapat dipakai per toko. Level member simulasi adalah Bronze, Silver mulai Rp500.000, dan Gold mulai Rp2.000.000 dari nilai barang yang sudah dibayar setelah diskon belanja. Cashback simulasi dicatat setelah pembayaran dan ditampilkan di profil sebagai saldo demo.
+
+WiseAI memakai penyedia model saat `WISE_AI_API_KEY` dan `WISE_AI_MODEL` tersedia. Tanpa konfigurasi penyedia, chat memakai pencarian katalog lokal untuk kata kunci, beberapa kategori, anggaran, dan perbandingan produk.
 
 Referensi pencarian alamat tersedia sebagai `data/address-regions.json.gz`. Ini adalah salinan ringkas 83.712 baris dari [Kode Pos Indonesia oleh Fadil](https://github.com/mrayhanfadil/kodepos-id), bersumber dari nomor.net. Salinan hanya memuat kode wilayah, desa/kelurahan, kecamatan, kabupaten/kota, provinsi, dan kode pos. SHA-256 CSV sumber adalah `5e43dfa7dccf0b183c1c1b7a84d70cbd2462024f159b2f460a794bd2114ce44f`. Pencarian wilayah dan tarif kurir demo memakai sumber data masing-masing.
 

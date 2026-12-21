@@ -1,14 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useState } from "react";
 import { addCartItem } from "@/app/(storefront)/cart-actions";
-import { Badge, Button, Input, Select, buttonClass } from "@/components/ui/controls";
+import { Badge, Button, Input, Select } from "@/components/ui/controls";
 import { Icon } from "@/components/ui/icon";
 import { formatRupiah } from "@/lib/utils";
 import type { getProduct } from "@/server/products";
 import { RatingStars } from "./product-grid";
+import { CompareButton } from "./compare-selection";
 
 type Product = NonNullable<Awaited<ReturnType<typeof getProduct>>>;
 
@@ -58,13 +58,13 @@ export function ProductDetail({ product }: { product: Product }) {
           <Input className="w-20" name="quantity" form="product-cart" type="number" min={1} max={Math.min(variant.stock, 99)}
             value={quantity || ""} onChange={(event) => setQuantity(Number(event.target.value))} required />
         </label>}
-        <form id="product-cart" action={addCartItem} className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-20 grid grid-cols-2 gap-2 border-t border-border bg-card p-2 lg:static lg:flex lg:flex-wrap lg:border-0 lg:p-0">
+        <form id="product-cart" action={addCartItem} className="fixed inset-x-0 bottom-[var(--storefront-dock)] z-20 grid grid-cols-2 gap-2 border-t border-border bg-card p-2 lg:static lg:flex lg:flex-wrap lg:border-0 lg:p-0">
           <input name="slug" type="hidden" value={product.slug} />
           <input name="variantId" type="hidden" value={variant?.id ?? ""} />
           <Button type="submit" name="intent" value="add" variant="outline" disabled={!variant?.stock}>+ Keranjang</Button>
           <Button type="submit" name="intent" value="buy" disabled={!variant?.stock}>Beli Sekarang</Button>
-          <Link href={"/bandingkan?p=" + encodeURIComponent(product.slug)} className={buttonClass("outline", "hidden lg:inline-flex")}>Bandingkan</Link>
         </form>
+        <CompareButton slug={product.slug} name={product.name} />
       </div>
     </div>
   </>;

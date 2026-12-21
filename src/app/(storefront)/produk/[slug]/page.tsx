@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ProductDetail } from "@/components/storefront/product-detail";
 import { ProductGridSkeleton, RatingStars } from "@/components/storefront/product-grid";
+import { StoreRating } from "@/components/storefront/store-rating";
 import { WishlistButton } from "@/components/storefront/wishlist-button";
 import { Badge, buttonClass } from "@/components/ui/controls";
 import { Breadcrumb } from "@/components/ui/navigation";
@@ -14,10 +15,7 @@ import { getDb } from "@/db";
 import { wishlists } from "@/db/schema";
 import { getUser } from "@/lib/access";
 import { slugInput } from "@/lib/catalog-input";
-import { getProduct } from "@/server/products";
-import specifications from "../../../../../data/stitch-product-specifications.json";
-
-const stitchSpecifications: Record<string, string[][]> = specifications;
+import { getProduct, getStoreRating } from "@/server/products";
 
 async function WishlistControl({ slug, productId }: { slug: string; productId: number }) {
   const request = await headers();
@@ -34,7 +32,7 @@ async function Detail({ params }: PageProps<"/produk/[slug]">) {
   if (!parsed.success) notFound();
   const product = await getProduct(parsed.data);
   if (!product) notFound();
-  const stitch = stitchSpecifications[product.slug];
+  const storeRating = await getStoreRating(product.storeId);
   return <div className="space-y-4 pt-4 pb-14 lg:pt-0 lg:pb-0">
     <Breadcrumb items={[{ label: "Beranda", href: "/" }, { label: product.category, href: "/kategori/" + product.categorySlug }, { label: product.name }]} />
     <ProductDetail product={product} />
@@ -47,6 +45,7 @@ async function Detail({ params }: PageProps<"/produk/[slug]">) {
       <div className="min-w-0 flex-1">
         <h2 className="font-heading text-section font-bold">{product.storeName}</h2>
         <p className="text-sm text-muted-foreground">{product.city}</p>
+        <StoreRating {...storeRating} />
       </div>
       <Badge>Terverifikasi</Badge>
       <Link href={"/toko/" + product.storeSlug} className={buttonClass("outline")}>Kunjungi Toko</Link>
@@ -58,20 +57,20 @@ async function Detail({ params }: PageProps<"/produk/[slug]">) {
     <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-start">
       <section className="min-w-0 space-y-3 rounded-card border border-border bg-card p-4">
         <h2 className="font-heading text-section font-bold">Spesifikasi</h2>
-        {stitch?.length ? <dl>{stitch.map(([label, value], index) => <div key={index} className="grid grid-cols-2 gap-3 border-b border-border py-2 text-sm">
+        {product.specs.length ? <dl>{product.specs.map(({ key, label, value }) => <div key={key} className="grid grid-cols-2 gap-3 border-b border-border py-2 text-sm">
           <dt className="text-muted-foreground wrap-anywhere">{label}</dt><dd className="text-right font-medium wrap-anywhere">{value}</dd>
-        </div>)}</dl> : null}
-        {product.specs.length ? <details open={!stitch}><summary className="cursor-pointer text-sm font-bold">Spesifikasi katalog</summary>
-          <dl>{product.specs.map(({ key, label, value }) => <div key={key} className="grid grid-cols-2 gap-3 border-b border-border py-2 text-sm">
-          <dt className="text-muted-foreground wrap-anywhere">{label}</dt><dd className="text-right font-medium wrap-anywhere">{value}</dd>
-        </div>)}</dl></details> : !stitch && <p className="text-sm text-muted-foreground">Spesifikasi belum tersedia.</p>}
+        </div>)}</dl> : <p className="text-sm text-muted-foreground">Spesifikasi belum tersedia.</p>}
         <h2 className="font-heading text-section font-bold">Deskripsi Produk</h2>
         <p className="text-sm whitespace-pre-line wrap-anywhere">{product.description}</p>
       </section>
       <section className="min-w-0 space-y-3 rounded-card border border-border bg-card p-4">
         <h2 className="font-heading text-section font-bold">Ulasan Pembeli</h2>
-        {product.feedback.length ? product.feedback.map((review) => <article key={review.id} className="space-y-1 border-t border-border pt-3 text-sm">
-          <h3 className="font-semibold">{review.name.split(" ")[0]}</h3><RatingStars rating={review.rating} />
+        {product.feedback.length ? product.feedback.map((review) => <article key={review.key} className="space-y-1 border-t border-border pt-3 text-sm">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="font-semibold">{review.demo ? review.name : review.name.split(" ")[0]}</h3>
+            {review.demo && <Badge tone="neutral">Ulasan demo</Badge>}
+          </div>
+          <RatingStars rating={review.rating} />
           <p className="whitespace-pre-line wrap-anywhere">{review.body}</p>
         </article>) : <p className="text-sm text-muted-foreground">Belum ada ulasan.</p>}
       </section>

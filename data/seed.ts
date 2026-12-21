@@ -7,6 +7,7 @@ import {
   productSpecs, productVariants, products, reviews, shipments, shippingRates, stores, user, vouchers, wishlists,
 } from "../src/db/schema.ts";
 import { demoCategories, demoPassword, demoStores, type loadDemoProducts } from "./demo-catalog.ts";
+import { seedDemoReviews } from "./seed-demo-reviews.ts";
 
 const buyerId = "demo-user-buyer";
 const originalOutOfStock: Record<string, number> = {
@@ -129,7 +130,7 @@ export async function seedDemo(connection: Connection, catalog: Awaited<ReturnTy
         storeId, categoryId: requireId(categoryIds.get(entry.category), entry.category),
         name: entry.name, slug: entry.slug, description: entry.description,
         price: entry.price, compareAtPrice: index % 4 === 0 ? entry.price + Math.ceil(entry.price * 0.08 / 1000) * 1000 : null,
-        status: "active", rating: (423 + (index * 17) % 77) / 100, soldCount: 12 + (index * 37) % 401,
+        status: "active", soldCount: 12 + (index * 37) % 401,
       }).onDuplicateKeyUpdate({ set: { id: sql`${products.id}` } });
       const [product] = await tx.select({ id: products.id, storeId: products.storeId, name: products.name })
         .from(products).where(eq(products.slug, entry.slug));
@@ -163,7 +164,10 @@ export async function seedDemo(connection: Connection, catalog: Awaited<ReturnTy
 
       await tx.insert(productSpecs).values(Object.entries(entry.specs).map(([key, value]) => ({
         productId: product.id, specKey: key, specValue: String(value), specNum: typeof value === "number" ? value : null,
-      }))).onDuplicateKeyUpdate({ set: { id: sql`${productSpecs.id}` } });
+      }))).onDuplicateKeyUpdate({ set: {
+        specValue: sql`values(${productSpecs.specValue})`,
+        specNum: sql`values(${productSpecs.specNum})`,
+      } });
 
       const currentImages = await tx.select({ url: productImages.url, altText: productImages.altText }).from(productImages)
         .where(eq(productImages.productId, product.id)).orderBy(productImages.position, productImages.id);
@@ -254,6 +258,8 @@ export async function seedDemo(connection: Connection, catalog: Awaited<ReturnTy
         });
       }
     }
+
+    await seedDemoReviews(tx);
 
     for (const slug of ["lenovo-ideapad-slim-5-14-oled", "laut-bercerita", "seiko-5-sports"]) {
       const productId = requireId(productIndex.get(slug)?.id, slug);

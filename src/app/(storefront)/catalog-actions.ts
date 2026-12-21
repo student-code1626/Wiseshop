@@ -21,7 +21,7 @@ export async function suggestProducts(term: string, category: string) {
     categoryIds = row ? categoryTreeIds(row, all) : [];
   }
   const { items } = await searchProducts({ query: query.data, sort: "terlaris", categoryIds }, 8);
-  return items.map(({ name }) => name);
+  return items.map(({ name, slug }) => ({ name, slug }));
 }
 
 export type WishlistState = { error?: string; saved?: boolean };

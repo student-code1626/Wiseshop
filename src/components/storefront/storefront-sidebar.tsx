@@ -51,7 +51,7 @@ export function StorefrontSidebar({ children }: { children: ReactNode }) {
   return <div className={"grid w-full grid-cols-[minmax(0,1fr)] " + (collapsed
     ? "lg:grid-cols-[4.25rem_minmax(0,1fr)]" : "lg:grid-cols-[13.5rem_minmax(0,1fr)]")}>
     <aside className="hidden border-r border-border bg-card lg:block">
-      <div className="sticky top-16 max-h-[calc(100dvh-4rem)] overflow-y-auto p-2">
+      <div className="sticky top-16 max-h-[calc(100dvh-4rem-var(--storefront-dock))] overflow-y-auto p-2">
         <div className={"flex min-h-11 items-center border-b border-border pb-2 " + (collapsed ? "justify-center" : "justify-between gap-2 pl-2")}>
           {!collapsed && <p className="text-sm font-bold">Menu navigasi</p>}
           <button type="button" aria-label={collapsed ? "Buka sidebar" : "Ciutkan sidebar"}

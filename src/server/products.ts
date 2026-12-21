@@ -1,6 +1,8 @@
 import { and, asc, desc, eq, exists, gte, inArray, lte, sql, type SQL } from "drizzle-orm";
 import { getDb } from "@/db";
-import { categories, orderItems, orders, productImages, products, productSpecs, productVariants, reviews, stores, user, wishlists } from "@/db/schema";
+import { calculateStoreRating, isSeedOrder, reviewTotals } from "@/db/product-ratings";
+import { categories, demoProductReviews, orderItems, orders, payments, productImages, products, productSpecs, productVariants, reviews, stores, user, wishlists } from "@/db/schema";
+import { availableStockColumn } from "./inventory";
 
 const columns = {
   id: products.id, name: products.name, slug: products.slug, price: products.price,
@@ -61,20 +63,22 @@ export const sortOptions = {
 } as const;
 
 export async function searchProducts(filters: {
-  query?: string; categoryIds?: number[]; city?: string; min?: number; max?: number; rating?: number;
+  query?: string; descriptionTerm?: string; categoryIds?: number[]; city?: string; min?: number; max?: number; rating?: number;
   specs?: SpecValue[]; sort?: keyof typeof sortOptions; page?: number; storeId?: number; userId?: string;
 } = {}, limit = pageSize) {
   const db = getDb();
   const sort = { terbaru: desc(products.createdAt), termurah: asc(products.price), termahal: desc(products.price),
     terlaris: desc(products.soldCount), rating: desc(products.rating) };
-  const matches = filters.query?.split(/\s+/).map((word) =>
-    sql`locate(${word}, concat_ws(' ', ${products.name}, ${stores.name})) > 0`) ?? [];
+  const words = filters.query?.match(/[\p{L}\p{N}]+/gu) ?? [];
+  const matches = words.map(orProductMatch);
   const specs = filters.specs?.map(({ key, value }) => exists(db.select({ id: productSpecs.id }).from(productSpecs)
     .where(and(eq(productSpecs.productId, products.id), eq(productSpecs.specKey, key),
       typeof value === "number" ? gte(productSpecs.specNum, value) : eq(productSpecs.specValue, value))))) ?? [];
   const wishlist = filters.userId ? exists(db.select({ id: wishlists.id }).from(wishlists)
     .where(and(eq(wishlists.productId, products.id), eq(wishlists.userId, filters.userId)))) : undefined;
   const rows = await productRows(and(...matches, ...specs, wishlist,
+    filters.query?.trim() && !words.length ? sql`false` : undefined,
+    filters.descriptionTerm ? sql`locate(${filters.descriptionTerm}, ${products.description}) > 0` : undefined,
     filters.categoryIds ? filters.categoryIds.length ? inArray(products.categoryId, filters.categoryIds) : sql`false` : undefined,
     filters.city ? eq(stores.city, filters.city) : undefined,
     filters.min === undefined ? undefined : gte(products.price, filters.min),
@@ -83,6 +87,11 @@ export async function searchProducts(filters: {
     filters.storeId === undefined ? undefined : eq(products.storeId, filters.storeId),
   ), [sort[filters.sort ?? "terbaru"]], limit + 1, ((filters.page ?? 1) - 1) * limit);
   return { items: await withProductImages(rows.slice(0, limit)), hasNext: rows.length > limit };
+}
+
+function orProductMatch(word: string) {
+  return sql`(locate(${word}, concat_ws(' ', ${products.name}, ${stores.name}, ${products.description})) > 0
+    or exists (select 1 from ${categories} where ${categories.id} = ${products.categoryId} and locate(${word}, ${categories.name}) > 0))`;
 }
 
 export async function storeCities() {
@@ -96,6 +105,13 @@ export function approvedStore(slug: string) {
     .from(stores).where(and(eq(stores.slug, slug), eq(stores.status, "approved"))).limit(1).then(([store]) => store);
 }
 
+export async function getStoreRating(storeId: number) {
+  const db = getDb();
+  const activeProducts = await db.select({ id: products.id, soldCount: products.soldCount }).from(products)
+    .where(and(eq(products.storeId, storeId), eq(products.status, "active")));
+  return calculateStoreRating(activeProducts, await reviewTotals(db, activeProducts.map(({ id }) => id)));
+}
+
 function getSpecs(ids: number[]) {
   return getDb().select({ productId: productSpecs.productId, key: productSpecs.specKey, value: productSpecs.specValue })
     .from(productSpecs).where(inArray(productSpecs.productId, ids)).orderBy(asc(productSpecs.id));
@@ -103,28 +119,47 @@ function getSpecs(ids: number[]) {
 
 export async function getProduct(slug: string) {
   const db = getDb();
-  const [row] = await db.select({ ...columns, description: products.description, storeSlug: stores.slug,
+  const [row] = await db.select({ ...columns, description: products.description, storeId: stores.id, storeSlug: stores.slug,
     storeLogo: stores.logoUrl, category: categories.name, categorySlug: categories.slug, fields: categories.specFields })
     .from(products).innerJoin(stores, eq(stores.id, products.storeId)).innerJoin(categories, eq(categories.id, products.categoryId))
     .where(and(visible, eq(products.slug, slug))).limit(1);
   if (!row) return null;
-  const [images, variants, specs, feedback] = await Promise.all([
+  const [images, variants, specs, purchaseReviews, demoReviews] = await Promise.all([
     imagesFor([row.id]),
     db.select({ id: productVariants.id, name: productVariants.name, price: productVariants.price,
-      stock: productVariants.stock, sku: productVariants.sku }).from(productVariants)
+      stock: availableStockColumn, sku: productVariants.sku }).from(productVariants)
       .where(and(eq(productVariants.productId, row.id), eq(productVariants.isActive, true))).orderBy(asc(productVariants.price), asc(productVariants.id)),
     getSpecs([row.id]),
-    db.select({ id: reviews.id, name: user.name, rating: reviews.rating, body: reviews.body, date: reviews.createdAt })
+    db.select({ id: reviews.id, name: user.name, rating: reviews.rating, body: reviews.body, date: reviews.createdAt,
+      demo: sql<boolean>`(${isSeedOrder})`.mapWith(Boolean) })
       .from(reviews).innerJoin(orderItems, eq(reviews.orderItemId, orderItems.id))
       .innerJoin(productVariants, eq(orderItems.variantId, productVariants.id))
       .innerJoin(orders, eq(orderItems.orderId, orders.id)).innerJoin(user, eq(orders.userId, user.id))
+      .innerJoin(payments, eq(orders.paymentId, payments.id))
       .where(eq(productVariants.productId, row.id)).orderBy(desc(reviews.createdAt), desc(reviews.id)).limit(20),
+    db.select({ id: demoProductReviews.id, name: demoProductReviews.reviewerName,
+      rating: demoProductReviews.rating, body: demoProductReviews.body }).from(demoProductReviews)
+      .where(eq(demoProductReviews.productId, row.id)).orderBy(asc(demoProductReviews.id)).limit(2),
   ]);
+  const feedback = [
+    ...purchaseReviews.map((review) => ({ ...review, key: `purchase-${review.id}` })),
+    ...demoReviews.map((review) => ({ ...review, date: null, key: `demo-${review.id}`, demo: true })),
+  ].slice(0, 20);
   return { ...row, images, variants, specs: labelSpecs(specs, row.fields), feedback };
 }
 
 function labelSpecs(specs: Awaited<ReturnType<typeof getSpecs>>, fields: CatalogCategory["fields"]) {
-  return specs.map(({ key, value }) => ({ key, value, label: fields?.find((field) => field.key === key)?.label ?? key.replaceAll("_", " ") }));
+  return specs.map(({ key, value }) => {
+    const field = fields?.find((item) => item.key === key);
+    const hasNumericValue = field?.type === "number" && value.trim() !== "" && Number.isFinite(Number(value));
+    const formatted = hasNumericValue ? Number(value).toLocaleString("id-ID", { maximumFractionDigits: 4 }) : value;
+
+    return {
+      key,
+      label: field?.label ?? key.replaceAll("_", " "),
+      value: hasNumericValue && field.unit ? `${formatted} ${field.unit}` : formatted,
+    };
+  });
 }
 
 export async function compareProducts(slugs: string[]) {

@@ -4,11 +4,12 @@ import { and, eq, inArray } from "drizzle-orm";
 import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
 import { getDb } from "@/db";
-import { notifications, orders, shipments } from "@/db/schema";
+import { notifications, orderReturns, orders, shipments } from "@/db/schema";
 import { requireUser } from "@/lib/access";
 import { checkoutId } from "@/lib/checkout-input";
 import { getOrder, reviewOrderItem } from "@/server/orders";
-import { completeDemoPayment, createSnapToken, syncPayment } from "@/server/payment";
+import { cancelBuyerPayment, changeBuyerPaymentMethod, completeDemoPayment, createSnapToken, manageBankPayment, PaymentPermissionDenied, syncPayment } from "@/server/payment";
+import { bankPaymentMethod } from "@/lib/payment-methods";
 import { demoPaymentsEnabled, isDemoPayment } from "@/server/payment-mode";
 
 export async function payDemoOrder(orderId: number) {
@@ -53,6 +54,48 @@ export async function refreshPayment(orderId: number) {
   redirect(`/pesanan/${parsed.data}/bayar`);
 }
 
+export async function cancelOrderPayment(orderId: number) {
+  const user = await requireUser();
+  const parsed = checkoutId.safeParse(orderId);
+  if (!parsed.success) notFound();
+  const order = await getOrder(user.id, parsed.data);
+  if (!order) notFound();
+  const path = `/pesanan/${parsed.data}/bayar`;
+  try {
+    await cancelBuyerPayment(order.payment.id, user.id);
+  } catch (error) {
+    redirect(path + (error instanceof PaymentPermissionDenied ? "?status=izin-midtrans" : "?status=gagal-batal"));
+  }
+  redirect(path);
+}
+
+export async function updatePaymentMethod(orderId: number, formData: FormData) {
+  const user = await requireUser();
+  const parsed = checkoutId.safeParse(orderId);
+  if (!parsed.success) notFound();
+  const order = await getOrder(user.id, parsed.data);
+  if (!order) notFound();
+  const path = `/pesanan/${parsed.data}/bayar`;
+  const raw = formData.get("method");
+  const method = bankPaymentMethod.safeParse(raw).data;
+  const reference = formData.get("reference");
+  if (raw !== null && (typeof reference !== "string" || (!method && (raw !== "snap" || !process.env.MIDTRANS_CLIENT_KEY)))) {
+    redirect(path + "?status=metode");
+  }
+  let result;
+  try {
+    if (raw !== null && typeof reference === "string") {
+      result = await changeBuyerPaymentMethod(order.payment.id, user.id, reference, method ?? null);
+    } else {
+      await manageBankPayment(order.payment.id, user.id);
+    }
+  } catch (error) {
+    redirect(path + (error instanceof PaymentPermissionDenied ? "?status=izin-midtrans" : raw === null ? "?status=kode" : "?status=metode-tidak-berubah"));
+  }
+  if (result === "too-late") redirect(path + "?status=waktu-metode");
+  redirect(path);
+}
+
 export async function finishOrder(formData: FormData) {
   const user = await requireUser();
   const id = checkoutId.safeParse(formData.get("id"));
@@ -62,6 +105,9 @@ export async function finishOrder(formData: FormData) {
       eq(orders.id, id.data), eq(orders.userId, user.id), inArray(orders.status, ["shipped", "delivered"]),
     )).for("update");
     if (!order) return;
+    const [retur] = await tx.select({ status: orderReturns.status }).from(orderReturns)
+      .where(eq(orderReturns.orderId, order.id)).for("update");
+    if (retur && retur.status !== "rejected") return;
     await tx.update(orders).set({ status: "completed" }).where(eq(orders.id, order.id));
     await tx.update(shipments).set({ status: "delivered", deliveredAt: new Date() }).where(and(
       eq(shipments.orderId, order.id), eq(shipments.status, "shipped"),

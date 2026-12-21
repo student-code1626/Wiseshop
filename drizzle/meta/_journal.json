@@ -22,6 +22,27 @@
       "when": 1797534610400,
       "tag": "0002_member-vouchers",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1797736862430,
+      "tag": "0003_payment-method",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1797781868867,
+      "tag": "0004_order-operations",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1797812319911,
+      "tag": "0005_demo-product-reviews",
+      "breakpoints": true
     }
   ]
 }

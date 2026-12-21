@@ -12,7 +12,7 @@ export function Toast({ message, failed = false }: { message: string; failed?: b
   </div>;
 }
 
-export function CopyCode({ code }: { code: string }) {
+export function CopyCode({ code, label = "Salin kode" }: { code: string; label?: string }) {
   const [status, setStatus] = useState<"ready" | "copied" | "failed">("ready");
 
   useEffect(() => {
@@ -31,7 +31,7 @@ export function CopyCode({ code }: { code: string }) {
   }
 
   return <>
-    <Button variant="outline" aria-label={"Salin voucher " + code} className="shrink-0" onClick={copy}>{status === "copied" ? "Tersalin" : "Salin"}</Button>
+    <Button variant="outline" aria-label={label} className="shrink-0" onClick={copy}>{status === "copied" ? "Tersalin" : "Salin"}</Button>
     <Toast message={status === "copied" ? "Kode " + code + " disalin." : status === "failed" ? "Salin kode " + code + " secara manual." : ""} failed={status === "failed"} />
   </>;
 }

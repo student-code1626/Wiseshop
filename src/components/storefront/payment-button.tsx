@@ -10,10 +10,11 @@ type SnapWindow = Window & {
     onSuccess: () => void;
     onPending: () => void;
     onError: () => void;
+    onClose: () => void;
   }) => void };
 };
 
-export function PaymentButton({ orderId, clientKey }: { orderId: number; clientKey: string }) {
+export function PaymentButton({ orderId, clientKey, snapHost }: { orderId: number; clientKey: string; snapHost: string }) {
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const [pending, start] = useTransition();
@@ -28,14 +29,14 @@ export function PaymentButton({ orderId, clientKey }: { orderId: number; clientK
         return;
       }
       const refresh = () => start(async () => { await refreshPayment(orderId); });
-      snap.pay(token, { onSuccess: refresh, onPending: refresh, onError: () => setFailed(true) });
+      snap.pay(token, { onSuccess: refresh, onPending: refresh, onClose: refresh, onError: () => setFailed(true) });
     });
   }
 
   return <div className="grid justify-items-start gap-2">
-    <Script src="https://app.sandbox.midtrans.com/snap/snap.js" data-client-key={clientKey}
+    <Script src={snapHost + "/snap/snap.js"} data-client-key={clientKey}
       onReady={() => setReady(true)} onError={() => setFailed(true)} />
-    <Button type="button" onClick={pay} disabled={!ready || pending}>{pending ? "Memuat…" : "Bayar dengan Midtrans"}</Button>
+    <Button type="button" onClick={pay} disabled={!ready || pending}>{pending || (!ready && !failed) ? "Memuat Midtrans…" : "Pilih Kanal di Midtrans"}</Button>
     {failed && <p role="alert" className="text-promo">Pembayaran belum dapat dibuka. Periksa status atau coba lagi.</p>}
   </div>;
 }

@@ -9,7 +9,7 @@ import type { addresses } from "@/db/schema";
 type Address = typeof addresses.$inferSelect;
 type SearchResult = { query: string; matches: AddressRegion[]; failed?: boolean };
 
-export function AddressForm({ address, checkout }: { address?: Address; checkout: boolean }) {
+export function AddressForm({ address, checkout, selection }: { address?: Address; checkout: boolean; selection?: string }) {
   const [query, setQuery] = useState("");
   const [search, setSearch] = useState<SearchResult>();
   const [selected, setSelected] = useState<AddressRegion>();
@@ -36,6 +36,7 @@ export function AddressForm({ address, checkout }: { address?: Address; checkout
   return <form action={saveAddress} className="grid gap-4 sm:grid-cols-2">
     {address && <input type="hidden" name="id" value={address.id} />}
     {checkout && <input type="hidden" name="lanjut" value="checkout" />}
+    {selection && <input type="hidden" name="pilih" value={selection} />}
     <input type="hidden" name="region" value={selected?.code ?? ""} />
     <label className="grid gap-1 text-sm">Nama penerima
       <Input name="recipient" maxLength={160} required autoComplete="shipping name" defaultValue={address?.recipient} />
@@ -57,9 +58,9 @@ export function AddressForm({ address, checkout }: { address?: Address; checkout
         {result && !result.failed && !result.matches.length && <p role="status" className="text-sm text-muted-foreground">
           Wilayah belum ditemukan. Coba kata kunci lain atau kode pos.
         </p>}
-        {!!result?.matches.length && <ul className="max-h-64 overflow-y-auto rounded-md border border-border bg-card">
-          {result.matches.map((match) => <li key={match.code} className="border-b border-border last:border-0">
-            <button type="button" className="grid w-full min-w-0 gap-1 px-3 py-2 text-left text-sm hover:bg-brand-tint"
+        {!!result?.matches.length && <ul aria-label="Pilihan wilayah" className="max-h-64 overflow-y-auto rounded-card border border-border bg-card p-1.5 shadow-card">
+          {result.matches.map((match) => <li key={match.code}>
+            <button type="button" className="grid min-h-11 w-full min-w-0 gap-1 rounded-md px-3 py-2 text-left text-sm hover:bg-brand-tint focus-visible:bg-brand-tint"
               onClick={() => { setSelected(match); setQuery(""); setSearch(undefined); }}>
               <span className="font-bold">{match.village} · {match.postalCode}</span>
               <span className="wrap-anywhere text-muted-foreground">{match.district}, {match.city}, {match.province}</span>

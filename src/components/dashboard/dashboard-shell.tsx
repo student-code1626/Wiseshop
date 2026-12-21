@@ -1,17 +1,19 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
+import { ProfileAvatar } from "@/components/auth/profile-avatar";
 import { SignOut } from "@/components/auth/sign-out";
 import { Badge } from "@/components/ui/controls";
 import { Icon } from "@/components/ui/icon";
+import { requireUser } from "@/lib/access";
 
 const adminGroups = [
   { label: "Verifikasi", entries: [["Verifikasi Penjual", "verified_user", "/admin/toko"], ["Moderasi Produk", "fact_check", "/admin/produk"]] },
   { label: "Katalog", entries: [["Kategori & Atribut", "category", "/admin/kategori"]] },
-  { label: "Transaksi", entries: [["Pesanan", "receipt_long", "/admin/pesanan"], ["Voucher", "confirmation_number", "/admin/voucher"]] },
+  { label: "Transaksi", entries: [["Pesanan", "receipt_long", "/admin/pesanan"], ["Retur", "assignment_return", "/admin/retur"], ["Pencairan", "account_balance_wallet", "/admin/pencairan"], ["Voucher", "confirmation_number", "/admin/voucher"]] },
   { label: "AI & Pengguna", entries: [["Log WiseAI", "auto_awesome", "/admin/wiseai"], ["Pengguna", "group", "/admin/pengguna"]] },
 ];
 const sellerGroups = [
-  { label: "Toko", entries: [["Produk Saya", "inventory_2", "/penjual/produk"], ["Pesanan", "receipt_long", "/penjual/pesanan"], ["Saldo", "account_balance_wallet", "/penjual/saldo"]] },
+  { label: "Toko", entries: [["Produk Saya", "inventory_2", "/penjual/produk"], ["Pesanan", "receipt_long", "/penjual/pesanan"], ["Retur", "assignment_return", "/penjual/retur"], ["Saldo", "account_balance_wallet", "/penjual/saldo"]] },
 ];
 
 function DashboardNav({ admin }: { admin: boolean }) {
@@ -32,6 +34,13 @@ function DashboardNav({ admin }: { admin: boolean }) {
       </section>)}
     </nav>
   );
+}
+
+async function DashboardProfile() {
+  const account = await requireUser();
+  return <Link href="/akun" aria-label={`Akun ${account.name}`} className="grid size-11 place-items-center rounded-full hover:bg-brand-tint">
+    <ProfileAvatar name={account.name} image={account.image} className="size-9" />
+  </Link>;
 }
 
 export function DashboardShell({ admin = false, children }: { admin?: boolean; children: ReactNode }) {
@@ -57,6 +66,7 @@ export function DashboardShell({ admin = false, children }: { admin?: boolean; c
         </div>
         <div className="flex flex-wrap items-center gap-x-4">
           <Link href="/" className="hidden min-h-11 items-center gap-2 text-xs font-semibold text-brand-dark hover:underline sm:flex"><Icon name="storefront" className="!text-base" />Ke Beranda Pembeli</Link>
+          <Suspense fallback={<span className="size-11" />}><DashboardProfile /></Suspense>
           <SignOut />
         </div>
       </header>

@@ -7,6 +7,7 @@ import {
   index,
   int,
   json,
+  mediumtext,
   mysqlEnum,
   mysqlTable,
   text,
@@ -251,9 +252,12 @@ export const payments = mysqlTable("payments", {
   id: id(),
   userId: userId("user_id").notNull().references(() => user.id),
   reference: varchar("reference", { length: 64 }).notNull(),
+  environment: mysqlEnum("environment", ["sandbox", "production", "demo"]).notNull().default("sandbox"),
   amount: uint("amount").notNull(),
   status: mysqlEnum("status", ["pending", "paid", "failed", "expired", "cancelled"]).notNull().default("pending"),
   snapToken: varchar("snap_token", { length: 255 }),
+  method: mysqlEnum("method", ["bca", "bni", "bri", "local"]),
+  paymentCode: varchar("payment_code", { length: 32 }),
   paidAt: date("paid_at"),
   expiresAt: date("expires_at"),
   ...timestamps(),
@@ -268,6 +272,7 @@ export const orders = mysqlTable("orders", {
   userId: userId("user_id").notNull().references(() => user.id),
   storeId: uint("store_id").notNull().references(() => stores.id),
   paymentId: uint("payment_id").notNull().references(() => payments.id),
+  checkoutRequestId: varchar("checkout_request_id", { length: 36 }),
   voucherId: uint("voucher_id").references(() => vouchers.id),
   status: mysqlEnum("status", ["pending", "paid", "processing", "shipped", "delivered", "completed", "cancelled"]).notNull().default("pending"),
   subtotal: uint("subtotal").notNull(),
@@ -280,6 +285,7 @@ export const orders = mysqlTable("orders", {
   ...timestamps(),
 }, (table) => [
   uniqueIndex("orders_payment_store_uq").on(table.paymentId, table.storeId),
+  uniqueIndex("orders_checkout_store_uq").on(table.userId, table.checkoutRequestId, table.storeId),
   index("orders_user_created_idx").on(table.userId, table.createdAt),
   index("orders_store_status_created_idx").on(table.storeId, table.status, table.createdAt),
   index("orders_voucher_status_idx").on(table.voucherId, table.status),
@@ -310,8 +316,43 @@ export const shipments = mysqlTable("shipments", {
   status: mysqlEnum("status", ["pending", "shipped", "delivered"]).notNull().default("pending"),
   shippedAt: date("shipped_at"),
   deliveredAt: date("delivered_at"),
+  trackingCheckedAt: date("tracking_checked_at"),
+  courierHistory: json("courier_history").$type<{ note: string; at: string }[]>(),
   ...timestamps(),
 }, (table) => [uniqueIndex("shipments_order_uq").on(table.orderId)]);
+
+export const orderReturns = mysqlTable("order_returns", {
+  orderId: uint("order_id").primaryKey().references(() => orders.id, { onDelete: "cascade" }),
+  reason: text("reason").notNull(),
+  evidence: mediumtext("evidence"),
+  status: mysqlEnum("status", ["requested", "approved", "rejected", "refunded"]).notNull().default("requested"),
+  sellerNote: text("seller_note"),
+  adminNote: text("admin_note"),
+  refundStartedAt: date("refund_started_at"),
+  refundReference: varchar("refund_reference", { length: 120 }),
+  refundedAt: date("refunded_at"),
+  ...timestamps(),
+}, (table) => [
+  index("order_returns_status_idx").on(table.status),
+  uniqueIndex("order_returns_refund_reference_uq").on(table.refundReference),
+]);
+
+export const sellerPayouts = mysqlTable("seller_payouts", {
+  id: id(),
+  storeId: uint("store_id").notNull().references(() => stores.id, { onDelete: "cascade" }),
+  amount: uint("amount").notNull(),
+  status: mysqlEnum("status", ["requested", "processing", "paid", "rejected"]).notNull().default("requested"),
+  bank: varchar("bank", { length: 80 }).notNull(),
+  accountNumber: varchar("account_number", { length: 32 }).notNull(),
+  accountHolder: varchar("account_holder", { length: 120 }).notNull(),
+  transferReference: varchar("transfer_reference", { length: 120 }),
+  note: varchar("note", { length: 500 }),
+  ...timestamps(),
+}, (table) => [
+  index("seller_payouts_store_status_idx").on(table.storeId, table.status),
+  uniqueIndex("seller_payouts_transfer_uq").on(table.transferReference),
+  check("seller_payouts_amount_positive", sql`${table.amount} > 0`),
+]);
 
 export const reviews = mysqlTable("reviews", {
   id: id(),
@@ -322,6 +363,18 @@ export const reviews = mysqlTable("reviews", {
 }, (table) => [
   uniqueIndex("reviews_order_item_uq").on(table.orderItemId),
   check("reviews_rating_range", sql`${table.rating} between 1 and 5`),
+]);
+
+export const demoProductReviews = mysqlTable("demo_product_reviews", {
+  id: id(),
+  productId: uint("product_id").notNull().references(() => products.id, { onDelete: "cascade" }),
+  position: tinyint("position", { unsigned: true }).notNull(),
+  reviewerName: varchar("reviewer_name", { length: 100 }).notNull(),
+  rating: tinyint("rating", { unsigned: true }).notNull(),
+  body: text("body").notNull(),
+}, (table) => [
+  uniqueIndex("demo_product_reviews_position_uq").on(table.productId, table.position),
+  check("demo_product_reviews_rating_range", sql`${table.rating} between 1 and 5`),
 ]);
 
 export const wishlists = mysqlTable("wishlists", {
@@ -348,6 +401,7 @@ export const aiConversations = mysqlTable("ai_conversations", {
   id: id(),
   userId: userId("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
   title: varchar("title", { length: 160 }),
+  deletedAt: date("deleted_at"),
   ...timestamps(),
 }, (table) => [index("ai_conversations_user_updated_idx").on(table.userId, table.updatedAt)]);
 

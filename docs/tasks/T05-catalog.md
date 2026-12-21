@@ -22,6 +22,10 @@ Filter menghasilkan hasil benar terhadap data seed; detail produk lengkap; mobil
 - Branch memakai basis `t04-layout`. Penggabungan ke `main` mengikuti integrasi T03 dan T04.
 - Lint, typecheck, dan build lulus. Filter gabungan laptop menghasilkan tiga produk dalam urutan yang sama dengan kueri pembanding MySQL. Autocomplete, pilihan varian, serta simpan dan hapus wishlist lulus di Chromium.
 - Edge Headless mengambil 60 screenshot untuk enam layar pada 10 lebar dari 360 hingga 3840 px. Semua pengukuran overflow, skala font, dan tabel lulus. Tinjauan visual pada 390 dan 1440 px menunjukkan konten dan kontrol utama terbaca serta tabel banding dapat digulir di perangkat sempit. Ekspor Stitch menjadi acuan tata letak. Kesamaan piksel belum diukur.
+- Audit lanjutan 21 Desember 2026 memeriksa 60 produk MySQL, 45 halaman detail publik, 15 rute draf, dan tabel perbandingan. Detail memakai spesifikasi katalog yang sama dengan tabel perbandingan. Nilai angka menampilkan satuan dari kategori. ISBN-13 dari 19 produk bacaan lulus pemeriksaan digit kontrol.
+- Referensi edisi dan model yang diperiksa langsung mencakup [Spy × Family Vol. 13](https://www.viz.com/manga-books/manga/spy-x-family-volume-13/product/8161), [Anker A1281](https://support.anker.com/s/product-description?recordId=a085g000004x2BAAAY), [Laut Bercerita](https://www.gramedia.com/products/laut-bercerita), dan [Cantik Itu Luka](https://www.gramedia.com/products/cantik-itu-luka-hc-limited-edition).
+- Jalankan migrasi `0005_demo-product-reviews` sebelum seed. Untuk katalog yang sudah terpasang, `npm run db:seed -- --reviews-only` menyinkronkan ulasan demo dan rating produk tanpa membuat pesanan atau memperbarui stok dan penjualan. Produk draf yang sudah ada ikut mendapat ulasan contoh dan tetap tersembunyi.
+- Audit regresi memverifikasi filter desimal, pertanyaan spesifikasi WiseAI untuk 45 produk aktif, dan penghitungan ulang rating dari ulasan pembelian. Pengujian MySQL mencakup pemilik pesanan, status selesai, pengiriman ulasan bersamaan, serta penolakan perubahan lewat kiriman ulang.
 
 ## Cara uji
 

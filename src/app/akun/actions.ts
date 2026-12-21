@@ -7,7 +7,7 @@ import { getDb } from "@/db";
 import { notifications, user } from "@/db/schema";
 import { requireUser } from "@/lib/access";
 import { nameInput } from "@/lib/auth-input";
-import { removeProfilePhoto, saveProfilePhoto } from "@/server/profile-photo";
+import { InvalidProfilePhoto, removeProfilePhoto, saveProfilePhoto } from "@/server/profile-photo";
 
 export async function updateProfileName(formData: FormData) {
   const account = await requireUser();
@@ -36,18 +36,18 @@ export async function uploadProfilePhoto(formData: FormData) {
   try {
     photo = await saveProfilePhoto(account.id, file);
     await replacePhoto(account.id, photo);
-  } catch {
+  } catch (error) {
     if (photo) await removeProfilePhoto(account.id, photo);
-    redirect("/akun?profil=foto-invalid");
+    redirect(error instanceof InvalidProfilePhoto ? "/akun?profil=foto-invalid" : "/akun?profil=foto-gagal");
   }
-  revalidatePath("/akun");
+  revalidatePath("/", "layout");
   redirect("/akun?profil=foto");
 }
 
 export async function deleteProfilePhoto() {
   const account = await requireUser();
   await replacePhoto(account.id, null);
-  revalidatePath("/akun");
+  revalidatePath("/", "layout");
   redirect("/akun?profil=foto-dihapus");
 }
 

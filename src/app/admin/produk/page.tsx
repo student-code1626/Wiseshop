@@ -1,6 +1,6 @@
 import { desc, eq } from "drizzle-orm";
 import { AdminSection } from "@/components/dashboard/admin-section";
-import { Button } from "@/components/ui/controls";
+import { Button, Select } from "@/components/ui/controls";
 import { getDb } from "@/db";
 import { products, stores } from "@/db/schema";
 import { requireRole } from "@/lib/access";
@@ -22,9 +22,9 @@ async function ProductList({ searchParams }: Props) {
   return <div className="grid gap-3">
     <form className="flex flex-wrap items-end gap-2">
       <label className="grid gap-1 text-sm">Status
-        <select name="status" defaultValue={status ?? ""} className="min-h-11 rounded-md border border-border bg-card px-2">
+        <Select name="status" defaultValue={status ?? ""}>
           <option value="">Semua</option><option value="active">Aktif</option><option value="draft">Draf</option><option value="hidden">Disembunyikan</option>
-        </select>
+        </Select>
       </label>
       <Button type="submit" variant="outline">Terapkan</Button>
     </form>

@@ -7,6 +7,7 @@ import { Dialog } from "@/components/ui/dialog";
 import { EmptyState, Skeleton } from "@/components/ui/feedback";
 import { Icon } from "@/components/ui/icon";
 import { CarouselTrack } from "./carousel-track";
+import { CompareButton } from "./compare-selection";
 
 const grid = "grid min-w-0 grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 lg:gap-4";
 const number = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 1 });
@@ -58,6 +59,7 @@ export function ProductCard({ product }: { product: ProductSummary }) {
           <span className="min-w-0 break-words sm:ml-auto">{product.city}</span>
         </p>
       </div>
+      <CompareButton slug={product.slug} name={product.name} compact />
     </div>
   </article>;
 }
@@ -67,12 +69,11 @@ export function ProductGrid({ products, empty = "Belum ada produk" }: { products
     : <EmptyState title={empty} />;
 }
 
-export function ProductCarousel({ products, label, empty = "Belum ada produk" }: { products: ProductSummary[]; label: string; empty?: string }) {
-  return products.length ? <CarouselTrack label={label}>
-    {products.map((product) => <div key={product.id}
-      className="grid min-w-0 shrink-0 basis-[calc((100%_-_0.75rem)/2)] snap-start sm:basis-[calc((100%_-_1.5rem)/3)] md:basis-[calc((100%_-_2.25rem)/4)] xl:basis-[calc((100%_-_3rem)/5)]">
-      <ProductCard product={product} />
-    </div>)}
+export function ProductCarousel({ products, label, interval, empty = "Belum ada produk" }: {
+  products: ProductSummary[]; label: string; interval: number; empty?: string;
+}) {
+  return products.length ? <CarouselTrack label={label} interval={interval}>
+    {products.map((product) => <ProductCard key={product.id} product={product} />)}
   </CarouselTrack> : <EmptyState title={empty} />;
 }
 

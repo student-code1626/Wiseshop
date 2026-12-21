@@ -8,6 +8,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
+    "test:payments": "tsx --env-file=.env --test tests/payments.test.ts",
+    "test:payments:sandbox": "tsx --env-file=.env --test tests/payments.sandbox.test.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:seed": "node --experimental-strip-types data/seed-database.ts",

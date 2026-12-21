@@ -34,7 +34,7 @@ export function Input({ className, ...props }: ComponentProps<"input">) {
 }
 
 export function Select({ className, ...props }: ComponentProps<"select">) {
-  return <select {...props} className={cn(field, "pr-6", className)} />;
+  return <select {...props} className={cn(field, "wise-select", className)} />;
 }
 
 const tones = {

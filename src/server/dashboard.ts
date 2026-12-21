@@ -1,40 +1,52 @@
-import { and, avg, count, desc, eq, gte, inArray, sum } from "drizzle-orm";
+import { and, count, desc, eq, gte, inArray, lte, sql, sum } from "drizzle-orm";
 import { getDb } from "@/db";
 import { aiConversations, orderItems, orders, payments, products, productVariants, stores, user } from "@/db/schema";
+import { availableStockColumn } from "./inventory";
+import { getStoreRating } from "./products";
+import { sellerProductImages } from "./seller";
 
 const day = 86_400_000;
+const jakartaOffset = 7 * 3_600_000;
 const soldStatuses = ["paid", "processing", "shipped", "delivered", "completed"] as const;
 
 export async function getSellerDashboard(ownerId: string) {
   const db = getDb();
-  const [store] = await db.select({ id: stores.id, name: stores.name, status: stores.status })
+  const [store] = await db.select({ id: stores.id, name: stores.name, status: stores.status, slug: stores.slug })
     .from(stores).where(eq(stores.ownerId, ownerId)).limit(1);
   if (!store) return null;
-  const recent = and(eq(orders.storeId, store.id), gte(orders.createdAt, new Date(Date.now() - 7 * day)));
-  const paid = and(recent, inArray(orders.status, soldStatuses));
+  const now = new Date();
+  const startOfToday = Math.floor((now.getTime() + jakartaOffset) / day) * day - jakartaOffset;
+  const start = new Date(startOfToday - 6 * day);
+  const paidAt = sql<Date>`coalesce(${payments.paidAt}, ${orders.createdAt})`.mapWith(payments.paidAt);
+  const paid = and(eq(orders.storeId, store.id), inArray(orders.status, soldStatuses),
+    gte(paidAt, sql.param(start, payments.paidAt)), lte(paidAt, sql.param(now, payments.paidAt)));
   const activeProducts = and(eq(products.storeId, store.id), eq(products.status, "active"));
 
-  const [[performance], [units], [rating], counts, stock, best, salesRows] = await Promise.all([
-    db.select({ sales: sum(orders.subtotal), orderCount: count() }).from(orders).where(paid),
-    db.select({ total: sum(orderItems.quantity) }).from(orderItems).innerJoin(orders, eq(orders.id, orderItems.orderId)).where(paid),
-    db.select({ value: avg(products.rating) }).from(products).where(and(activeProducts, gte(products.rating, 1))),
+  const [[units], rating, counts, stock, best, salesRows] = await Promise.all([
+    db.select({ total: sum(orderItems.quantity) }).from(orderItems).innerJoin(orders, eq(orders.id, orderItems.orderId))
+      .innerJoin(payments, eq(orders.paymentId, payments.id)).where(paid),
+    getStoreRating(store.id),
     db.select({ status: orders.status, total: count() }).from(orders)
       .where(and(eq(orders.storeId, store.id), inArray(orders.status, ["paid", "processing", "cancelled"]))).groupBy(orders.status),
-    db.select({ id: products.id, total: sum(productVariants.stock) }).from(products)
-      .innerJoin(productVariants, and(eq(productVariants.productId, products.id), eq(productVariants.isActive, true)))
-      .where(activeProducts).groupBy(products.id).having(({ total }) => eq(total, "0")),
+    db.select({ id: products.id, total: sql<number>`coalesce(sum(${availableStockColumn}), 0)` }).from(products)
+      .leftJoin(productVariants, and(eq(productVariants.productId, products.id), eq(productVariants.isActive, true)))
+      .where(activeProducts).groupBy(products.id).having(({ total }) => eq(total, 0)),
     db.select({ id: products.id, name: products.name, price: products.price, sold: products.soldCount })
       .from(products).where(activeProducts).orderBy(desc(products.soldCount), desc(products.id)).limit(4),
-    db.select({ subtotal: orders.subtotal, created: orders.createdAt }).from(orders).where(paid),
+    db.select({ subtotal: orders.subtotal, discount: orders.discount, paidAt }).from(orders)
+      .innerJoin(payments, eq(orders.paymentId, payments.id)).where(paid),
   ]);
   const date = new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", day: "numeric", month: "short" });
   const salesByDay = Array.from({ length: 7 }, (_, index) => {
-    const label = date.format(new Date(Date.now() - (6 - index) * day));
-    return { label, total: salesRows.filter(({ created }) => date.format(created) === label).reduce((total, row) => total + row.subtotal, 0) };
+    const label = date.format(new Date(start.getTime() + index * day));
+    return { label, total: salesRows.filter(({ paidAt }) => date.format(paidAt) === label)
+      .reduce((total, row) => total + row.subtotal - row.discount, 0) };
   });
+  const photos = await sellerProductImages(best.map(({ id }) => id));
   return {
-    store, best, salesByDay, sales: Number(performance.sales), orderCount: performance.orderCount, units: Number(units.total),
-    rating: Number(rating.value), outOfStock: stock.length,
+    store, best: best.map((product) => ({ ...product, image: photos.get(product.id) })), salesByDay,
+    sales: salesByDay.reduce((total, row) => total + row.total, 0), orderCount: salesRows.length, units: Number(units.total),
+    rating: rating.rating, reviewCount: rating.reviewCount, outOfStock: stock.length,
     toShip: counts.filter(({ status }) => status !== "cancelled").reduce((total, row) => total + row.total, 0),
     cancelled: counts.find(({ status }) => status === "cancelled")?.total ?? 0,
   };

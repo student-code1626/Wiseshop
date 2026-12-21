@@ -1,6 +1,6 @@
 # T9 — WiseAI
 
-Status: TODO · Branch: `t09-wiseai` · Dependensi: T3, T5
+Status: IN_PROGRESS · Branch: `t09-wiseai` · Dependensi: T3, T5
 
 ## Checklist
 - [ ] Route handler streaming dengan Vercel AI SDK + OpenRouter (model dari env), hanya server.

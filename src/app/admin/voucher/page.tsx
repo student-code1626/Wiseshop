@@ -20,7 +20,7 @@ function VoucherForm({ voucher }: { voucher?: Voucher }) {
     {voucher && <input type="hidden" name="id" value={voucher.id} />}
     <label className="grid gap-1 text-sm">Kode <Input name="code" required maxLength={80} defaultValue={voucher?.code} /></label>
     <label className="grid gap-1 text-sm">Manfaat <Select name="benefit" defaultValue={voucher?.benefit ?? "discount"}>
-      <option value="discount">Diskon belanja</option><option value="shipping">Potongan ongkir</option><option value="cashback">Cashback simulasi</option>
+      <option value="discount">Diskon belanja</option><option value="shipping">Potongan ongkir</option><option value="cashback">Cashback</option>
     </Select></label>
     <label className="grid gap-1 text-sm">Level member minimum <Select name="memberTier" defaultValue={voucher?.memberTier ?? 0}>
       {memberTiers.map(({ name }, level) => <option key={name} value={level}>{name}</option>)}

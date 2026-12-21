@@ -27,7 +27,7 @@ export function offerLabel(offer: CheckoutOffer) {
   if (offer.benefit === "shipping" && offer.discountType === "percent" && offer.discountValue === 100) {
     return "Gratis ongkir" + (offer.maximumDiscount === null ? "" : " hingga " + formatRupiah(offer.maximumDiscount));
   }
-  return { discount: "Diskon belanja ", shipping: "Potongan ongkir ", cashback: "Cashback simulasi " }[offer.benefit] + value;
+  return { discount: "Diskon belanja ", shipping: "Potongan ongkir ", cashback: "Cashback " }[offer.benefit] + value;
 }
 
 export function checkoutTotals(subtotal: number, shipping: number, offer?: CheckoutOffer) {

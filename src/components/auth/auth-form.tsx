@@ -25,7 +25,7 @@ function requestCode(email: string, mode: StartMode) {
 }
 
 function errorMessage(status: number, fallback: string) {
-  if (status === 503) return "Layanan email OTP belum tersedia. Coba lagi nanti.";
+  if (status === 503) return "Email OTP belum berhasil dikirim. Periksa alamat email lalu coba lagi.";
   return status === 429 ? "Terlalu banyak percobaan. Coba lagi sebentar." : fallback;
 }
 
@@ -122,7 +122,7 @@ export function AuthForm({ mode, next, googleSignIn, notice }: {
       setNow(sent);
       setResentAt(sent + 60_000);
       sessionStorage.setItem(storageKey, JSON.stringify({ ...challenge, resendAt: sent + 60_000 }));
-      setMessage("Jika permintaan dapat diproses, kode baru akan dikirim.");
+      setMessage(challenge.mode === "reset" ? "Jika permintaan dapat diproses, kode baru akan dikirim." : "Pengiriman kode baru sudah diterima server email.");
     } catch {
       setError("Ada gangguan. Coba lagi.");
     } finally {
@@ -154,7 +154,7 @@ export function AuthForm({ mode, next, googleSignIn, notice }: {
           {mode === "reset" && <p className="text-sm text-muted-foreground">Gunakan kode email untuk mengatur kata sandi baru.</p>}
           {challenge && (
             <p className="text-sm text-muted-foreground">
-              Jika permintaan dapat diproses, kode 6 digit dikirim ke{" "}
+              {challenge.mode === "reset" ? "Jika permintaan dapat diproses, kode 6 digit dikirim ke " : "Kode 6 digit ditujukan ke "}
               <strong className="wrap-anywhere text-foreground">{challenge.email}</strong>.
             </p>
           )}
@@ -210,6 +210,7 @@ export function AuthForm({ mode, next, googleSignIn, notice }: {
         {mode === "verify" && challenge && (
           <div className="text-center text-sm text-muted-foreground">
             <p>{message || "Kode berlaku selama 5 menit."}</p>
+            <p className="mt-1">Jika email belum masuk, periksa folder Spam atau Junk dan pastikan alamat di atas benar.</p>
             <button type="button" className={authLink + " disabled:text-muted-foreground disabled:no-underline"} disabled={!!seconds || pending} onClick={resend}>
               {seconds ? `Kirim ulang dalam ${seconds} detik` : "Kirim ulang kode"}
             </button>
@@ -219,7 +220,7 @@ export function AuthForm({ mode, next, googleSignIn, notice }: {
         {mode === "login" && !passwordLogin && (
           <p className="flex items-start gap-2 rounded-md bg-brand-tint p-3 text-xs">
             <Icon name="mail" className="shrink-0 text-brand-dark" />
-            Kode OTP 6 digit akan dikirim langsung ke kotak masuk email kamu tanpa kata sandi.
+            Kami akan mengirim kode OTP 6 digit ke alamat email kamu.
           </p>
         )}
 

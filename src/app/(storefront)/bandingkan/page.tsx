@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ProductGridSkeleton } from "@/components/storefront/product-grid";
+import { ResumeComparison, SyncComparison } from "@/components/storefront/compare-selection";
 import { Button, Input, buttonClass } from "@/components/ui/controls";
 import { EmptyState } from "@/components/ui/feedback";
 import { Breadcrumb } from "@/components/ui/navigation";
@@ -12,7 +13,7 @@ import { compareProducts, searchProducts } from "@/server/products";
 function compareHref(slugs: string[]) {
   const params = new URLSearchParams();
   for (const slug of slugs) params.append("p", slug);
-  return slugs.length ? "/bandingkan?" + params : "/bandingkan";
+  return slugs.length ? "/bandingkan?" + params : "/bandingkan?p=";
 }
 
 async function Comparison({ searchParams }: PageProps<"/bandingkan">) {
@@ -37,11 +38,14 @@ async function Comparison({ searchParams }: PageProps<"/bandingkan">) {
   ];
 
   return <div className="space-y-4 pt-4 lg:pt-0">
+    {query.p !== undefined && <SyncComparison slugs={keys} />}
+    {query.p === undefined && <ResumeComparison />}
     <Breadcrumb items={[{ label: "Beranda", href: "/" }, { label: "Bandingkan Produk" }]} />
     <h1 className="font-heading text-headline font-extrabold">Bandingkan Produk ({items.length} Produk)</h1>
     <p className="text-sm text-muted-foreground">Pilih hingga empat produk. Latar biru menandai spesifikasi yang berbeda.</p>
     {items.length < 4 && <form action="/bandingkan" className="flex flex-wrap items-end gap-2 rounded-card border border-border bg-card p-4">
       {keys.map((slug) => <input key={slug} type="hidden" name="p" value={slug} />)}
+      {!keys.length && query.p !== undefined && <input type="hidden" name="p" value="" />}
       <label className="grid min-w-0 flex-1 gap-1 text-sm">Tambah Produk<Input name="q" maxLength={100} defaultValue={search} placeholder="Cari nama produk" /></label>
       <Button type="submit" variant="secondary">Cari</Button>
     </form>}

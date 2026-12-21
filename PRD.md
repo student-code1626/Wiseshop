@@ -21,7 +21,7 @@ WiseShop adalah marketplace multi-seller bergaya e-commerce Indonesia dengan **W
 | Pengiriman | Simulasi: ongkir dihitung dari tabel tarif, status resi diubah penjual |
 | Bahasa | Indonesia dulu, English menyusul bila waktu ada |
 | Login | Email + OTP, Google OAuth |
-| AI | API key eksternal via OpenRouter, Vercel AI SDK |
+| AI | Vercel AI SDK dengan API yang kompatibel dengan OpenAI. Demo memakai TokenHarbor dan mendukung konfigurasi OpenRouter lama. |
 | Desain | Dibuat di Google Stitch, diimplementasikan agent sesuai DESIGN.md |
 
 ## 3. Peran
@@ -37,7 +37,9 @@ WiseShop adalah marketplace multi-seller bergaya e-commerce Indonesia dengan **W
 2. **Buku**: buku, komik, novel.
 3. **Jam tangan**.
 
-Target data: minimal 5 toko demo, 60-90 produk, tiap produk memiliki 1-3 varian, gambar, deskripsi, dan spesifikasi terstruktur. Daftar yang disetujui pemilik ada di `data/approved-catalog.json`. Konfigurasi perangkat dan edisi buku untuk demo ada di `data/catalog-details.ts`.
+Data demo memakai 5 toko dan 45 produk yang tercatat sebagai produk Stitch. Tiap produk memiliki varian, foto dari ekspor Stitch, deskripsi, dan spesifikasi terstruktur. Sumber tiap foto tercatat di `data/stitch-product-images.json`. Konfigurasi perangkat dan edisi buku ada di `data/catalog-details.ts`.
+
+Katalog demo lokal menampilkan ulasan contoh dengan nama fiktif dan label "Ulasan demo". Rating toko merangkum ulasan produk aktif. Bobot tiap ulasan adalah 1 + unit terjual / (unit terjual + 100), sehingga pengaruh penjualan meningkat hingga mendekati dua kali lipat. Toko tanpa ulasan tidak menampilkan nilai rating.
 
 ## 5. Fitur MVP
 
@@ -46,7 +48,7 @@ Target data: minimal 5 toko demo, 60-90 produk, tiap produk memiliki 1-3 varian,
 - Listing/pencarian: filter (kategori, harga, rating, lokasi, spesifikasi per kategori), sort, pagination.
 - Detail produk: galeri, varian, spesifikasi terstruktur, ulasan, info toko, tombol sticky "Beli sekarang" dan "Keranjang".
 - Perbandingan produk (maks 4).
-- Keranjang per toko, voucher, checkout multi-toko, pilih alamat dan kurir, bayar via Midtrans sandbox.
+- Keranjang per toko, voucher, checkout barang yang dipilih, serta pilihan alamat, kurir, dan metode pembayaran Midtrans Sandbox. Checkout multi-toko membuat satu pesanan dan satu pembayaran per toko. Halaman Belum Bayar menampilkan kode, sisa waktu, dan pilihan ganti bank.
 - Pesanan: daftar, detail, status, lacak (simulasi), konfirmasi diterima, beri ulasan.
 - Wishlist, alamat, profil, notifikasi dalam aplikasi.
 
@@ -86,15 +88,16 @@ Gunakan tabel `user`, `session`, `account`, dan `verification` sesuai nama model
 | `product_variants` | `product_id`, `sku`, `name`, `price`, `stock`, `is_active` |
 | `product_images` | `product_id`, `url`, `alt_text`, `position` |
 | `product_specs` | `product_id`, `spec_key`, `spec_value`, `spec_num` (desimal opsional); unik per produk dan nama spesifikasi |
-| `addresses` | `user_id`, `label`, `recipient`, `phone`, `province`, `city`, `district`, `postal_code`, `street_address`, `is_default` |
+| `addresses` | `user_id`, `label`, `recipient`, `phone`, `province`, `city`, `district`, `village` (opsional untuk alamat lama), `postal_code`, `street_address`, `is_default` |
 | `carts`, `cart_items` | Satu keranjang per `user_id`; setiap item menyimpan `cart_id`, `variant_id`, `quantity` |
 | `vouchers` | `store_id` opsional untuk voucher platform, `code`, `discount_type` (fixed, percent), `discount_value`, `minimum_subtotal`, `maximum_discount`, `usage_limit`, `starts_at`, `ends_at`, `is_active` |
 | `shipping_rates` | `courier`, `origin_city`, `destination_city`, `fee` untuk ongkir simulasi |
-| `payments` | Satu transaksi gateway per checkout, dengan `user_id`, `reference` unik, `amount`, `status` (pending, paid, failed, expired, cancelled), `snap_token`, `paid_at`, `expires_at` |
+| `payments` | Satu pembayaran per pesanan baru, dengan `user_id`, `reference` gateway unik, `amount`, `status` (pending, paid, failed, expired, cancelled), `method`, `payment_code`, `snap_token`, `paid_at`, `expires_at`. Ganti bank membatalkan kode lama sebelum menerbitkan kode baru. Checkout lama dapat berbagi satu pembayaran. |
 | `orders` | Satu pesanan per toko untuk setiap `payment_id`; `user_id`, `store_id`, `voucher_id`, `status` (pending, paid, processing, shipped, delivered, completed, cancelled), `subtotal`, `discount`, `shipping_fee`, `total`, dan snapshot `shipping_address` JSON |
 | `order_items` | `order_id`, `variant_id`, `product_name`, `variant_name`, `unit_price`, `quantity`; nama dan harga merupakan snapshot |
 | `shipments` | Satu pengiriman per `order_id`; `courier`, `tracking_number`, `status` (pending, shipped, delivered), `shipped_at`, `delivered_at` |
 | `reviews` | Satu ulasan per `order_item_id`, dengan `rating` 1–5 dan `body`. Pemilik ulasan ditelusuri dari pesanan |
+| `demo_product_reviews` | Ulasan contoh katalog lokal, dengan `product_id`, `position`, `reviewer_name`, `rating` 1–5, dan `body` |
 | `wishlists`, `notifications` | Wishlist unik per `user_id` dan `product_id`; notifikasi menyimpan `user_id`, `title`, `body`, `href`, `read_at` |
 | `ai_conversations`, `ai_messages` | Percakapan milik `user_id`, memiliki `title`; pesan menyimpan `conversation_id`, `role` (user, assistant, tool), `content` JSON untuk teks dan hasil tool |
 
@@ -105,6 +108,8 @@ Saldo toko simulasi dihitung dari pesanan selesai, sehingga tidak ada kredit gan
 
 Publik: `/`, `/kategori/[slug]`, `/cari`, `/produk/[slug]`, `/toko/[slug]`, `/bandingkan`, `/wiseai`, `/masuk`, `/daftar`.
 Pembeli: `/keranjang`, `/checkout`, `/pesanan`, `/pesanan/[id]`, `/akun`, `/akun/alamat`, `/wishlist`.
+Pencarian referensi wilayah alamat memakai `GET /akun/alamat/wilayah` untuk pengguna yang sudah masuk.
+WiseAI: `/wiseai` dan `POST /api/wiseai` untuk hasil percakapan yang dialirkan.
 Penjual: `/penjual`, `/penjual/produk`, `/penjual/produk/baru`, `/penjual/pesanan`, `/penjual/saldo`, `/penjual/daftar`.
 Unggahan foto produk penjual disajikan melalui `/products/unggahan/[filename]`.
 Admin: `/admin`, `/admin/toko`, `/admin/produk`, `/admin/pengguna`, `/admin/pesanan`, `/admin/kategori`, `/admin/voucher`, `/admin/wiseai`.

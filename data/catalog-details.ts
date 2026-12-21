@@ -92,7 +92,7 @@ export const catalogDetails = [
   gadget("Keychron K2 Pro", 1_469_000, "Hot-swappable · RGB · K Pro Brown", { type: "Keyboard mekanis 75%", connection: "Bluetooth 5.1 / USB-C", battery_mah: 4000 }, "Keyboard mekanis 84 tombol dengan pemetaan QMK/VIA dan pilihan koneksi kabel."),
   gadget("Sony WH-1000XM5", 4_639_000, "Black", { type: "Headphone over-ear ANC", connection: "Bluetooth 5.2 / 3,5 mm", battery_hours: 30, driver_mm: 30 }, "Headphone over-ear dengan peredam bising aktif dan daya tahan hingga 30 jam saat ANC aktif."),
   gadget("UGREEN Nexode 100W", 759_000, "100 W · 3 USB-C + 1 USB-A", { type: "Pengisi daya GaN", power_w: 100, ports: 4 }, "Pengisi daya dinding GaN untuk laptop dan perangkat USB, dengan empat port."),
-  gadget("Anker PowerCore 20000mAh", 649_000, "A1281 · 18 W", { type: "Power bank", power_w: 18, battery_mah: 20000, ports: 2 }, "PowerCore Essential 20.000 mAh dengan satu port USB-C Power Delivery dan satu port USB-A."),
+  gadget("Anker PowerCore 20000mAh", 649_000, "A1281 · 18 W", { type: "Power bank", battery_mah: 20000, power_w: 18, ports: 2, connection: "USB-C Power Delivery (masuk/keluar), USB-A (keluar)" }, "PowerCore Essential 20.000 mAh dengan output hingga 18 W dari satu port dan 15 W total saat kedua port digunakan."),
   gadget("TP-Link Tapo C210", 419_000, "C210 · 3 MP", { type: "Kamera pan/tilt dalam ruang", connection: "Wi-Fi 2,4 GHz", resolution: "2304 × 1296" }, "Kamera dalam ruangan dengan kontrol pan/tilt dan perekaman ke microSD."),
   gadget("LG UltraGear 27 inci 180 Hz", 3_389_000, "27GS75Q-B · QHD", { type: "Monitor IPS", screen_in: 27, refresh_hz: 180, resolution: "2560 × 1440" }, "Monitor gaming QHD dengan panel IPS dan refresh rate asli 180 Hz."),
   gadget("Philips Air Fryer 4,1 L", 1_289_000, "HD9200/91 · Black", { type: "Air fryer", capacity_l: 4.1, power_w: 1400 }, "Air fryer dengan pengatur suhu dan timer manual serta keranjang lepas-pasang."),
@@ -116,9 +116,9 @@ export const catalogDetails = [
   book("Detektif Conan Vol. 104", 114_500, "Gosho Aoyama", "Shogakukan", 192, "9784098528509", "Jepang", "Sampul lunak", "Volume ke-104 dari seri misteri Detektif Conan dalam edisi cetak Jepang."),
   book("Doraemon Vol. 1", 109_500, "Fujiko F. Fujio", "Shogakukan", 192, "9784091400017", "Jepang", "Sampul lunak", "Volume pertama edisi Jepang, berisi cerita awal Doraemon dan Nobita."),
 
-  book("Laut Bercerita", 105_500, "Leila S. Chudori", "Kepustakaan Populer Gramedia", 379, "9786024246945", "Indonesia", "Sampul lunak", "Novel tentang aktivisme, kehilangan, dan keluarga yang mencari jawaban."),
+  book("Laut Bercerita", 105_500, "Leila S. Chudori", "Kepustakaan Populer Gramedia", 400, "9786024246945", "Indonesia", "Sampul lunak", "Novel tentang aktivisme, kehilangan, dan keluarga yang mencari jawaban."),
   book("Bumi", 89_500, "Tere Liye", "Gramedia Pustaka Utama", 440, "9786020301129", "Indonesia", "Sampul lunak", "Buku pertama seri fantasi Bumi yang memperkenalkan Raib dan dunia paralel."),
-  book("Cantik Itu Luka", 128_500, "Eka Kurniawan", "Gramedia Pustaka Utama", 505, "9786020312583", "Indonesia", "Sampul lunak", "Novel berlatar kota fiktif Halimunda yang memadukan sejarah dan realisme magis."),
+  book("Cantik Itu Luka", 128_500, "Eka Kurniawan", "Gramedia Pustaka Utama", 489, "9786020312583", "Indonesia", "Sampul lunak", "Novel berlatar kota fiktif Halimunda yang memadukan sejarah dan realisme magis."),
   book("Yellowface", 349_500, "R. F. Kuang", "William Morrow", 336, "9780063250833", "Inggris", "Sampul keras", "Novel satir tentang ambisi, kepengarangan, dan industri penerbitan."),
   book("Pulang — Leila S. Chudori", 119_500, "Leila S. Chudori", "Kepustakaan Populer Gramedia", 460, "9789799105158", "Indonesia", "Sampul lunak", "Novel tentang eksil Indonesia yang membangun kehidupan baru di Paris."),
 
