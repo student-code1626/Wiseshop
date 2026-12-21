@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+*.log
+.DS_Store
+.vercel/
+coverage/
+
+# Next.js and TypeScript generated files
+next-env.d.ts
+*.tsbuildinfo
+/data/uploads/

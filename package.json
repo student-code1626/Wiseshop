@@ -1,0 +1,56 @@
+{
+  "name": "wiseshop",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test:payments": "tsx --env-file=.env --test tests/payments.test.ts",
+    "test:payments:sandbox": "tsx --env-file=.env --test tests/payments.sandbox.test.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:seed": "node --experimental-strip-types data/seed-database.ts",
+    "db:reset": "node --experimental-strip-types data/reset-database.mts"
+  },
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "latest",
+    "@fontsource-variable/inter": "latest",
+    "@fontsource-variable/plus-jakarta-sans": "latest",
+    "ai": "latest",
+    "better-auth": "latest",
+    "class-variance-authority": "latest",
+    "clsx": "latest",
+    "drizzle-orm": "latest",
+    "lucide-react": "latest",
+    "material-symbols": "^0.50.0",
+    "midtrans-client": "latest",
+    "mysql2": "latest",
+    "next": "16.5.2",
+    "nodemailer": "^10.6.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "shadcn": "latest",
+    "sharp": "^0.35.6",
+    "tailwind-merge": "latest",
+    "tw-animate-css": "latest",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "drizzle-kit": "latest",
+    "eslint": "9",
+    "eslint-config-next": "16.5.2",
+    "tailwindcss": "4.3.3",
+    "tsx": "latest",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": "^22.13.0 || ^24 || >=26"
+  }
+}
