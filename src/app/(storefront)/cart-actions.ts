@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getUser, requireUser } from "@/lib/access";
 import { cartQuantity, checkoutHref, checkoutId } from "@/lib/checkout-input";
@@ -27,16 +28,13 @@ export async function addCartItem(formData: FormData) {
   redirect("/keranjang?status=ditambahkan");
 }
 
-export async function updateCartItem(formData: FormData) {
+export async function updateCartItem(variantId: number, amount: number, intent: "set" | "remove") {
   const user = await requireUser();
-  const variant = checkoutId.safeParse(formData.get("variantId"));
-  const quantity = cartQuantity.safeParse(formData.get("quantity"));
-  if (variant.success && formData.get("intent") === "remove") {
-    await changeCart(user.id, variant.data, 0, "remove");
-    redirect("/keranjang");
-  }
-  if (variant.success && quantity.success && await changeCart(user.id, variant.data, quantity.data, "set")) {
-    redirect("/keranjang");
-  }
-  redirect("/keranjang?status=stok");
+  const variant = checkoutId.safeParse(variantId);
+  const quantity = cartQuantity.safeParse(amount);
+  const validIntent = z.enum(["set", "remove"]).safeParse(intent);
+  if (!variant.success || !validIntent.success || !quantity.success) return false;
+  const saved = await changeCart(user.id, variant.data, intent === "remove" ? 0 : quantity.data, intent);
+  revalidatePath("/", "layout");
+  return saved;
 }

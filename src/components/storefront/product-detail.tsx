@@ -53,12 +53,12 @@ export function ProductDetail({ product }: { product: Product }) {
         </label>
         <p className="text-sm" aria-live="polite">{variant?.stock ? "Stok " + variant.stock + " buah" : "Stok habis"}</p>
         <p className="border-t border-border pt-3 text-sm">Dikirim dari <strong>{product.city}</strong></p>
-        {!!variant?.stock && <label className="flex items-center gap-3 text-sm">
+        {!!variant?.stock && <label className="hidden">
           Kuantitas
           <Input className="w-20" name="quantity" form="product-cart" type="number" min={1} max={Math.min(variant.stock, 99)}
             value={quantity || ""} onChange={(event) => setQuantity(Number(event.target.value))} required />
         </label>}
-        <form id="product-cart" action={addCartItem} className="fixed inset-x-0 bottom-[var(--storefront-dock)] z-20 grid grid-cols-2 gap-2 border-t border-border bg-card p-2 lg:static lg:flex lg:flex-wrap lg:border-0 lg:p-0">
+        <form id="product-cart" action={addCartItem} className="fixed inset-x-0 bottom-[var(--storefront-dock)] z-20 grid grid-cols-2 gap-2 border-t border-border bg-card p-2 pt-3 lg:static lg:flex lg:flex-wrap lg:p-0 lg:pt-3">
           <input name="slug" type="hidden" value={product.slug} />
           <input name="variantId" type="hidden" value={variant?.id ?? ""} />
           <Button type="submit" name="intent" value="add" variant="outline" disabled={!variant?.stock}>+ Keranjang</Button>

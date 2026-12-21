@@ -72,6 +72,10 @@ Status: `TODO` · `IN_PROGRESS` · `BLOCKED` · `DONE`
 
 ## Log sesi
 
+- 2026-12-21: Form OTP menghilangkan outline luar dan menandai digit aktif, menerima enam digit dari ketikan atau paste, mengunci verifikasi sampai kode lengkap, serta membedakan jeda verifikasi dan kirim ulang sesuai respons server. Edge lulus pengujian fokus, input, pembatasan HTTP 429 dan reset kode setelah pengiriman ulang dengan respons simulasi. Handler MySQL uji juga berhasil menerima kode terbaru setelah jeda yang sebenarnya.
+
+- 2026-12-21: Keranjang dan checkout memakai kontrol jumlah minus/plus tanpa input angka. Perubahan jumlah di keranjang disimpan melalui server, menyegarkan subtotal pilihan serta badge keranjang, dan dibatasi stok tersedia serta 99 unit. Tombol checkout terkunci saat perubahan berlangsung.
+
 - 2026-12-21: Seller Center diperbarui pada ringkasan, produk, tambah dan ubah produk, pesanan, retur, saldo, dan pendaftaran. Ringkasan memakai penjualan setelah diskon dalam periode WIB, stok yang memperhitungkan reservasi, dan rating katalog. Pengajuan toko yang ditolak dapat dikirim ulang. Uji lokal mencakup persetujuan admin hingga pengiriman pesanan dan pencairan simulasi. Semua 40 pemeriksaan ukuran layar di Edge lulus.
 
 - 2026-12-21: Audit regresi katalog memperbaiki tiga temuan. Filter angka menerima koma desimal. Mode cadangan WiseAI mengenali pertanyaan spesifikasi dari detail produk dan menampilkan spesifikasi yang sebelumnya terpotong. Ulasan dari pesanan contoh lama ditandai sebagai demo dan masuk subtotal demo pada rating toko.

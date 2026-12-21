@@ -12,6 +12,7 @@ import { shippingCity } from "@/lib/shipping-city";
 import { bankPaymentMethod, paymentMethods, type PaymentMethod } from "@/lib/payment-methods";
 import { Icon } from "@/components/ui/icon";
 import type { checkoutOptions } from "@/server/checkout";
+import { QuantityStepper } from "./quantity-stepper";
 
 type CheckoutOptions = Awaited<ReturnType<typeof checkoutOptions>>;
 
@@ -111,15 +112,10 @@ export function CheckoutForm({ addresses, groups, rates, offers, member, mode, p
                 <Link href={`/produk/${line.slug}`} className="font-bold wrap-anywhere hover:underline">{line.name}</Link>
                 <p className="text-muted-foreground">{line.variant} · {formatRupiah(line.price)} per unit</p>
                 <div className="flex flex-wrap items-end justify-between gap-2">
-                  <div className="flex items-end gap-1">
-                    <Button type="button" variant="outline" className="size-11 px-0" disabled={amount <= 1}
-                      aria-label={"Kurangi jumlah " + line.name} onClick={() => setAmount(String(Math.max(1, amount - 1)))}>−</Button>
-                    <label className="grid gap-1 text-xs">Jumlah
-                      <Input name={`quantity-${line.variantId}`} type="number" className="w-16 px-2 text-center" min={1} max={max} required
-                        aria-label={"Jumlah " + line.name} value={amountFor(line)} onChange={(event) => setAmount(event.target.value)} />
-                    </label>
-                    <Button type="button" variant="outline" className="size-11 px-0" disabled={amount >= max}
-                      aria-label={"Tambah jumlah " + line.name} onClick={() => setAmount(String(Math.min(max, amount + 1)))}>+</Button>
+                  <div className="grid gap-1 text-xs">Jumlah
+                    <input type="hidden" name={`quantity-${line.variantId}`} value={amountFor(line)} />
+                    <QuantityStepper name={line.name + ", " + line.variant} quantity={amount} max={max}
+                      onChange={(value) => setAmount(String(value))} />
                   </div>
                   <strong>{formatRupiah(amount * line.price)}</strong>
                 </div>
