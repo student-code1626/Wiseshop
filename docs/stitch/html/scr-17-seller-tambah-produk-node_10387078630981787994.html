@@ -1,0 +1,440 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCR-17 Seller Tambah Produk — WiseShop Seller Center</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="82bc72e0b4f149be===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sky-blue': '#2C99D6',
+        'sky-blue-dark': '#1B7FB8',
+        'sky-blue-soft': '#E8F4FB',
+        'ai-gradient-end': '#1B6FD1',
+        'scarlet': '#FF3B2F',
+        'scarlet-dark': '#E02A1E',
+        'scarlet-soft': '#FFEDEA',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-page': '#F8FAFC',
+        'surface-seller': '#F1F5F9',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'border': '#E2E8F0',
+        'admin-sidebar': '#0F172A',
+        'on-admin-sidebar': '#F8FAFC',
+        'admin-sidebar-muted': '#94A3B8',
+        'primary': '#176FA3',
+        'on-primary': '#FFFFFF',
+        'secondary': '#E02A1E',
+        'on-secondary': '#FFFFFF',
+        'success': '#11803B',
+        'success-soft': '#DCFCE7',
+        'warning': '#925E06',
+        'warning-soft': '#FEF3C7',
+        'error': '#B42318',
+        'error-soft': '#FEE4E2',
+        'neutral-badge': '#64748B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'price': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'price-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'price-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-page text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Seller Top Bar (White, 56px) -->
+  <header class="sticky top-0 z-40 h-14 bg-surface border-b border-border px-xl flex items-center justify-between">
+    <div class="flex items-center gap-lg">
+      <button id="seller-menu-open" type="button" aria-label="Buka menu Seller Center" aria-controls="seller-sidebar-drawer" aria-expanded="false" class="min-w-[44px] min-h-[44px] -ml-sm inline-flex items-center justify-center rounded text-on-surface hover:bg-surface-page transition-colors">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
+      </button>
+      <a href="../scr-15-seller-beranda/SCR-15-Seller-Beranda.html" class="flex items-center gap-sm">
+        <span class="font-headline text-headline-md text-primary">WiseShop</span>
+        <span class="px-sm py-xs rounded-full bg-sky-blue-soft text-primary font-label text-label-sm font-semibold">Seller Center</span>
+      </a>
+    </div>
+    <div class="flex items-center gap-lg">
+      <a href="../scr-01-beranda/SCR-01-Beranda.html" class="font-label text-label-sm text-primary hover:underline inline-flex items-center gap-sm">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">storefront</span>
+        <span>Ke Beranda Pembeli</span>
+      </a>
+      <button type="button" aria-label="Notifikasi" class="relative min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-on-surface-muted hover:text-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+        <span class="absolute top-2 right-2 min-w-4 h-4 px-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm inline-flex items-center justify-center">2</span>
+      </button>
+      <div class="flex items-center gap-sm pl-lg border-l border-border">
+        <span class="w-8 h-8 rounded-full bg-sky-blue-soft text-primary font-label text-label-sm font-bold inline-flex items-center justify-center">BL</span>
+        <span class="font-label text-label-lg text-on-surface">Bandung Laptop Hub</span>
+        <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">expand_more</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="flex-1 flex">
+    <div id="seller-drawer-overlay" class="fixed inset-0 z-50 bg-black/50 transition-opacity duration-200 opacity-0" hidden></div>
+    <!-- Left White Sidebar Drawer (260px) -->
+    <aside id="seller-sidebar-drawer" aria-label="Menu Seller Center" aria-hidden="true" class="fixed inset-y-0 left-0 z-50 w-[260px] bg-surface border-r border-border pb-lg flex flex-col gap-md overflow-y-auto shadow-xl transform -translate-x-full transition-transform duration-200" hidden>
+      <div class="h-14 px-lg border-b border-border flex items-center justify-between shrink-0">
+        <span class="font-headline text-title-md text-primary">Menu Seller Center</span>
+        <button id="seller-menu-close" type="button" aria-label="Tutup menu" class="min-w-[40px] min-h-[40px] -mr-sm inline-flex items-center justify-center rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-page transition-colors">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <nav aria-label="Menu Seller Center" class="flex flex-col gap-lg">
+        <a href="../scr-15-seller-beranda/SCR-15-Seller-Beranda.html" class="px-lg py-sm text-on-surface hover:bg-surface-page font-body text-body-md flex items-center gap-lg">
+          <span class="material-symbols-outlined text-[20px] text-on-surface-muted" aria-hidden="true">dashboard</span>
+          <span>Beranda</span>
+        </a>
+
+        <div class="flex flex-col gap-sm">
+          <span class="px-lg font-label text-label-sm text-on-surface-muted uppercase">Pesanan</span>
+          <a href="../scr-18-seller-pesanan/SCR-18-Seller-Pesanan.html" class="px-lg py-sm text-on-surface hover:bg-surface-page font-body text-body-md flex items-center gap-lg">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">receipt_long</span>Semua Pesanan
+          </a>
+          <a href="../scr-18-seller-pesanan/SCR-18-Seller-Pesanan.html#perlu-dikirim" class="px-lg py-sm text-on-surface hover:bg-surface-page font-body text-body-md flex items-center justify-between">
+            <span class="inline-flex items-center gap-lg"><span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">package_2</span>Perlu Dikirim</span>
+            <span class="px-sm rounded-full bg-secondary text-on-secondary font-label text-label-sm">2</span>
+          </a>
+          <a href="../scr-18-seller-pesanan/SCR-18-Seller-Pesanan.html#pengiriman" class="px-lg py-sm text-on-surface hover:bg-surface-page font-body text-body-md flex items-center gap-lg">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">local_shipping</span>Pengiriman
+          </a>
+          <a href="../scr-18-seller-pesanan/SCR-18-Seller-Pesanan.html#pembatalan" class="px-lg py-sm text-on-surface hover:bg-surface-page font-body text-body-md flex items-center gap-lg">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">report_problem</span>Pembatalan &amp; Komplain
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-sm">
+          <span class="px-lg font-label text-label-sm text-on-surface-muted uppercase">Produk</span>
+          <a href="../scr-16-seller-produk/SCR-16-Seller-Produk.html" class="px-lg py-sm text-on-surface hover:bg-surface-page font-body text-body-md flex items-center justify-between">
+            <span class="inline-flex items-center gap-lg"><span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">inventory_2</span>Produk Saya</span>
+            <span class="px-sm rounded-full bg-warning-soft text-warning font-label text-label-sm">1</span>
+          </a>
+          <a href="../scr-17-seller-tambah-produk/SCR-17-Seller-Tambah-Produk.html" aria-current="page" class="px-lg py-sm bg-sky-blue-soft border-l-4 border-primary text-primary font-label text-label-lg flex items-center gap-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>Tambah Produk
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-sm">
+          <span class="px-lg font-label text-label-sm text-on-surface-muted uppercase">Keuangan</span>
+          <a href="../scr-20-seller-saldo/SCR-20-Seller-Saldo.html#penghasilan" class="px-lg py-sm text-on-surface hover:bg-surface-page font-body text-body-md flex items-center gap-lg">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">payments</span>Penghasilan Saya
+          </a>
+          <a href="../scr-20-seller-saldo/SCR-20-Seller-Saldo.html" class="px-lg py-sm text-on-surface hover:bg-surface-page font-body text-body-md flex items-center gap-lg">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">account_balance_wallet</span>Saldo &amp; Pencairan
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-sm">
+          <span class="px-lg font-label text-label-sm text-on-surface-muted uppercase">Layanan Pembeli</span>
+          <a href="../scr-19-seller-ulasan/SCR-19-Seller-Ulasan.html#tanya-jawab" class="px-lg py-sm text-on-surface hover:bg-surface-page font-body text-body-md flex items-center justify-between">
+            <span class="inline-flex items-center gap-lg"><span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">forum</span>Tanya Jawab</span>
+            <span class="px-sm rounded-full bg-secondary text-on-secondary font-label text-label-sm">2</span>
+          </a>
+          <a href="../scr-19-seller-ulasan/SCR-19-Seller-Ulasan.html" class="px-lg py-sm text-on-surface hover:bg-surface-page font-body text-body-md flex items-center gap-lg">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">star</span>Ulasan
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Form Workspace -->
+    <main class="flex-1 min-w-0 p-xl pb-0 flex flex-col">
+      <div class="max-w-[1120px] w-full mx-auto flex flex-col gap-xl flex-1">
+        <div class="flex items-center justify-between gap-lg">
+          <div>
+            <p class="font-label text-label-sm text-on-surface-muted">Seller Center / Produk / Tambah Produk</p>
+            <h1 class="font-headline text-headline-lg text-on-surface mt-sm">Tambah Produk Baru</h1>
+            <p class="text-body-md text-on-surface-muted mt-sm">Produk baru akan ditinjau admin sebelum tampil ke pembeli.</p>
+          </div>
+          <span class="px-lg py-xs rounded-full bg-sky-blue-soft text-primary font-label text-label-sm">Status: Draf Baru</span>
+        </div>
+
+        <!-- 1. Foto & Informasi Dasar -->
+        <section class="bg-surface border border-border rounded-md p-xl flex flex-col gap-xl">
+          <div class="flex items-start gap-md">
+            <span class="w-7 h-7 rounded-full bg-primary text-on-primary font-label text-label-sm font-bold inline-flex items-center justify-center shrink-0 mt-xs">1</span>
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Informasi Dasar &amp; Foto</h2>
+              <p class="text-body-sm text-on-surface-muted mt-xs">Lengkapi foto produk yang jelas, nama, kondisi, serta deskripsi agar pembeli mudah memahami produk.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface">Foto Produk <span class="text-secondary">*</span></span>
+              <span class="text-label-sm text-on-surface-muted">Maks. 8 foto, JPG/PNG</span>
+            </div>
+            <div class="grid grid-cols-5 gap-xl">
+              <div class="aspect-square rounded border border-primary bg-surface p-sm relative flex items-center justify-center">
+                <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAFoAWgDASIAAhEBAxEB/8QAHQABAAEFAQEBAAAAAAAAAAAAAAEDBAUGBwIICf/EAEcQAAEDAwIDBQUEBQsDBAMAAAEAAgMEBRESIQYxQQcTUWFxFCKBkaEIMkKxFVJywfAjJDRDYoKSorLR4RZT8TNEY3ODk8L/xAAZAQEAAwEBAAAAAAAAAAAAAAAAAQIDBAX/xAAsEQEAAgIBAwMDAwQDAAAAAAAAAQIDESEEEjETIkEFUWGR0fAUIzJxgaGx/9oADAMBAAIRAxEAPwD6oREQEREBERA2RFCCUREBERAREQEREBERAREygIiICJlMoCIiAiZRAREQEREBEyiAiIgIiICIiAiIgImVCCUUIglERAUIpQEREEJhSiCEUqEDClEQEREBERAwiIgKMKUQEREEKcIiAiIgIiICIiAmERBClEQEREBERAREQEREBQpRAREQEREEKVClAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAQooQFKIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICKFKAiIgIiICIiAiIgIiICIiAiIgIiICIiAio1VbTUMYkqqiGnjJwHSvDRnwyUgrKap3gqIZR/YeHfkgrImfX5IgImR4ogIiICIiAiIgIiICIiAiIgIiICIiAiIgIihAClQiCUREBERAREQEREBERAREQEREBERARFq/afxMODuz+/XwO0y0tG8xHP8AWuGln+ZwQfGPbR2hP4949vctZW1JoKKR9Na4IxmMBjw3JGdtQD3Fwyc4HLlqMn6Fhc00HENyj1Pwe8oywsbvvlshz02HisDIXEkuJc47knqVSJUwhs9FxDd6Nkb6XjOup5HTGMsFTOzQ3pISNtJ8OY8FmKftS7QaKNzqfj+46WSiLH6Rc7Vn8QDubfNc/BwQSAfI9VGcpoddh7a+2Ciq4aWDip9XJNkxgSU04fjnvg/XmrmD7VHalSOLJ7lQTuYS1wloY8gjYj3cLjGB4BewRg5cRtsMZyp4He6P7YnHkGPaLdYakecD2Z+T1maX7aN9af53wpbJB17qokZ+YK+atZUh5IxlND6spftrUpwKvgycHxhrgfzYFl6b7ZvCcmPaeHr1D46TE/8A/oL47B8ypGT1JxuVGpNvtql+172cT4Erb3Tn+3RhwH+FxWZpPtO9ltVjVxC+nz/3qSVuP8pXwdqHgmrywp7UbfoRTdvPZlVkCLjO1An/ALj3M/1ALM0naXwTWgez8W2KTPhXRj8yvzfz6qMh22E7ZTt+m1NxBaK3+jXWgn/+uoY78ir5rmvGWkEeI3X5qU1poPYLbUNv1PFV1U8kc9OY3N9kY3Gl738jq32HgphrrlS0kNTS8Sd0ZJjD3LKuRssYGPfcBsGnPPJ5HZRo2/SvPqmfNfnhT8XcfW5sslFxlcnxQ1QpA+C5Pc2R5zgtBOS0454wszQdsHa/EP5rxNdajTMafDnxy/ygGdOHAnl8E7Z1s2+9kXxDB9oftntsDqipqnyU8YDnvqLazS0HkS4NGMr6I7B+2SftRtDmXOljgucAdrdDtHIGloJAPI+81Ql1ZERAREQFBUoghSiICIiAiIgIiICIiAiIgIiICKVCAmERAXzz9snij2DhC08PRPxJcqszSgHfuoh18i5zfkvoZfD32qeJ/wBP9qtTRxya4LPAyibjlr++/wCrsf3UHHHHnlUyV6cV4KlCEzkocoXF2x5DoB/HgiRSNGh2Q4u204Ix55Xle2tywnBO4GegUxCu3gFe2DUQNhv1OB81LIi/YEDmd1c01E+V4aG7+PgtK0mVLXiPK1DCRyVTuHA4wtnoeHHVEJbG3VOXZ3djSBzGMb5269CsvTcFVDmsxCCZHaGjkXH/AGW8dPPyx9bc6ry0uC3ySbaXAnGPd2wsjFw7M+nfUSNcI2bA6eZK6FQ8HGWJ2e7E7G6Q0uzgjxwfLkvFTYKiimjiFdEXGMsfoGRjG4x19VvHTxXmWcZLX3Hhy19P72kAjpgdU9l0t1HBJOMdVulfamUmXVEZdoBc9jho1fHnywtZkJDTEA/WHZb7oA3556+GFX06xynuvHEwsZGENYMjQXHkQSPFUJcN2DvdBOMj6q8qGN7svBOvO4x08fn0VmT3hw4gY/Ec+HJY5IhrSVE89xupacHIGCjm4OMbndRjdYTDaJVxVTuYWOmlLCAC0vOCByGF9hfZM4YdbuH6i6PBBfG2MebnnW76CNfINso3XCvpqRnOaRrPmV+h/ZNZBY+A7XDo0Pmj9ocP292/JukfBZ2laG3oiFQkREQEREBERAREQEREBERAREQERMICIiAiIgIiILO73OCzWqsudS7TBRwPqJD4NY0uP5L81L3d6i/XeuutU4unrqiSoeT4vcXfvX279qHiYcPdktxp2P0z3WRlAzB3w46n/wCVpHxXwocl2AMk7ABTA8vaW4yOYyF5I93Oc74IUnnheSFKD7xzkBFIbnyCydtsNbc45pKallmZENTy1pOkeavWkz4VtaIY5jNR5K5jo5HAHQcdDj4q9t9pmmqGx6Q0k43W9UPCb5ri5roYYXfekg0lrYXdWgEn+Cta043Lnvl51DT7TYZa6pjYIXO1HGAt+t/BcNKyMTBxcXhuWDYZ9ea3Th7ghs8LI4aUsAcCXEnf16LeabgpzS1/dmR7OWs9B4KY6zHj4iNq26O+TU7c7htUFoLBCzW4baiwAvPjvuSfljKpXMyB4c+UxhnvBkbcAZ5n1HJb/duFY6gyVLHu7hpc3SThwIOFp/EtO6khgpYzoe5jzOWt9wYILTv1J5rG3XTlnTsx9F6Vd7adLc+4MsbdbM/fGPvdcEqjNeKhzGtpIIu8AyHk5LfFWFzLmzay7d22BzJS3VLKenDagRwB2dYkdnVknkOmRstsW7TpFp7I7vsoXmWS5SGSqmY6d0ffOGokk+fiTzWtEMc90jpC49B1V5eK2WovUzi5rRO4Al5LWjyPPA/2VmJnUhZUMc0vIB93mw52Bz5DK6azX9HJl7ptP5YydzQ5/uNIIIbnp5+qtZC0HDTkeOMZV1KWua4v0jIy0EclZE9eS5snlpSOAOONGrDSQTnlnxUdcA59EB3O+NvDKNG6x22b32N8OycR8cUVM1uRqDM+BeQ3PwBJ+C/QuGJkETIYmhrI2hrQOgGwXyd9kHhn2m7T3iRnuwh0gJHX7jf9Tz8F9aLJcREQEREBERAREQEREBERAREQEREBERAREQEREBEUE45oPkf7ZfFXtnE9m4aikzHQUzquZo/7khw0H0a3/MvnJ+MDc567LeO1S+u447QuIb6xxfBNWPjgP/xR+436NHzWnvpHN5gqItHhr6F9d2uFohBOFWdTv8CshZ7HU3KpZDBGXvJAAPUrfFjm86q58tvTjdlBtsfrGHNe08ng4B5eO/VdA4C4trOE6S4W+j0d3coe5ma5oy5vgCfHyWCfI2SWNpiaJGs0FkbcYI9evispabPUVsxeGMYBkNY4Z1HluPDK3vNKbiGFK3vq1uGRsVn9veZYYnPc9ww0bDPX4A7DxXWOE+D31FQxs7y9o95wLcNB5ep5czzVj2d2N1LH3NRGxk8bQzS4h2SP46LrFughoWjU+FsMYAGTjB67rhzdTExp1YujmLTMwzVm4dhgp2ksA25YXi709NS5fJHnT+LO426eCs6vtAo7frggikqJGbHA0sH94/uWgcX8YVNbTzNEr2TOY/McLsNxnYZPw+fReZOWmWezHzL1cfSZMcepl9sKt64ipmQPpbe5uXvwXZyGDz8cdVyPiziV7nPja7U7u3fyjgQ1wzsQPPl4K5v3FVxNP71OyneI8MkLwdLTuWjnjrnqchYGnq7fV22pjr2wEgZgI1d4OXTwO3Nex0nQ7nUy8zrfqFaRM1jbB0tbJLKHTx94ZDoDcZJ/2zyyre5TTPlmEjixzP5MMAHu6c4APXHiV6rrgKVkklJI+IvHd6WkcjsQevxWFqrjNURmNzwWtdlgOcknY4+WSu+a1xxr5cFct8n4hRFT3MrS7DiwYGR/Hj1XmnvNZbaiokpJu6fPG+CQgA6o3jDhuNs+IVlNMCAOZ5k53KoySEnAdkdFzWvxr4b13E93y9Su2HvZVHVk7qZHBz/c1BvQOOSvKymdrRGkr20E7AZJ2C84IOCN1nODbYbtxLb6XTqaZQ9w8Q3f9yrK0PtT7NnDP6A4DEzmaX1Dw3lzDBgn/G5660sXwxaBYuH7fbQMGnga13m/GXH5krKKiwiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiIC0/tc4m/6Q7NuILw14ZNFSPZDvj+Vf7jMfFwPwW4L5w+2ZxR7Lw/Y+GYn+/W1DquZv9iMYbn1c7/Kg+Z7RdYqGk9nq6UStZvra7Dt+fqVureC46yKOppxrhkaHtcOoI2XNoZ2d8xsxwwdeqzcF+u9vYymp7jVQUr3adEch0s8CPnvhYZujtb34Z1Py9noPrFMUel1Ne6Pjw2p3AkjXNzE4DzCuYuHprXG6qp/cqI35bodp2xjbz3+iwPDXEFXY7myrdJPVUjSe+he8kPa47kZ5O6grt9pn4f4hoe/obnRGBzmtJkdoIc7k0gjIOx8tua3wTnw27Ijcz41De9+g6uk5JmKRHncx/wCuP03D/dQF8jf5V2RuMuOeeD45ysxZLa6AtlqA5kYcA8gkOYD1XXH8PUlJDJS+yl00bjknBDCD08eSxT+FxE90jGZMvugPG2/THis4z1tCLfTZrO48fDGy3mjoBmiuRie0ABzmh73bb9PqqVLxnDbKkVEr6utqSRphILpGHpudmg8+S9zcNvLg5nd6Cc4iG2QfLmdup6K3qLRUwZMcLWk+9uMDPifH0VI6auTypkz3w8PF74tvtdSvm7uCgdI/DWffe0dSTnfA38N1odxu89VVzzTyzTtDjGJHEljc4+4wHr4nlnxWzT22YMeZ8yjPMN045/n+5a7caAxN1Rx6SPAYyu7B0VaR7Xh9b9StedSs6ieSspw+omiaWBoEZJLjsRt5AAKwmuVL7NA32aE1MMmvU5x0PYP6stG7iT1yPDZW9YJmn7pbg7HwWIqS4tcwjrkHzXZvtjTyo3a21OunLiHPY9pc9xA0+5gHfSeuOSsnVBBDmnS5u7SOecqZu80Ma5zixmQwEkhvU4HRUJdOvEZdpwN3c84GeXmua1p+XbERLxJI5xJJznxCp493Uc+W2xUkkjBzty8lHVZS2gG6YTGVIUCWhdj+zHw0b52gQTPj1RQPaXZ5Yb75/wBIHxXHmr68+yDwv7HZKu8ysw6VulhI/WOT9Gt+arZMPoxERVSIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAvhL7TnFB4k7WrnGyQup7W1lvjGeRaMv/AM7nfJfbnEV5g4dsNxvFSQIaGmkqX5PMMaTj6L80rncJ7rX1NfVOL6iqlfPI49XOcXH6lBanLtgvcU0kQw2RwGMY6YVLJCj1Von7ImN+WatV0k1GlkJcH7tJ56gNv48lvvBvGVFw/wAO1VLX2z2oMqDNJJDXRwzSDS1ojcxwJMeRzZvuVypspY8OGRj5q/hlNYcO+9g/kuvDmtGprPuhzZcVZ3Ex7ZdLdxxeuIIWyXG6V0zGAy4id3e5dt93GTnYZzyVSnpYrrG6ngq5mye9L3j5HZEoG2nfYN8eZOFzu31tVQwyCKTADvu/eBPiR+S2W23aKO1/pBklPHUNPcGIyjUxx5uxzweh5K1cGO0ccS0/rc1Z907hsVj4vvXB9IW00rKmiAwyCryWRlx3cCMEHJzz8Vk6HtZu0tVD+kLfRy0uxlZTROD9JONQJcd/LrjzWlycRNqGyNlp4ZoJnNjLI3EBxOMnJ5H08Ve3a82uKfuYaKGCn1BkbqfJmLWjYlxO/PcYCv6FPMJjrL/4y67dazhuO2+3vu1KYJI++aGvy9w/Y556YIWqyXvhasikcyecvjB1RmAhzQBnJ6Dbfmtcp/8Ap+agbRNZPDUueJJ5qhhw5gP3Q1oO+wG5/wCPEn6NNcKRzO9fcC6aR+S0Yz7jSP1ScbeQWOS96cVdGLp8OX3XXzLXR8RW5ldbjqieSCx2Ncbv1XLB13Cb2E/yZ+S2Op4bltMP6Ws13p7a2VzGyRTSBrHlo+9887eYHrcUnG9lnoXfphz2TtcQ2SCndolHp+E+vPmtMWWuSOXJ1XSWwTqPlzer4fe0/cPwCxFRaJGZOD8l1OC8WC7VUdM1s1P3ztLJJgA3UeQODtnxKu6/gdzdTe6367LWKVv4cd5ti4tw4tLQOaSAP+FQdSuH4Suo1fBrmuOY/osdJwfJklrPok9NEojqphzwwkdCo7sjot4m4QmZ96Mj1Cs5eF5m7huVSekXjrPu1impX1NRDTxjL5XhjR5k4X6G9jtgbw72f2ymDdLpWd870OA3/KAvijs84bfeO0a3WxjC50bmk4HJxxj6kL9B6anZSU0VPEMRxMbG0eQGB+S4MkatMO/HPdWJVURFRcREQEREBERAREQEREBERAREQETKICIiAiIgIUUIONfau4o/QHZbNb436Z7zUMpAOvdj33/RoHxXw885JX0J9sXij9Jca23h+N5MVqpO8kHQSynP+lrfmvnp3MoPJUYUrfuyLs1pu0W7PpK2vkoKcEME7Gh2l2CckHoAFpjx2yT21/muWWXLXFXuv+I/WdNAxhemSOjcHDot/rex25Mt9vr6K4UdW24Tthhh3Y/3ydDiXe7gtGo77A9cLXbzwLxBZK11HPbpZZBC2o1U/wDLMMTiQHhzMjGWuHqCq81julM3pvUysIKyNkcjR7jj7wI5E+aoiUQjUObs5K8xNNO8OliJbuOSpOJlw0HOCd/Jb+pMwp2REr72iVrGhpe5jSNOTkDqs5TXOIPp5zIW1NEWOgMgLsDVycRsQDuAccyFrMcpiBjPTl5LI0FTTQVDJKtrHx6cb5wCDtkLfHdlko3mwXEXaSrdUvfNUue6VzyfdEYG+kfh3z6D1XmJ9VNV1N3pooBNHH38cVSwnXpcAGjB22IxnwWhz1op7i+ohcWh51s7p2nY/eG3TmFnqPiCt9mmLAYTJHoaAfeaMePQHn8PBW7otwr7q6n4bVxHWSS8K0zK2pZ7bODOctDiQHDDQByBdg+QaFrFLX0ksPdVLmRRvaAZnDUI5OhPltnKoirp7lTOlutfKH5LYxDzyBt5Bufp8xio5GwNlpooGue8BkhOctcHZ1N8Oo9Cq11Wdw0yXm/lstXTQWx4gqaqB8Tjls1Me9a7bblv81u9D2p1NPbO6dTU13ew6Q+SQsna3bcjGHAfNcfmlaylcWxaHh4LpiffOTkAZPRS64asNa8hgdktbzcdvvOG567bDmovmiPBTFuPdy7FF2nW2ncW3qkgc6QB0Rgf3ZHi1zTnHrnxWI4h46w2ZsDWRxuY51P7Mx2JdhuZDgkDPQDK5nUtjqoaiq2j0Fga0bZON9lUtd6NPTS0dU10sDmkR4O7fFoJ5A5z8FjGa9vbNtQ39PHSe+tI22mnFfVwxspKyd0bGh+t8jiZHk+76Y3PyC2Rtwru4JqKakAYSDLoJLgBucA46H5LXLF2sy8N2+KioLHa5Wsy4yVUXeO7zBGseBIxtuMjIAO6wF94puV+a+SoqXtaGhgihaI2Y8MDosbTek/27N4tivG8tImXb/sp2E37jS48SzRjSxznt8B4AfFzfkvrjouNfZc4YNi7PWVUjNMtW4E5G+MZ/N30XZCqb3zLPx4SoREEqERBKIEQERCghEUoCIiAiIgIoRARSrKqvNuo/wCkVsDCOheCfkN0F6oWu1XHdqgz3InqD/ZbgfMrB1/aaYs6IaWn6AzSZPy2Qb8vMs0cDdUsjI2+L3AD6rkdx7Sap7XA1s7iGk6KePTn0zjK1SfjgVkoDJIxK78NU93eD+6cfvQdyq+LLPSZ1VYkI6RAu/4WKl7RKGPOmlm0/rPc1q4tUcQXWNjnVP8A6Q/FTyNjOPR2Po5YE3iSplfNS1NPBrPvC5SB/wDhyP8AS/CDV+2Pha63rjy73yOSCSOulEsbC45a3SAGk8tgFy6vsNbSEmqt8rGj8YblvzC61xBWz1DtVM+nqnuP3qRz3N9eWP8AMtZqb3VUUTm1be9B/C6AjfPIk7fmg5s+mZ+B5H1Vza7tdrE6R1suFRSmVhY8wSlhc0jBG3iCR8VtksNjrma6i1+yvcNWqNwZnfGRg7/JY88KUlX71BdWDfAZON/mP9lMTMeETET5VKbtPvlPDbqaq7uppaB2pkTow3I7sxgFzfAOONufit94J+0FScNG+VDrS/2itpY6elzIJjEI2OwC46Tkvc5xOMe9jGy5fVcLXelJxTCdvjC4O+nNYiaB0TtE8Lo3eD2lpTLa2XH6dpnXlz5Olx33viXZ7W/s6vvCXC9ghp4TfJ6qIV9XLI6Mlo1Pe3OcDUQGA7feXq98A8K3K/ikoqJ9udDRRGsp6WXWI6iR7tP3tWn3ADpz1HJcUDdIwx7mjw5hXNvudwtMjpKKrlp3O2cYZDGXeuOar1k3zxus6mI1HM/z9m3S0jDxbmN78R/P3dQH2fK+XgC48awXembS0j5jHTyMd3k8TH6AQRkanHk3HhvutS4n7MuMeFH0dNdrU+P2wubAxpbIXuABc33SSCBzBV/Q9t/FtBw3Q8MSS081nop4ZmQSQDLxHKJBG54wS0uAznfzW53P7RreJ+KbTerpZWQR26GVrIaacuPeyEEyZcB0aAAqWnJWIms/7/P/AH+7pwY8eTJFbzqJ+fs4nNRTUzzHLC6N7TgtcCDn0O68d++MnS5zT0HMfVdosXaZwxO3i65X6CGpra/enhqINb5GhpAGcYHifMrOcU9k3Clt7LLVW09HHJd680MNLcIasvbUTzYdK0t1FuGAP6DAA3557JxzFaTE82+DqcOPH3TFomI3+kPnlkjtYcXFzhyJ3WRFzhpfegpWd/n/ANR5D8eYbyHkug8XdkNBYLvFb4rwW5ojVyyPYHhpyGhrdJ97JJGemkrRq7g65U17ms9LG6vqY2CTFMwv1MLQ/VgbjAIznkmSl8d/T+XBiz48uOMscR+eGJnqXzDL2kat9znJ8VTBAAxnVnp4Ku6inaHNdG7UzdzcEFo8weStiQAW4wfPmsefl0f6Tq90ZecjooznmvIQKBWie0OAfnTvnHNZTh+2vul7obcDkTytBwcjHX6ZWHAXWfs3cLDiLtEpXSM1RU3vO2+f0BUzPBrl9s8IWptk4at1A1oaYoW6h4OO5/NZhQCCpVUnJERAREQSEQIgKFKhAUqFiuI+IafhyiZVTxveHv7toBwM4zuenJBlcqVz6ftFrZh/NqaniaeTiS8/uCxVVxRd6zIkr5WtP4Y8MH0TQ6lNUwUzdU00cTfF7g381iqni6zU2R7WJXeETS768lzF0rpHapHue7xcclA7J3U6Q3mp4/hGRTUb3eDpXAfQZWMqeNbpNnQ+KBp/7bN/mcrXQcr0EFzV1tTXuJqKypfnoZDj5clp93vN5tcszX2SrNK0ZZVUcYqc7fiaCHN/wlbQNl61IlzAcTV19c+CgrJ5J4iQ+ne1jM/tMJbIPgFRq6k0jHC6UVGGn7zYpQR/gkwfqV0e42W13gAXG30tXjk6WMFzfR3MfArWargGipXudZbpUW0uOruXtbUxZ9He8B5alGhrIvNCxuIbtNRAcoZydO/LDJB/pUzVFyqnMg9kZVUxB1PNKWu+AlOD8FcVHDt8txk9tppLlTOcTrt0ojOOmYngH4B5WCnrKCGZ1FTSXS3TPbhkZmNHv+zJzH7IUC4qY7bQzRe5cKepcSGmoayNmegGv3Pkr2Q3uWlBnlpfY8kYa5kbnDzeQR9APNUaOkqaUF76GgqXu57lryPNzgQfoFaXEUUVQ17LWy2SdKh8hazfmPcBb8CQgo1E1tp6Yto6e4QS5IfM2pwwk+bSR8cYWo19JqBmqKqkqM6sMfK5xHgSR/st1nnrRQMYziG3Slwy4NYC4np90nHyK1+SghDJJ7hQXNz3A4liAJz02GCB8ApgaHPTSSPzIwRMzp7yOMlvL6k+i9Q1VXUCSko3zvaWgviLWtzpGSSB4b7r3cQ6V/dwS1TGA5cyR+Bn055XiShNOwGenjeXAODmvyQPn1UoXUd1nt0Ia3U57mAg9+HBm/gPLocq5bxB3tP/ADxtJMDyY4ZJ35Y6LBRzmnmEsTGgg5Hesa5p+Dhuqk8NR7PDLU1EMjXtOlkcoJaM8iOm+dtkSyjaGwXEPc+impC0anPiJaAPHHL6K1m4PgqMm3XWOTwbM3B+Y/2VqGCpfFDGGU7MAB0sztGf1jnYK5pXNoRqifTTP94HMZPz5gjryQY+p4VvFGNTqR0jR+KEh3/P0WJkbocWSMLX+DhgrcaK6S0pBnlrdBONDWjf0O+OnNX0F0FfltRRw1EA5umDct9fBNDnvd4Puuc30KuIayrpgzuZi0xu1NLTpIPiMdVuE9r4Yq3ljmvopuX8k/LfhzCsZuCDNl1uucE7ejZBg/MZSJmJ3CJiJ4lj6Lja+UlSZpZ3VGY2wkVDdY0NcXADkRuSdj1WzcDdqMXDHFVbxBX0Tq2arhdERDJ3Rj1ObnTkHbDQ3GeS1Ws4au9ACZaKRzR+KL3x9Fin41Fr24PgRgq8ZbRbvmeWWTp8d8c4pj2z/wAOoXftVZd+KbvxDT66UTwx00MMm7zE1hBBxscknPquVzPMkr3nGSc7DAU9y08i5voo9neOTmn6KtrTaZmVsWKuOsUr4h4RS6N7PvMIUAgqF3ti+r/sfcN9xb6++ys3kJYwn5fucvlKJjnvaxoy5xAA819+9jFgbwx2f22k06XuYHv8zjH55+aiUuiiQKQ/Ks2yeaqNkyo2LkO81IcqAeqgcpFXOUXgFe0AIgRBKgqVBQFg+M7ay62CencSHDD2ODScOHkPiFnAjmhwwUHy7UX6lt1ydRz1LqKoa7ADzpa70PI/FZumvFQ1oMgZMw8nNOCf3Ls3EHA1h4miMd0tdNUg/icwah8ea5lefs/yUBdNwlfKm3u5innPeRHyx0QWsF2ppcAyd27wft9eSvmOzgg7LQrtR8Z8KuI4g4efU07f/d0HvNI8SOiiz8WW+ukEdFcO5l6wye47P7JU7Q6GHEoZo2HBeM+A3/JYBt5cwBtVAJAPxM2Py5FXtNcqWqIbFKA4/gcNJQZD2n9Vjj67KDNK7q1voM/mqY5Ag5B65yF6CAWl33y53qVIbp5DHovSIB3GFZ1tporjEYaqmhnidzZIwOafgdle4ymMIlqNT2d0ETSbRVVdrd0ZBJmL/wDW/U35ALDT2Dim3knuaO6ReMTvZ5SP2XEsP+ILoxXhxUaHGrjVW+klBrqSos1Udg+WM05P/wCRvuu+ZWNrpbhPAGRXWaSIHLdeCMHnhzR9V2espYqhjmSRtc12xBGx9fFadc+z+xyFz6enfQyO3L6R5iyfNo90/FqDlVWyKOKUVFsNTO4jExm16R12O5WGho46t8gjmpabu2l2mVx38hnfPyW83jgC7Nd/Mrkydn6s0Yjef7zQR/lCxDrObV3jq22zRaxpMlVD7VGPNsjc4PwUoa44yyM7tghkAG/dsz887fVUe4ggY7vY5o5dXLuwNsfx0WQMRrYZP0YZZWMI1EOGB/dd73yVCqgljIM9R7SC0F/vFuDj7pDsbj4oLUCeaNwjDu7jGo5AHPCMeynhfriqXzEju3NeNLfHOP8AhQ/2ecMjiiZC4jmXluvz/wDCrmNlvieRPTF4wA143PiQRkfPxRKjDFLW1RklqWEuySamb3SfN3j65Xuqr4JXBsNFBGMAaWuLznx33VOR5qhqmw4HG7Wbemf+AoaIoARTB73kkY7sOYG+IzuCgiMCIiR2lpxs17NjnlsVUgkqZpg4vmcThrXN90+Q3Uvmll0ipkle3AadJyQ3wwT09VSqHROb3dOyZgLskufpDh0Gnl+aC/ff6mleGMMpLSQXPIwfLwH1V9+koKmm1XWmoXnGS17gXEeLdt/TOVrzKN8ZHePYCGh2HO94g8sfwFdS0VHWRH2BtW6YEAw90Hj11t2+YQXhtXC1zGaeWSkeTya7b5HKov4Gc54NNcopIz1cw5HyKil4RuLyHTd3Az+2dTvkP3lZ2g4choDrbNUSP83aW/IINWqeEbtTn3I45x4xP3+RwsXU0UtM7TVUr4z/APIwj6rrVPZ7hUN71sDmQjnLKRGwf3nYC2ai7PjPCx9bWxljwHaIW6wR6nb6IONcA8PC+8Y2qjhY52qdr3N5jS3c/kvv6hgbSUkFO3ZsTGsHwC4P2H9jNfw1xHWcQXiJsbdb20cRxnuy7IdjpkY+A819AwwOduqSJbkqswFe46Y9VXbDgJECm1qqtbhewwBesYVh5DV6REAIpRAUFSoKAihSglQWgoiClJTseCC0EHxWm8UdknCnFLXGttMLZnf10I0PB8chbuiD58vHYVxNYy6Xhe/mqhbuKSu328A7/wALT7jc75wxKI+JeHaujwf6RA0yRH+PivrIsB6K3qbfT1TDHPDHKxwwWvaCCg+RraJpJX1XDfEAcXuLzAX6SCTnBb/uFm4OPbvaiI71bO9aNjLF7h/e0/Rde4p7CeEeIi6aOjNtquYnozoIPpyXOrr2N8ecNFz7RcoL7Sj+oqhiTHr/AMlBdWvjKzXUNEVY2KR3KOf3D8DyPzWbzvvsuSXCqoqGpEHE3DtVZ6hrhl/dnu3HzI6fBbhbL8KmISUVdFUxeAcHj/hSNsDk1LEwXthwJ4nM/tM3HyWRgliqRmGZj/LO4+CCoXKm5yrCEfiOfRTpa3k0IhZSNc4bNKsKiBzs5ICy8m6tJWIlgpqQA9SrWSIjYbLMzM8FZSR+SkavcOEbLcXmSpt0Hen+tjHdv/xNwVrly7NIS50tBXODufd1bO9B/vDDvzXQ3x+SoOiUDj1fwne6N73y2tklPuSaM94B/d5gfArFPo7W2TBkfFJoxiNukteehaRnAPPA36FdxMWFbVtuo7hEYqykgqWnbErA5Bw5japrnlsD3xtOnvHtLMnwB5Z+SrBkU7sVR9n22fJGSB8W5wulVHZ1ZpSe4krqRpOe7inyzPo4HCr0fB9rt2nuacSuH4qhxkcfnt9EHLKa2V09SRQQvrNJwC2PvInfFwAx6lZ+m4Jr6sMNWaShGnDmxZkcfgTgH4rp8VjrKloDYgxg5FxwB6BX0HCsTcOqJnP/ALLBgfNBzWl4HtVGQ50Lqp/PMxyM/sjZbFScPVc0YEdMIIG/ieBGwD4rc3yWexx65HU8GOryNR+e6xNdMzjMx0dHw9V3hsb9bA4OZEXYxk+I9UGForfYZK+Ogkubq6okeGGO3xmVsfm942aB4rJVcJsNzpvZILPR25oa+eoq3mSd+51MY3ocY381uti7JOLbhC2OsqaSx0fSno4wHAeoW82HsS4YtT2z1VO+41I3MlS7Vv6KNjhN3scXaJeKGopaG63RtG3THCxvdwatWdRJ38Bt4Lq3B3ZzxC+oiqLy2mpoGY0U7TnAHIELrVHbKSgjEVNTxQsHJrGgBXIaByQWdPa4IQNiT4kq7axrRgNC9IghFKICIiAiIgkIgRAQoiCFKhSgKEUoIRMogIiIGAoLQVOUQY+52O33eB0FdSQVMTti2VgcPquYcR/Z24erpHVVlmqLNV8w6nedOfRdgUEZQfMl14D7RuEdTmwwcQUbPxM92XH8eSw9LxxQCf2a5Q1FqqQcFlSwtAP7S+sHRNdzCwV/4HsXEkLornbKepBGMuZ7w9DzQcYor1KYw+GoZURnlk6h81kIr1E/aVjoz4jcL3fPs5RUsj6nhS81VrkzkQudqjK0y5WztA4PJF4soudK3/3NHzx4kf8AhTs03pssczdUb2vHkVRl5LRrdxrZ66QRiodSVHLu5x3bgfitjhuE2AS9srfE/wC6IXcrVbSMVQVkcmxBafPkvZhe9uQMg+YRLHvjVJ0ayBpng+9gKRSs5uOfogxLo9RwBuvTLbNJvp0jxdsrqru1ttTdVRUQwjzO6x0XFFVd5e4sNmra952D9Baz5oL+K0xsOZXud5DYKaqttVoZrmmp4PNxGT+9X1v7LeOeIiHXOuhtNO7nHDu/Hr/4W7cO9hPDNpc2esikuVSNzJUOzv6KByqLiOrusvc2Gz1lxeTgP0FrPmVsds7LeOOIcPudfDZ6d3OOEZfj1XcqK00VuiEVLTRQsHJrGgBXQAHRBziwdhvDFpe2eqhkuVSNzLUu1b+i32itdJQRCKlp4oWDk1jQArtTlBAaAnJCiAiIgIiICIiApREDCIiAiIgIiIIUqFKAiIghFKIIRSmEEIiICIiCVCIgFoKpyU7HggtByqiZQaXxR2T8K8VNca+1Qd67+tjGl3zC5ld/s/Xqyl0/Cd/lDBuKWq3b6fxhfQSjSCg+UKyt4t4XmEXEnDlQI2n+kUrdTT54/wCVfU3aFw73eHVEjX/qOicHfLC+nJaWKZpbJG1zTzDhkFYt/B9hkk7x1noS/wDW7hufyTY+df8Aqm43ebubDY62sLtg9zC1q2C19lnHfEOH3SvjtVO7nHEPex68/wAl3qlttLRt009PFE0dGNAVyAAg5nw/2EcM2p7Z6uOS4VHMvncTkroFBaKK2xCKkpooGD8MbQAr1QgBoHRERAyiIgIiICYTClBCKUwgjClEQEREBERAREQEREBERARQiCUREBFClAREQFClEEIiYQEREBERATKIgnKKEQMoUTCAiIgIiICKVCApREBERAREQEREBERAREQEREBERAQoiCFKhSgIiICIiAiIgIiIIU4REBQilAREQQmFKIChSiCMKURAwiIgIiICIiAiIgYREQEREBERAREQEREBERAREQERCgIoUhARFCCUREBEUIJRFCCUUKUBERAREQEREBERARMIgIiICIiAiIgIiICIiAiKEEoiICIiAiIgIihBKIEQFBREBMoiAiIgJlEQEREBERBKKEQSihEEooRBKKEQSihEEooRBKKEQSoREEplQoQekUIglFCIJRRlEEooRBKKEQSihEEqERBKKEQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERB/9k=" alt="Foto Utama Produk" class="w-full h-full object-contain">
+                <span class="absolute bottom-2 left-2 px-sm py-xs rounded bg-sky-blue-soft text-primary font-label text-label-sm font-semibold">Utama</span>
+              </div>
+              <button type="button" class="aspect-square rounded border border-dashed border-border hover:border-primary bg-surface-page/50 flex flex-col items-center justify-center gap-xs text-on-surface-muted text-label-sm transition-colors">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add_photo_alternate</span>
+                <span>Foto 2</span>
+              </button>
+              <button type="button" class="aspect-square rounded border border-dashed border-border hover:border-primary bg-surface-page/50 flex flex-col items-center justify-center gap-xs text-on-surface-muted text-label-sm transition-colors">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add_photo_alternate</span>
+                <span>Foto 3</span>
+              </button>
+              <button type="button" class="aspect-square rounded border border-dashed border-border hover:border-primary bg-surface-page/50 flex flex-col items-center justify-center gap-xs text-on-surface-muted text-label-sm transition-colors">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add_photo_alternate</span>
+                <span>Foto 4</span>
+              </button>
+              <button type="button" class="aspect-square rounded border border-dashed border-border hover:border-primary bg-surface-page/50 flex flex-col items-center justify-center gap-xs text-on-surface-muted text-label-sm transition-colors">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add_photo_alternate</span>
+                <span>Foto 5</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-12 gap-xl">
+            <div class="col-span-6 flex flex-col gap-sm">
+              <label for="prod-name" class="font-label text-label-sm text-on-surface">Nama Produk <span class="text-secondary">*</span></label>
+              <input id="prod-name" type="text" value="Lenovo IdeaPad Slim 5 14 OLED Ryzen AI 5" class="h-[44px] rounded border border-border text-body-md px-lg focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </div>
+            <div class="col-span-4 flex flex-col gap-sm">
+              <label for="prod-cat" class="font-label text-label-sm text-on-surface">Kategori <span class="text-secondary">*</span></label>
+              <select id="prod-cat" class="h-[44px] rounded border border-border text-body-md px-lg focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                <option>Elektronik &gt; Laptop</option>
+                <option>Elektronik &gt; HP dan Tablet</option>
+                <option>Elektronik &gt; Aksesoris Gadget</option>
+              </select>
+            </div>
+            <div class="col-span-2 flex flex-col gap-sm">
+              <label for="prod-condition" class="font-label text-label-sm text-on-surface">Kondisi <span class="text-secondary">*</span></label>
+              <select id="prod-condition" class="h-[44px] rounded border border-border text-body-md px-lg focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                <option>Baru</option>
+                <option>Bekas</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-center justify-between">
+              <label for="prod-desc" class="font-label text-label-sm text-on-surface">Deskripsi Produk <span class="text-secondary">*</span></label>
+              <span id="desc-counter" class="text-label-sm text-on-surface-muted tabular-nums">124 / 2.000 karakter</span>
+            </div>
+            <textarea id="prod-desc" rows="3" maxlength="2000" class="rounded border border-border text-body-md p-lg focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none resize-y">Laptop tipis layar 14 inci WUXGA OLED dengan prosesor AMD Ryzen AI 5 330, RAM 16GB DDR5, dan SSD 512GB. Garansi resmi Lenovo Indonesia.</textarea>
+          </div>
+        </section>
+
+        <!-- 2. Spesifikasi Kategori (Wajib untuk Moderasi Admin) -->
+        <section class="bg-surface border border-border rounded-md p-xl flex flex-col gap-xl">
+          <div class="flex items-start justify-between gap-lg">
+            <div class="flex items-start gap-md">
+              <span class="w-7 h-7 rounded-full bg-primary text-on-primary font-label text-label-sm font-bold inline-flex items-center justify-center shrink-0 mt-xs">2</span>
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface">Spesifikasi Kategori (Laptop)</h2>
+                <p class="text-body-sm text-on-surface-muted mt-xs">Detail spesifikasi teknis wajib diisi lengkap agar lolos tinjauan admin dan memudahkan pencarian.</p>
+              </div>
+            </div>
+            <span class="text-label-sm text-primary shrink-0">Wajib diisi lengkap</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-x-xl gap-y-lg text-body-md">
+            <div class="flex flex-col gap-sm">
+              <label for="spec-brand" class="font-label text-label-sm text-on-surface">Merek <span class="text-secondary">*</span></label>
+              <input id="spec-brand" type="text" value="Lenovo" class="h-[44px] rounded border border-border px-lg focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </div>
+            <div class="flex flex-col gap-sm">
+              <label for="spec-cpu" class="font-label text-label-sm text-on-surface">Prosesor <span class="text-secondary">*</span></label>
+              <input id="spec-cpu" type="text" value="AMD Ryzen AI 5 330" class="h-[44px] rounded border border-border px-lg focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </div>
+            <div class="flex flex-col gap-sm">
+              <label for="spec-ram" class="font-label text-label-sm text-on-surface">RAM <span class="text-secondary">*</span></label>
+              <input id="spec-ram" type="text" value="16 GB DDR5" class="h-[44px] rounded border border-border px-lg focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </div>
+            <div class="flex flex-col gap-sm">
+              <label for="spec-ssd" class="font-label text-label-sm text-on-surface">Penyimpanan <span class="text-secondary">*</span></label>
+              <input id="spec-ssd" type="text" value="512 GB NVMe SSD" class="h-[44px] rounded border border-border px-lg focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </div>
+            <div class="flex flex-col gap-sm">
+              <label for="spec-screen" class="font-label text-label-sm text-on-surface">Layar <span class="text-secondary">*</span></label>
+              <input id="spec-screen" type="text" value="14 inci WUXGA OLED" class="h-[44px] rounded border border-border px-lg focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </div>
+            <div class="flex flex-col gap-sm">
+              <label for="spec-os" class="font-label text-label-sm text-on-surface">Sistem Operasi</label>
+              <input id="spec-os" type="text" value="Windows 11 Home" class="h-[44px] rounded border border-border px-lg focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </div>
+            <div class="flex flex-col gap-sm">
+              <label for="spec-warranty" class="font-label text-label-sm text-on-surface">Garansi <span class="text-secondary">*</span></label>
+              <input id="spec-warranty" type="text" value="Resmi Lenovo Indonesia 2 Tahun" class="h-[44px] rounded border border-border px-lg focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Harga, Stok & Dimensi Pengiriman (D7) -->
+        <section class="bg-surface border border-border rounded-md p-xl flex flex-col gap-xl">
+          <div class="flex items-start justify-between gap-lg">
+            <div class="flex items-start gap-md">
+              <span class="w-7 h-7 rounded-full bg-primary text-on-primary font-label text-label-sm font-bold inline-flex items-center justify-center shrink-0 mt-xs">3</span>
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface">Harga, Stok &amp; Pengiriman</h2>
+                <p class="text-body-sm text-on-surface-muted mt-xs">Atur harga jual, jumlah stok tersedia, serta berat dan dimensi paket untuk perhitungan ongkos kirim.</p>
+              </div>
+            </div>
+            <button type="button" class="min-h-[44px] px-sm text-primary font-label text-label-sm hover:underline shrink-0">+ Tambah Varian</button>
+          </div>
+
+          <div class="grid grid-cols-5 gap-xl text-body-md">
+            <div class="col-span-2 flex flex-col gap-sm">
+              <label for="prod-price" class="font-label text-label-sm text-on-surface">Harga <span class="text-secondary">*</span></label>
+              <div class="h-[44px] rounded border border-border focus-within:border-primary focus-within:ring-1 focus-within:ring-primary flex items-center overflow-hidden bg-surface">
+                <span class="px-md text-body-sm text-on-surface-muted border-r border-border bg-surface-page h-full inline-flex items-center">Rp</span>
+                <input id="prod-price" type="text" value="11.489.000" class="flex-1 h-full border-0 bg-transparent px-md text-body-md tabular-nums focus:ring-0">
+              </div>
+            </div>
+            <div class="flex flex-col gap-sm">
+              <label for="prod-stock" class="font-label text-label-sm text-on-surface">Stok <span class="text-secondary">*</span></label>
+              <input id="prod-stock" type="number" value="11" class="h-[44px] rounded border border-border px-lg tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </div>
+            <div class="flex flex-col gap-sm">
+              <label for="prod-weight" class="font-label text-label-sm text-on-surface">Berat <span class="text-secondary">*</span></label>
+              <div class="h-[44px] rounded border border-border focus-within:border-primary focus-within:ring-1 focus-within:ring-primary flex items-center overflow-hidden bg-surface">
+                <input id="prod-weight" type="number" value="2400" class="flex-1 min-w-0 h-full border-0 bg-transparent px-md text-body-md tabular-nums focus:ring-0">
+                <span class="px-md text-body-sm text-on-surface-muted border-l border-border bg-surface-page h-full inline-flex items-center">gram</span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-sm">
+              <label for="prod-dim" class="font-label text-label-sm text-on-surface">Dimensi</label>
+              <div class="h-[44px] rounded border border-border focus-within:border-primary focus-within:ring-1 focus-within:ring-primary flex items-center overflow-hidden bg-surface">
+                <input id="prod-dim" type="text" value="36 x 25 x 6" class="flex-1 min-w-0 h-full border-0 bg-transparent px-md text-body-md tabular-nums focus:ring-0">
+                <span class="px-md text-body-sm text-on-surface-muted border-l border-border bg-surface-page h-full inline-flex items-center">cm</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Sticky White Action Bar -->
+      <div class="sticky bottom-0 z-30 bg-surface border-t border-border px-xl py-lg -mx-xl mt-xl flex items-center justify-end gap-lg">
+        <div class="max-w-[1120px] w-full mx-auto flex items-center justify-end gap-lg">
+          <button type="button" class="min-h-[44px] px-lg rounded border border-border text-on-surface font-label text-label-sm hover:bg-surface-page">Simpan sebagai Draf</button>
+          <button type="button" class="min-h-[44px] px-xl rounded bg-primary text-on-primary font-label text-label-lg hover:bg-sky-blue-dark">Ajukan Review Admin</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var desc = document.getElementById('prod-desc');
+      var counter = document.getElementById('desc-counter');
+      if (desc && counter) {
+        function updateCount() {
+          counter.textContent = desc.value.length + ' / 2.000 karakter';
+        }
+        desc.addEventListener('input', updateCount);
+        updateCount();
+      }
+    })();
+    (function () {
+      var openBtn = document.getElementById('seller-menu-open');
+      var closeBtn = document.getElementById('seller-menu-close');
+      var drawer = document.getElementById('seller-sidebar-drawer');
+      var overlay = document.getElementById('seller-drawer-overlay');
+      if (!openBtn || !drawer || !overlay) return;
+
+      function openDrawer() {
+        drawer.hidden = false;
+        overlay.hidden = false;
+        drawer.setAttribute('aria-hidden', 'false');
+        openBtn.setAttribute('aria-expanded', 'true');
+        requestAnimationFrame(function () {
+          drawer.classList.remove('-translate-x-full');
+          drawer.classList.add('translate-x-0');
+          overlay.classList.remove('opacity-0');
+          overlay.classList.add('opacity-100');
+        });
+      }
+
+      function closeDrawer() {
+        drawer.classList.remove('translate-x-0');
+        drawer.classList.add('-translate-x-full');
+        overlay.classList.remove('opacity-100');
+        overlay.classList.add('opacity-0');
+        drawer.setAttribute('aria-hidden', 'true');
+        openBtn.setAttribute('aria-expanded', 'false');
+        setTimeout(function () {
+          if (drawer.getAttribute('aria-hidden') === 'true') {
+            drawer.hidden = true;
+            overlay.hidden = true;
+          }
+        }, 200);
+      }
+
+      openBtn.addEventListener('click', openDrawer);
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      overlay.addEventListener('click', closeDrawer);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !drawer.hidden) closeDrawer();
+      });
+    })();
+  </script>
+
+
+</body></html>

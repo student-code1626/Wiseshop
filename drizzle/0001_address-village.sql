@@ -1,0 +1,1 @@
+ALTER TABLE `addresses` ADD `village` varchar(100);

@@ -1,0 +1,203 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCR-08a Pembayaran Menunggu — WiseShop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="82bc72e0b4f149be===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sky-blue': '#2C99D6',
+        'sky-blue-dark': '#1B7FB8',
+        'sky-blue-soft': '#E8F4FB',
+        'ai-gradient-end': '#1B6FD1',
+        'scarlet': '#FF3B2F',
+        'scarlet-dark': '#E02A1E',
+        'scarlet-soft': '#FFEDEA',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-page': '#F8FAFC',
+        'surface-seller': '#F1F5F9',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'border': '#E2E8F0',
+        'admin-sidebar': '#0F172A',
+        'on-admin-sidebar': '#F8FAFC',
+        'admin-sidebar-muted': '#94A3B8',
+        'primary': '#176FA3',
+        'on-primary': '#FFFFFF',
+        'secondary': '#E02A1E',
+        'on-secondary': '#FFFFFF',
+        'success': '#11803B',
+        'success-soft': '#DCFCE7',
+        'warning': '#925E06',
+        'warning-soft': '#FEF3C7',
+        'error': '#B42318',
+        'error-soft': '#FEE4E2',
+        'neutral-badge': '#64748B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'price': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'price-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'price-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-page text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Focused Payment Header -->
+  <header class="sticky top-0 z-40 bg-sky-blue shadow-sm">
+    <div class="max-w-[1200px] mx-auto px-lg py-md flex items-center justify-between gap-xl text-surface">
+      <div class="flex items-center gap-md">
+        <a href="../scr-01-beranda/SCR-01-Beranda.html" class="flex items-center gap-xs">
+          <span class="material-symbols-outlined text-[28px]" aria-hidden="true">shopping_bag</span>
+          <span class="font-headline text-headline-lg">WiseShop</span>
+        </a>
+        <span class="text-surface/60" aria-hidden="true">|</span>
+        <h1 class="font-headline text-headline-md bg-primary px-md py-xs rounded-full">Pembayaran</h1>
+      </div>
+      <div class="flex items-center gap-sm bg-primary px-md py-xs rounded-full">
+        <span class="w-6 h-6 rounded-full bg-surface text-primary font-label text-label-sm inline-flex items-center justify-center font-bold">R</span>
+        <span class="font-label text-label-sm">Rina Pratama</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-[780px] w-full mx-auto px-lg py-xl flex flex-col gap-lg">
+
+    <!-- Status & Countdown Banner -->
+    <section class="bg-surface border border-border rounded-md p-xl shadow-[0_2px_8px_rgba(15,23,42,0.06)] flex items-center justify-between gap-lg">
+      <div class="flex items-start gap-md">
+        <span class="w-12 h-12 rounded-full bg-warning-soft text-warning inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[26px]" aria-hidden="true">schedule</span>
+        </span>
+        <div>
+          <span class="px-sm py-xs rounded-full bg-warning-soft text-warning font-label text-label-sm">Menunggu Pembayaran</span>
+          <h2 class="font-headline text-headline-md text-on-surface mt-xs">Selesaikan Pembayaran Sebelum Waktu Habis</h2>
+          <p class="text-body-sm text-on-surface-muted mt-xs">Batas akhir: <strong>17 Des 2026, 10:30 WIB</strong></p>
+        </div>
+      </div>
+      <div class="text-right shrink-0 bg-scarlet-soft px-lg py-md rounded-md border border-scarlet/20">
+        <p class="text-label-sm text-error">Sisa Waktu</p>
+        <p class="font-headline text-headline-lg text-error tabular-nums">23:45:12</p>
+      </div>
+    </section>
+
+    <!-- Virtual Account & Total Tagihan -->
+    <section class="bg-surface border border-border rounded-md p-xl shadow-[0_2px_8px_rgba(15,23,42,0.06)] flex flex-col gap-lg">
+      <div class="flex items-center justify-between border-b border-border pb-md">
+        <div class="flex items-center gap-sm">
+          <span class="px-sm py-xs rounded bg-sky-blue-soft text-primary font-label text-label-sm font-bold">BCA Virtual Account</span>
+          <span class="text-label-sm text-on-surface-muted">Midtrans Sandbox</span>
+        </div>
+        <span class="text-label-sm text-on-surface-muted tabular-nums">ID Pesanan: WS-261215-001</span>
+      </div>
+
+      <div class="grid grid-cols-12 gap-lg items-center bg-surface-page p-lg rounded-md border border-border">
+        <div class="col-span-7 flex flex-col gap-xs">
+          <span class="text-label-sm text-on-surface-muted">Nomor Virtual Account</span>
+          <div class="flex items-center gap-md">
+            <span class="font-headline text-headline-lg text-on-surface tabular-nums tracking-wide">8077 0812 3456 7890</span>
+            <button type="button" class="min-h-10 px-md rounded border border-primary text-primary font-label text-label-sm hover:bg-sky-blue-soft inline-flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+              <span>Salin</span>
+            </button>
+          </div>
+        </div>
+        <div class="col-span-5 text-right flex flex-col gap-xs border-l border-border pl-lg">
+          <span class="text-label-sm text-on-surface-muted">Total Pembayaran</span>
+          <span class="font-headline text-price-lg text-secondary tabular-nums">Rp12.248.000</span>
+        </div>
+      </div>
+
+      <!-- Escrow Trust Notice -->
+      <div class="p-md rounded bg-sky-blue-soft/60 border border-primary/20 flex items-center gap-sm text-body-sm text-on-surface">
+        <span class="material-symbols-outlined text-[20px] text-primary shrink-0" aria-hidden="true">verified_user</span>
+        <span>Dana ditahan aman oleh <strong>WiseShop</strong> dan baru diteruskan ke penjual setelah pesanan kamu terima.</span>
+      </div>
+
+      <!-- Cara Pembayaran -->
+      <div class="flex flex-col gap-sm">
+        <h3 class="font-title text-title-sm text-on-surface">Cara Pembayaran (BCA Mobile / m-BCA)</h3>
+        <ol class="list-decimal list-inside text-body-sm text-on-surface-muted flex flex-col gap-xs">
+          <li>Buka aplikasi <strong>BCA Mobile</strong>, pilih menu <strong>m-BCA</strong> lalu masukkan kode akses.</li>
+          <li>Pilih <strong>m-Transfer</strong> &gt; <strong>BCA Virtual Account</strong>.</li>
+          <li>Masukkan nomor Virtual Account <strong>8077 0812 3456 7890</strong> dan pastikan nominal sesuai.</li>
+          <li>Masukkan PIN m-BCA untuk menyelesaikan pembayaran.</li>
+        </ol>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center justify-between pt-md border-t border-border gap-md">
+        <a href="../scr-12a-pesanan-saya/SCR-12a-Pesanan-Saya.html" class="min-h-[44px] px-lg rounded border border-border text-on-surface font-label text-label-sm inline-flex items-center justify-center hover:bg-surface-page">Cek Status di Pesanan Saya</a>
+        <button type="button" class="min-h-[44px] px-xl rounded bg-secondary text-on-secondary font-label text-label-lg inline-flex items-center gap-xs hover:opacity-95">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+          <span>Simulasikan Bayar (Sandbox)</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+
+</body></html>

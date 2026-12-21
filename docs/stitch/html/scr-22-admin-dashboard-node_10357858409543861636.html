@@ -1,0 +1,343 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCR-22 Admin Dashboard — WiseShop Admin Console</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="82bc72e0b4f149be===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sky-blue': '#2C99D6',
+        'sky-blue-dark': '#1B7FB8',
+        'sky-blue-soft': '#E8F4FB',
+        'ai-gradient-end': '#1B6FD1',
+        'scarlet': '#FF3B2F',
+        'scarlet-dark': '#E02A1E',
+        'scarlet-soft': '#FFEDEA',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-page': '#F8FAFC',
+        'surface-seller': '#F1F5F9',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'border': '#E2E8F0',
+        'admin-sidebar': '#0F172A',
+        'on-admin-sidebar': '#F8FAFC',
+        'admin-sidebar-muted': '#94A3B8',
+        'primary': '#176FA3',
+        'on-primary': '#FFFFFF',
+        'secondary': '#E02A1E',
+        'on-secondary': '#FFFFFF',
+        'success': '#11803B',
+        'success-soft': '#DCFCE7',
+        'warning': '#925E06',
+        'warning-soft': '#FEF3C7',
+        'error': '#B42318',
+        'error-soft': '#FEE4E2',
+        'neutral-badge': '#64748B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'price': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'price-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'price-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-page text-on-surface font-body min-h-screen flex">
+
+  <!-- Dark Ink Left Sidebar (#0F172A, 256px) -->
+  <aside class="w-64 bg-admin-sidebar text-on-admin-sidebar flex flex-col py-lg shrink-0 min-h-screen">
+    <div class="px-lg pb-lg border-b border-on-surface-muted/20 flex items-center gap-sm">
+      <span class="font-headline text-headline-md text-on-admin-sidebar" data-design-text-token="headline-md">WiseShop</span>
+      <span class="px-sm py-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm font-semibold" data-design-text-token="label-sm">Admin</span>
+    </div>
+
+    <nav aria-label="Menu Admin Console" class="flex-1 py-lg flex flex-col gap-lg">
+      <a href="#dashboard" class="px-lg py-sm bg-primary/30 border-l-4 border-sky-blue text-on-admin-sidebar font-label text-label-lg flex items-center gap-md">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">space_dashboard</span>
+        <span data-design-text-token="label-lg">Dashboard</span>
+      </a>
+
+      <div class="flex flex-col gap-xs">
+        <span class="px-lg font-label text-label-sm text-admin-sidebar-muted uppercase" data-design-text-token="label-sm">Verifikasi</span>
+        <a href="#sellers" class="px-lg py-sm text-on-admin-sidebar/90 hover:bg-primary/20 font-body text-body-sm flex items-center justify-between">
+          <span class="inline-flex items-center gap-md"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>Verifikasi Penjual</span>
+          <span class="px-sm rounded-full bg-secondary text-on-secondary font-label text-label-sm">2</span>
+        </a>
+        <a href="#moderation" class="px-lg py-sm text-on-admin-sidebar/90 hover:bg-primary/20 font-body text-body-sm flex items-center justify-between">
+          <span class="inline-flex items-center gap-md"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>Moderasi Produk</span>
+          <span class="px-sm rounded-full bg-secondary text-on-secondary font-label text-label-sm">4</span>
+        </a>
+      </div>
+
+      <div class="flex flex-col gap-xs">
+        <span class="px-lg font-label text-label-sm text-admin-sidebar-muted uppercase" data-design-text-token="label-sm">Katalog</span>
+        <a href="#categories" class="px-lg py-sm text-on-admin-sidebar/90 hover:bg-primary/20 font-body text-body-sm flex items-center gap-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">category</span>Kategori &amp; Atribut
+        </a>
+      </div>
+
+      <div class="flex flex-col gap-xs">
+        <span class="px-lg font-label text-label-sm text-admin-sidebar-muted uppercase" data-design-text-token="label-sm">Transaksi</span>
+        <a href="#orders" class="px-lg py-sm text-on-admin-sidebar/90 hover:bg-primary/20 font-body text-body-sm flex items-center gap-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>Pesanan
+        </a>
+        <a href="#vouchers" class="px-lg py-sm text-on-admin-sidebar/90 hover:bg-primary/20 font-body text-body-sm flex items-center gap-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">confirmation_number</span>Voucher
+        </a>
+        <a href="#disputes" class="px-lg py-sm text-on-admin-sidebar/90 hover:bg-primary/20 font-body text-body-sm flex items-center justify-between">
+          <span class="inline-flex items-center gap-md"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">gavel</span>Komplain &amp; Pencairan</span>
+          <span class="px-sm rounded-full bg-secondary text-on-secondary font-label text-label-sm">2</span>
+        </a>
+      </div>
+
+      <div class="flex flex-col gap-xs">
+        <span class="px-lg font-label text-label-sm text-admin-sidebar-muted uppercase" data-design-text-token="label-sm">AI &amp; Pengguna</span>
+        <a href="#ai-logs" class="px-lg py-sm text-on-admin-sidebar/90 hover:bg-primary/20 font-body text-body-sm flex items-center justify-between">
+          <span class="inline-flex items-center gap-md"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>Log WiseAI</span>
+          <span class="px-sm rounded-full bg-secondary text-on-secondary font-label text-label-sm">1</span>
+        </a>
+        <a href="#users" class="px-lg py-sm text-on-admin-sidebar/90 hover:bg-primary/20 font-body text-body-sm flex items-center gap-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>Pengguna
+        </a>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- Right Operational Workspace -->
+  <div class="flex-1 flex flex-col">
+    <!-- Admin Top Bar (White, 56px) -->
+    <header class="sticky top-0 z-40 h-14 bg-surface border-b border-border px-xl flex items-center justify-between gap-lg">
+      <div class="flex items-center gap-lg flex-1">
+        <span class="font-label text-label-sm text-on-surface-muted">Admin Console / Dashboard</span>
+        <div class="max-w-md w-full bg-surface-page border border-border rounded px-md py-xs flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">search</span>
+          <input type="search" placeholder="Cari pesanan, toko, pengguna..." class="flex-1 border-0 bg-transparent text-body-sm text-on-surface focus:ring-0 p-0">
+        </div>
+      </div>
+      <div class="flex items-center gap-md">
+        <button type="button" aria-label="Notifikasi" class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+        </button>
+        <div class="flex items-center gap-sm pl-md border-l border-border">
+          <span class="w-8 h-8 rounded-full bg-admin-sidebar text-on-admin-sidebar font-label text-label-sm font-bold inline-flex items-center justify-center">A</span>
+          <span class="font-label text-label-sm text-on-surface font-semibold">Admin WiseShop</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dense Console Content -->
+    <main class="flex-1 p-xl flex flex-col gap-lg">
+      <div class="flex items-center justify-between">
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Dashboard Operasional</h1>
+        <select aria-label="Periode" class="rounded border-border text-body-sm text-on-surface py-xs px-md">
+          <option selected>30 Hari Terakhir</option>
+          <option>7 Hari Terakhir</option>
+          <option>Hari Ini</option>
+        </select>
+      </div>
+
+      <!-- 5 KPI Cards -->
+      <section class="grid grid-cols-5 gap-sm">
+        <div class="bg-surface border border-border rounded-md p-lg">
+          <p class="font-label text-label-sm text-on-surface-muted">Total Transaksi (GMV)</p>
+          <p class="font-price text-price-md text-on-surface tabular-nums mt-xs">Rp412.600.000</p>
+          <p class="font-label text-label-sm text-success mt-xs">+8,2%</p>
+        </div>
+        <div class="bg-surface border border-border rounded-md p-lg">
+          <p class="font-label text-label-sm text-on-surface-muted">Pesanan</p>
+          <p class="font-price text-price-md text-on-surface tabular-nums mt-xs">1.284</p>
+          <p class="font-label text-label-sm text-success mt-xs">+5,1%</p>
+        </div>
+        <div class="bg-surface border border-border rounded-md p-lg">
+          <p class="font-label text-label-sm text-on-surface-muted">Penjual Baru</p>
+          <p class="font-price text-price-md text-on-surface tabular-nums mt-xs">2</p>
+          <p class="font-label text-label-sm text-primary mt-xs">Menunggu verifikasi</p>
+        </div>
+        <div class="bg-surface border border-border rounded-md p-lg">
+          <p class="font-label text-label-sm text-on-surface-muted">Pengguna Baru</p>
+          <p class="font-price text-price-md text-on-surface tabular-nums mt-xs">37</p>
+          <p class="font-label text-label-sm text-on-surface-muted mt-xs">Minggu ini</p>
+        </div>
+        <div class="bg-surface border border-border rounded-md p-lg">
+          <p class="font-label text-label-sm text-on-surface-muted">Komplain Terbuka</p>
+          <p class="font-price text-price-md text-error tabular-nums mt-xs">1</p>
+          <p class="font-label text-label-sm text-error mt-xs">Perlu keputusan</p>
+        </div>
+      </section>
+
+      <!-- Antrean Perlu Tindakan -->
+      <section class="grid grid-cols-4 gap-sm">
+        <a href="#sellers" class="bg-surface border border-border rounded-md p-lg flex items-center justify-between hover:border-primary">
+          <span class="font-label text-label-lg text-on-surface">Verifikasi Penjual</span>
+          <span class="px-md py-xs rounded-full bg-scarlet-soft text-error font-price text-price-md tabular-nums">2</span>
+        </a>
+        <a href="#moderation" class="bg-surface border border-border rounded-md p-lg flex items-center justify-between hover:border-primary">
+          <span class="font-label text-label-lg text-on-surface">Moderasi Produk</span>
+          <span class="px-md py-xs rounded-full bg-scarlet-soft text-error font-price text-price-md tabular-nums">4</span>
+        </a>
+        <a href="#disputes" class="bg-surface border border-border rounded-md p-lg flex items-center justify-between hover:border-primary">
+          <span class="font-label text-label-lg text-on-surface">Komplain</span>
+          <span class="px-md py-xs rounded-full bg-scarlet-soft text-error font-price text-price-md tabular-nums">1</span>
+        </a>
+        <a href="#payouts" class="bg-surface border border-border rounded-md p-lg flex items-center justify-between hover:border-primary">
+          <span class="font-label text-label-lg text-on-surface">Penarikan Dana</span>
+          <span class="px-md py-xs rounded-full bg-scarlet-soft text-error font-price text-price-md tabular-nums">1</span>
+        </a>
+      </section>
+
+      <!-- Dense Table (40px rows) + WiseAI & Alert Panel -->
+      <div class="grid grid-cols-12 gap-lg">
+        <section class="col-span-8 bg-surface border border-border rounded-md overflow-hidden">
+          <div class="px-lg py-md border-b border-border flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Pesanan Terbaru</h2>
+            <a href="#orders" class="font-label text-label-sm text-primary hover:underline">Lihat Semua</a>
+          </div>
+          <table class="w-full text-left border-collapse text-body-sm">
+            <thead class="bg-surface-page border-b border-border">
+              <tr class="h-10">
+                <th class="px-md font-label text-label-sm text-on-surface-muted uppercase">ID Pesanan</th>
+                <th class="px-md font-label text-label-sm text-on-surface-muted uppercase">Toko</th>
+                <th class="px-md font-label text-label-sm text-on-surface-muted uppercase">Pembeli</th>
+                <th class="px-md font-label text-label-sm text-on-surface-muted uppercase text-right">Total</th>
+                <th class="px-md font-label text-label-sm text-on-surface-muted uppercase">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border tabular-nums">
+              <tr class="h-10 hover:bg-surface-page">
+                <td class="px-md font-medium text-primary">WS-261215-0054</td>
+                <td class="px-md">Bandung Laptop Hub</td>
+                <td class="px-md">Putri N.</td>
+                <td class="px-md text-right">Rp6.161.000</td>
+                <td class="px-md"><span class="px-sm py-xs rounded-full bg-sky-blue-soft text-primary font-label text-label-sm">Dibayar</span></td>
+              </tr>
+              <tr class="h-10 hover:bg-surface-page">
+                <td class="px-md font-medium text-primary">WS-261215-0053</td>
+                <td class="px-md">Bandung Laptop Hub</td>
+                <td class="px-md">Dimas A.</td>
+                <td class="px-md text-right">Rp19.513.000</td>
+                <td class="px-md"><span class="px-sm py-xs rounded-full bg-sky-blue-soft text-primary font-label text-label-sm">Dibayar</span></td>
+              </tr>
+              <tr class="h-10 hover:bg-surface-page">
+                <td class="px-md font-medium text-primary">WS-261214-0050</td>
+                <td class="px-md">Surabaya Digital Mart</td>
+                <td class="px-md">Rina P.</td>
+                <td class="px-md text-right">Rp3.514.000</td>
+                <td class="px-md"><span class="px-sm py-xs rounded-full bg-warning-soft text-warning font-label text-label-sm">Menunggu Bayar</span></td>
+              </tr>
+              <tr class="h-10 hover:bg-surface-page">
+                <td class="px-md font-medium text-primary">WS-261212-0047</td>
+                <td class="px-md">Lentera Buku</td>
+                <td class="px-md">Rina P.</td>
+                <td class="px-md text-right">Rp167.000</td>
+                <td class="px-md"><span class="px-sm py-xs rounded-full bg-success-soft text-success font-label text-label-sm">Dikemas</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="col-span-4 flex flex-col gap-lg">
+          <div class="bg-surface border border-border rounded-md p-lg flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-md text-on-surface flex items-center gap-xs">
+                <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">auto_awesome</span>
+                WiseAI Hari Ini
+              </h2>
+              <a href="#ai-logs" class="font-label text-label-sm text-primary hover:underline">Log WiseAI</a>
+            </div>
+            <div class="grid grid-cols-2 gap-sm text-body-sm">
+              <div class="p-sm rounded bg-surface-page">
+                <p class="text-label-sm text-on-surface-muted">Percakapan</p>
+                <p class="font-price text-price-md tabular-nums">126</p>
+              </div>
+              <div class="p-sm rounded bg-surface-page">
+                <p class="text-label-sm text-on-surface-muted">Rata-rata Respons</p>
+                <p class="font-price text-price-md tabular-nums">2,4 dtk</p>
+              </div>
+              <div class="p-sm rounded bg-surface-page">
+                <p class="text-label-sm text-on-surface-muted">Mode Cepat</p>
+                <p class="font-price text-price-md tabular-nums">3%</p>
+              </div>
+              <div class="p-sm rounded bg-surface-page">
+                <p class="text-label-sm text-on-surface-muted">Estimasi Biaya</p>
+                <p class="font-price text-price-md tabular-nums">Rp186.000</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-error-soft border border-error rounded-md p-lg flex items-start gap-md">
+            <span class="material-symbols-outlined text-error text-[22px] shrink-0" aria-hidden="true">warning</span>
+            <div>
+              <h3 class="font-title text-title-sm text-error">Peringatan Moderasi AI</h3>
+              <p class="font-body text-body-sm text-on-surface mt-xs">1 percakapan ditandai perlu ditinjau (upaya prompt override).</p>
+              <a href="#ai-logs-flagged" class="inline-block font-label text-label-sm text-error underline mt-sm">Tinjau Log</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+
+
+</body></html>

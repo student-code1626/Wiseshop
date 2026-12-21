@@ -1,0 +1,407 @@
+{
+  "Apple MacBook Neo": {
+    "screen": "node_8935120124450615219",
+    "images": [
+      {
+        "url": "/products/stitch/apple-macbook-neo-1.jpg",
+        "altText": "Apple MacBook Neo"
+      }
+    ]
+  },
+  "ASUS Vivobook S 14 OLED": {
+    "screen": "node_11012665444757847027",
+    "images": [
+      {
+        "url": "/products/stitch/asus-vivobook-s-14-oled-1.jpg",
+        "altText": "ASUS Vivobook S 14 OLED"
+      }
+    ]
+  },
+  "Acer Aspire Lite 14 (AL14-31P)": {
+    "screen": "node_6888781831202378463",
+    "images": [
+      {
+        "url": "/products/stitch/acer-aspire-lite-14-al14-31p-1.jpg",
+        "altText": "Acer Aspire Lite 14 (AL14-31P)"
+      }
+    ]
+  },
+  "Acer Nitro V 16S (ANV16S-41)": {
+    "screen": "node_15589466755358139437",
+    "images": [
+      {
+        "url": "/products/stitch/acer-nitro-v-16s-anv16s-41-1.jpg",
+        "altText": "Acer Nitro V 16S (ANV16S-41)"
+      }
+    ]
+  },
+  "Lenovo IdeaPad Slim 5 14 OLED": {
+    "screen": "node_4744746841797466594",
+    "images": [
+      {
+        "url": "/products/stitch/lenovo-ideapad-slim-5-14-oled-1.jpg",
+        "altText": "Lenovo IdeaPad Slim 5 14 OLED"
+      }
+    ]
+  },
+  "Samsung Galaxy A57 5G": {
+    "screen": "node_9788698775746330027",
+    "images": [
+      {
+        "url": "/products/stitch/samsung-galaxy-a57-5g-1.jpg",
+        "altText": "Samsung Galaxy A57 5G"
+      }
+    ]
+  },
+  "Apple iPhone 17": {
+    "screen": "node_15943116146634588196",
+    "images": [
+      {
+        "url": "/products/stitch/apple-iphone-17-1.jpg",
+        "altText": "Apple iPhone 17"
+      }
+    ]
+  },
+  "Xiaomi 15 Ultra 5G": {
+    "screen": "node_16591767001660303511",
+    "images": [
+      {
+        "url": "/products/stitch/xiaomi-15-ultra-5g-1.jpg",
+        "altText": "Lenovo IdeaPad Slim 5 14 OLED"
+      }
+    ]
+  },
+  "Apple iPad Air 11 inci (M2)": {
+    "screen": "node_7664504035170617467",
+    "images": [
+      {
+        "url": "/products/stitch/apple-ipad-air-11-inci-m2-1.jpg",
+        "altText": "Apple iPad Air M2 11 inci 128GB"
+      }
+    ]
+  },
+  "Samsung Galaxy Tab S10 FE": {
+    "screen": "node_8648621371392121662",
+    "images": [
+      {
+        "url": "/products/stitch/samsung-galaxy-tab-s10-fe-1.jpg",
+        "altText": "Lenovo IdeaPad Slim 5 14 OLED"
+      }
+    ]
+  },
+  "Logitech MX Master 3S": {
+    "screen": "node_5544467355029409705",
+    "images": [
+      {
+        "url": "/products/stitch/logitech-mx-master-3s-1.jpg",
+        "altText": "Logitech MX Master 3S"
+      }
+    ]
+  },
+  "JBL Tune 520BT": {
+    "screen": "node_1281354091833552083",
+    "images": [
+      {
+        "url": "/products/stitch/jbl-tune-520bt-1.jpg",
+        "altText": "JBL Tune 770NC"
+      }
+    ]
+  },
+  "Keychron K2 Pro": {
+    "screen": "node_5853739361498392266",
+    "images": [
+      {
+        "url": "/products/stitch/keychron-k2-pro-1.jpg",
+        "altText": "Keychron K2 Pro QMK/VIA Wireless Mechanical Keyboard"
+      }
+    ]
+  },
+  "Sony WH-1000XM5": {
+    "screen": "node_8775553540161960978",
+    "images": [
+      {
+        "url": "/products/stitch/sony-wh-1000xm5-1.jpg",
+        "altText": "Lenovo IdeaPad Slim 5 14 OLED"
+      }
+    ]
+  },
+  "UGREEN Nexode 100W": {
+    "screen": "node_13788596603698553794",
+    "images": [
+      {
+        "url": "/products/stitch/ugreen-nexode-100w-1.jpg",
+        "altText": "Lenovo IdeaPad Slim 5 14 OLED"
+      }
+    ]
+  },
+  "Anker PowerCore 20000mAh": {
+    "screen": "node_16615995090919096762",
+    "images": [
+      {
+        "url": "/products/stitch/anker-powercore-20000mah-1.jpg",
+        "altText": "Anker PowerCore 20000mAh PD 30W"
+      }
+    ]
+  },
+  "TP-Link Tapo C210": {
+    "screen": "node_11549159210874229343",
+    "images": [
+      {
+        "url": "/products/stitch/tp-link-tapo-c210-1.jpg",
+        "altText": "Lenovo IdeaPad Slim 5 14 OLED"
+      }
+    ]
+  },
+  "LG UltraGear 27 inci 180 Hz": {
+    "screen": "node_4438496011932259055",
+    "images": [
+      {
+        "url": "/products/stitch/lg-ultragear-27-inci-180-hz-1.jpg",
+        "altText": "Lenovo IdeaPad Slim 5 14 OLED"
+      }
+    ]
+  },
+  "Philips Air Fryer 4,1 L": {
+    "screen": "node_1082052481216164619",
+    "images": [
+      {
+        "url": "/products/stitch/philips-air-fryer-4-1-l-1.jpg",
+        "altText": "Lenovo IdeaPad Slim 5 14 OLED"
+      }
+    ]
+  },
+  "Epson EcoTank L3210": {
+    "screen": "node_2644769268682677772",
+    "images": [
+      {
+        "url": "/products/stitch/epson-ecotank-l3210-1.jpg",
+        "altText": "Lenovo IdeaPad Slim 5 14 OLED"
+      }
+    ]
+  },
+  "Funiculi Funicula": {
+    "screen": "node_6255402689058107993",
+    "images": [
+      {
+        "url": "/products/stitch/funiculi-funicula-1.jpg",
+        "altText": "Funiculi Funicula"
+      }
+    ]
+  },
+  "Atomic Habits": {
+    "screen": "node_10380350067919541133",
+    "images": [
+      {
+        "url": "/products/stitch/atomic-habits-1.jpg",
+        "altText": "Atomic Habits — James Clear"
+      }
+    ]
+  },
+  "Filosofi Teras": {
+    "screen": "node_12538766785323498013",
+    "images": [
+      {
+        "url": "/products/stitch/filosofi-teras-1.jpg",
+        "altText": "Lenovo IdeaPad Slim 5 14 OLED"
+      }
+    ]
+  },
+  "The Psychology of Money": {
+    "screen": "node_4934012420728430935",
+    "images": [
+      {
+        "url": "/products/stitch/the-psychology-of-money-1.jpg",
+        "altText": "Lenovo IdeaPad Slim 5 14 OLED"
+      }
+    ]
+  },
+  "Sapiens": {
+    "screen": "node_1213148358425250079",
+    "images": [
+      {
+        "url": "/products/stitch/sapiens-1.jpg",
+        "altText": "Lenovo IdeaPad Slim 5 14 OLED"
+      }
+    ]
+  },
+  "Designing Data-Intensive Applications": {
+    "screen": "node_1501579886756133646",
+    "images": [
+      {
+        "url": "/products/stitch/designing-data-intensive-applications-1.jpg",
+        "altText": "Lenovo IdeaPad Slim 5 14 OLED"
+      }
+    ]
+  },
+  "One Piece Vol. 108": {
+    "screen": "node_4536973038681556044",
+    "images": [
+      {
+        "url": "/products/stitch/one-piece-vol-108-1.jpg",
+        "altText": "One Piece Vol. 108 (Edisi Indonesia)"
+      }
+    ]
+  },
+  "Jujutsu Kaisen Vol. 26": {
+    "screen": "node_13409136437199103377",
+    "images": [
+      {
+        "url": "/products/stitch/jujutsu-kaisen-vol-26-1.jpg",
+        "altText": "Lenovo IdeaPad Slim 5 14 OLED"
+      }
+    ]
+  },
+  "Kimetsu no Yaiba Vol. 23": {
+    "screen": "node_4373832775830076185",
+    "images": [
+      {
+        "url": "/products/stitch/kimetsu-no-yaiba-vol-23-1.jpg",
+        "altText": "Lenovo IdeaPad Slim 5 14 OLED"
+      }
+    ]
+  },
+  "Spy × Family Vol. 13": {
+    "screen": "node_3193203653009133222",
+    "images": [
+      {
+        "url": "/products/stitch/spy-family-vol-13-1.jpg",
+        "altText": "Lenovo IdeaPad Slim 5 14 OLED"
+      }
+    ]
+  },
+  "Detektif Conan Vol. 104": {
+    "screen": "node_1088448280237375016",
+    "images": [
+      {
+        "url": "/products/stitch/detektif-conan-vol-104-1.jpg",
+        "altText": "Lenovo IdeaPad Slim 5 14 OLED"
+      }
+    ]
+  },
+  "Laut Bercerita": {
+    "screen": "node_1990298891254036863",
+    "images": [
+      {
+        "url": "/products/stitch/laut-bercerita-1.jpg",
+        "altText": "Lenovo IdeaPad Slim 5 14 OLED"
+      }
+    ]
+  },
+  "Bumi": {
+    "screen": "node_12499491850391688572",
+    "images": [
+      {
+        "url": "/products/stitch/bumi-1.jpg",
+        "altText": "Lenovo IdeaPad Slim 5 14 OLED"
+      }
+    ]
+  },
+  "Cantik Itu Luka": {
+    "screen": "node_9438382999969018609",
+    "images": [
+      {
+        "url": "/products/stitch/cantik-itu-luka-1.jpg",
+        "altText": "Lenovo IdeaPad Slim 5 14 OLED"
+      }
+    ]
+  },
+  "Yellowface": {
+    "screen": "node_15602644237449461106",
+    "images": [
+      {
+        "url": "/products/stitch/yellowface-1.jpg",
+        "altText": "Lenovo IdeaPad Slim 5 14 OLED"
+      }
+    ]
+  },
+  "Casio G-Shock GA-700-1B": {
+    "screen": "node_2529676480005013967",
+    "images": [
+      {
+        "url": "/products/stitch/casio-g-shock-ga-700-1b-1.jpg",
+        "altText": "Casio G-Shock GA-700-1B"
+      }
+    ]
+  },
+  "Casio Baby-G BA-110X": {
+    "screen": "node_6888781831202377982",
+    "images": [
+      {
+        "url": "/products/stitch/casio-baby-g-ba-110x-1.jpg",
+        "altText": "Casio Baby-G BA-110X-7A Putih Emas"
+      }
+    ]
+  },
+  "Seiko 5 Sports": {
+    "screen": "node_7442997702715179255",
+    "images": [
+      {
+        "url": "/products/stitch/seiko-5-sports-1.jpg",
+        "altText": "Lenovo IdeaPad Slim 5 14 OLED"
+      }
+    ]
+  },
+  "Casio Edifice Slim": {
+    "screen": "node_7620273679179516617",
+    "images": [
+      {
+        "url": "/products/stitch/casio-edifice-slim-1.jpg",
+        "altText": "Lenovo IdeaPad Slim 5 14 OLED"
+      }
+    ]
+  },
+  "Garmin Forerunner 165": {
+    "screen": "node_11864270453581320158",
+    "images": [
+      {
+        "url": "/products/stitch/garmin-forerunner-165-1.jpg",
+        "altText": "Lenovo IdeaPad Slim 5 14 OLED"
+      }
+    ]
+  },
+  "Alba Prestige Chrono": {
+    "screen": "node_12633097711871802089",
+    "images": [
+      {
+        "url": "/products/stitch/alba-prestige-chrono-1.jpg",
+        "altText": "Lenovo IdeaPad Slim 5 14 OLED"
+      }
+    ]
+  },
+  "Daniel Wellington Quadro Melrose": {
+    "screen": "node_9949870951996893557",
+    "images": [
+      {
+        "url": "/products/stitch/daniel-wellington-quadro-melrose-1.jpg",
+        "altText": "Lenovo IdeaPad Slim 5 14 OLED"
+      }
+    ]
+  },
+  "Casio Sheen Rose Gold": {
+    "screen": "node_1498591846340151723",
+    "images": [
+      {
+        "url": "/products/stitch/casio-sheen-rose-gold-1.jpg",
+        "altText": "Lenovo IdeaPad Slim 5 14 OLED"
+      }
+    ]
+  },
+  "Fossil Jacqueline": {
+    "screen": "node_395570416531234467",
+    "images": [
+      {
+        "url": "/products/stitch/fossil-jacqueline-1.jpg",
+        "altText": "Lenovo IdeaPad Slim 5 14 OLED"
+      }
+    ]
+  },
+  "Apple Watch SE Gen 2": {
+    "screen": "node_17379639759749326729",
+    "images": [
+      {
+        "url": "/products/stitch/apple-watch-se-gen-2-1.jpg",
+        "altText": "Lenovo IdeaPad Slim 5 14 OLED"
+      }
+    ]
+  }
+}

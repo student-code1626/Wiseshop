@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCR-02 Hasil Pencarian dan Kategori — WiseShop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <script src="../../js/products.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-page text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Top Utility Bar -->
+  <div class="bg-primary text-surface text-label-sm py-xs border-b border-sky-blue-dark">
+    <div class="max-w-[1200px] mx-auto px-lg flex items-center justify-between">
+      <div class="flex items-center gap-lg">
+        <a href="../scr-15-seller-beranda/SCR-15-Seller-Beranda.html" class="hover:underline" data-design-text-token="label-sm">Seller Center</a>
+        <span class="opacity-50" aria-hidden="true">|</span>
+        <a href="../scr-15-seller-beranda/SCR-15-Seller-Beranda.html" class="hover:underline" data-design-text-token="label-sm">Mulai Jualan</a>
+        <span class="opacity-50" aria-hidden="true">|</span>
+        <span class="inline-flex items-center gap-xs" data-design-text-token="label-sm">Ikuti kami</span>
+      </div>
+      <div class="flex items-center gap-lg">
+        <a href="../scr-12a-pesanan-saya/SCR-12a-Pesanan-Saya.html" class="inline-flex items-center gap-xs hover:underline">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">notifications</span>
+          <span data-design-text-token="label-sm">Notifikasi</span>
+        </a>
+        <a href="#help" class="inline-flex items-center gap-xs hover:underline">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">help</span>
+          <span data-design-text-token="label-sm">Bantuan</span>
+        </a>
+        <span class="inline-flex items-center gap-xs" data-design-text-token="label-sm">ID | EN</span>
+        <a href="../scr-12a-pesanan-saya/SCR-12a-Pesanan-Saya.html" class="inline-flex items-center gap-sm pl-sm border-l border-sky-blue-dark hover:underline">
+          <span class="w-5 h-5 rounded-full bg-surface text-primary font-label text-label-sm inline-flex items-center justify-center">R</span>
+          <span data-design-text-token="label-sm">Rina Pratama</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Main Buyer Header -->
+  <header class="sticky top-0 z-40 bg-sky-blue shadow-sm">
+    <div class="max-w-[1200px] mx-auto px-lg py-md flex items-center gap-xl">
+      <a href="../scr-01-beranda/SCR-01-Beranda.html" class="flex items-center gap-xs shrink-0 text-surface">
+        <span class="material-symbols-outlined text-[28px]" aria-hidden="true">shopping_bag</span>
+        <span class="font-headline text-headline-lg tracking-tight" data-design-text-token="headline-lg">WiseShop</span>
+      </a>
+
+      <div class="flex-1 flex flex-col gap-xs">
+        <div class="bg-surface rounded-md p-xs flex items-center gap-xs shadow-sm">
+          <button type="button" class="inline-flex items-center gap-xs px-md py-sm text-body-sm text-on-surface border-r border-border shrink-0 hover:bg-surface-page rounded-sm">
+            <span data-design-text-token="body-sm">Semua</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+          </button>
+          <input
+            id="search-input"
+            type="search"
+            value=""
+            placeholder="Cari laptop, HP, novel, komik, jam tangan..."
+            aria-label="Cari produk"
+            class="flex-1 border-0 bg-transparent text-body-md text-on-surface focus:ring-0 px-sm py-xs"
+          />
+          <a href="../scr-04-wiseai/SCR-04-WiseAI.html" class="min-h-10 px-md rounded-full bg-gradient-to-r from-primary to-ai-gradient-end text-surface font-label text-label-sm inline-flex items-center gap-xs shrink-0">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-sm">Tanya WiseAI</span>
+          </a>
+          <button id="search-submit-btn" type="button" aria-label="Cari" class="min-w-[44px] min-h-10 rounded bg-primary text-surface inline-flex items-center justify-center shrink-0 hover:bg-ai-gradient-end">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+          </button>
+        </div>
+        <nav aria-label="Pencarian populer" class="flex items-center gap-md text-label-sm text-surface bg-primary/90 px-md py-xs rounded-sm w-fit">
+          <a href="?q=laptop" class="hover:underline" data-design-text-token="label-sm">Laptop Kuliah</a>
+          <a href="?q=novel" class="hover:underline" data-design-text-token="label-sm">Novel Terlaris</a>
+          <a href="?category=jam-pria" class="hover:underline" data-design-text-token="label-sm">Jam Tangan Pria</a>
+          <a href="?q=sony" class="hover:underline" data-design-text-token="label-sm">Headphone Wireless</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-md shrink-0">
+        <a href="#notifications" aria-label="Notifikasi" class="relative min-w-[44px] min-h-[44px] rounded-full inline-flex items-center justify-center text-surface hover:bg-primary/40">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">notifications</span>
+          <span class="absolute top-1 right-1 min-w-5 h-5 px-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm inline-flex items-center justify-center tabular-nums">2</span>
+        </a>
+        <a href="../scr-06-keranjang/SCR-06-Keranjang.html" aria-label="Keranjang" class="relative min-w-[44px] min-h-[44px] rounded-full inline-flex items-center justify-center text-surface hover:bg-primary/40">
+          <span class="material-symbols-outlined text-[26px]" aria-hidden="true">shopping_cart</span>
+          <span class="absolute top-1 right-1 min-w-5 h-5 px-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm inline-flex items-center justify-center tabular-nums">2</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-[1200px] w-full mx-auto px-lg py-xl flex flex-col gap-lg">
+
+    <!-- Breadcrumb & Query Header -->
+    <div class="flex flex-col gap-sm">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-xs text-body-sm text-on-surface-muted">
+        <a href="../scr-01-beranda/SCR-01-Beranda.html" class="hover:text-primary">Beranda</a>
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+        <span id="search-breadcrumb-cat" class="text-on-surface font-medium">Semua Produk</span>
+      </nav>
+      <div class="flex items-center justify-between flex-wrap gap-md">
+        <p id="search-summary-text" class="font-body text-body-md text-on-surface">
+          Menampilkan <span class="font-semibold text-primary">Semua Produk</span> · <span class="text-on-surface-muted tabular-nums">45 produk</span>
+        </p>
+        <div class="flex items-center gap-sm flex-wrap">
+          <span class="text-label-sm text-on-surface-muted">Pencarian cepat:</span>
+          <button type="button" data-quick-q="laptop" class="px-md py-xs rounded-full bg-surface border border-border text-label-sm text-on-surface hover:border-primary">laptop</button>
+          <button type="button" data-quick-q="novel" class="px-md py-xs rounded-full bg-surface border border-border text-label-sm text-on-surface hover:border-primary">novel</button>
+          <button type="button" data-quick-q="komik" class="px-md py-xs rounded-full bg-surface border border-border text-label-sm text-on-surface hover:border-primary">komik</button>
+          <button type="button" data-quick-q="seiko" class="px-md py-xs rounded-full bg-surface border border-border text-label-sm text-on-surface hover:border-primary">jam tangan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Layout: Left Filter Sidebar (240px) + Main Results -->
+    <div class="flex items-start gap-xl">
+
+      <!-- Left Filter Sidebar (240px) -->
+      <aside class="w-60 bg-surface border border-border rounded-md p-lg flex flex-col gap-lg shrink-0 shadow-[0_2px_8px_rgba(15,23,42,0.06)]">
+        <div class="flex items-center justify-between border-b border-border pb-md">
+          <h2 class="font-headline text-headline-md text-on-surface flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">filter_alt</span>
+            Filter Pencarian
+          </h2>
+          <button id="filter-reset-btn" type="button" class="font-label text-label-sm text-primary hover:underline">Reset</button>
+        </div>
+
+        <!-- Kategori -->
+        <div class="flex flex-col gap-sm">
+          <h3 class="font-title text-title-sm text-on-surface">Kategori</h3>
+          <ul id="search-cat-list" class="flex flex-col gap-xs text-body-sm">
+            <li><button type="button" data-cat="semua" class="text-primary font-semibold text-left w-full">Semua Kategori</button></li>
+            <li><button type="button" data-cat="laptop" class="text-on-surface-muted hover:text-primary text-left w-full">Laptop</button></li>
+            <li><button type="button" data-cat="hp" class="text-on-surface-muted hover:text-primary text-left w-full">HP &amp; Tablet</button></li>
+            <li><button type="button" data-cat="aksesoris" class="text-on-surface-muted hover:text-primary text-left w-full">Aksesoris Gadget</button></li>
+            <li><button type="button" data-cat="novel" class="text-on-surface-muted hover:text-primary text-left w-full">Novel</button></li>
+            <li><button type="button" data-cat="komik" class="text-on-surface-muted hover:text-primary text-left w-full">Komik</button></li>
+            <li><button type="button" data-cat="buku-lain" class="text-on-surface-muted hover:text-primary text-left w-full">Buku Lainnya</button></li>
+            <li><button type="button" data-cat="jam-pria" class="text-on-surface-muted hover:text-primary text-left w-full">Jam Pria</button></li>
+            <li><button type="button" data-cat="jam-wanita" class="text-on-surface-muted hover:text-primary text-left w-full">Jam Wanita</button></li>
+            <li><button type="button" data-cat="elektronik" class="text-on-surface-muted hover:text-primary text-left w-full">Elektronik</button></li>
+          </ul>
+        </div>
+
+        <!-- Rentang Harga -->
+        <div class="flex flex-col gap-sm border-t border-border pt-md">
+          <h3 class="font-title text-title-sm text-on-surface">Rentang Harga</h3>
+          <div class="flex items-center gap-xs">
+            <input id="price-min" type="number" placeholder="Rp MIN" aria-label="Harga minimum" class="w-full rounded border-border text-label-sm px-sm py-xs" />
+            <span class="text-on-surface-muted">-</span>
+            <input id="price-max" type="number" placeholder="Rp MAKS" aria-label="Harga maksimum" class="w-full rounded border-border text-label-sm px-sm py-xs" />
+          </div>
+          <button id="price-apply-btn" type="button" class="min-h-[44px] w-full rounded bg-primary text-surface font-label text-label-sm hover:bg-ai-gradient-end">Terapkan</button>
+        </div>
+
+        <!-- Promo & Layanan -->
+        <div class="flex flex-col gap-sm border-t border-border pt-md">
+          <h3 class="font-title text-title-sm text-on-surface">Koleksi</h3>
+          <label class="flex items-center gap-sm text-body-sm"><input id="filter-discount-only" type="checkbox" class="rounded border-border text-primary" /><span>Sedang Diskon</span></label>
+          <label class="flex items-center gap-sm text-body-sm"><input id="filter-bestseller-only" type="checkbox" class="rounded border-border text-primary" /><span>Produk Terlaris</span></label>
+        </div>
+      </aside>
+
+      <!-- Right Results Column -->
+      <div class="flex-1 flex flex-col gap-lg min-w-0">
+
+        <!-- Related Stores Strip -->
+        <section class="bg-surface border border-border rounded-md p-md flex items-center justify-between gap-lg">
+          <div class="flex items-center gap-md">
+            <span class="w-10 h-10 rounded-full bg-sky-blue-soft text-primary font-headline text-title-sm inline-flex items-center justify-center shrink-0">BL</span>
+            <div>
+              <h3 class="font-title text-title-sm text-on-surface">Bandung Laptop Hub</h3>
+              <p class="text-label-sm text-on-surface-muted">Bandung · ★ 4,8 (1,5rb)</p>
+            </div>
+            <a href="../scr-14-profil-toko/SCR-14-Profil-Toko.html" class="px-md py-xs rounded border border-primary text-primary font-label text-label-sm hover:bg-sky-blue-soft">Kunjungi Toko</a>
+          </div>
+          <div class="h-8 w-px bg-border" aria-hidden="true"></div>
+          <div class="flex items-center gap-md">
+            <span class="w-10 h-10 rounded-full bg-sky-blue-soft text-primary font-headline text-title-sm inline-flex items-center justify-center shrink-0">NG</span>
+            <div>
+              <h3 class="font-title text-title-sm text-on-surface">Nusa Gadget Jakarta</h3>
+              <p class="text-label-sm text-on-surface-muted">Jakarta Barat · ★ 4,9 (2,3rb)</p>
+            </div>
+            <a href="../scr-14-profil-toko/SCR-14-Profil-Toko.html" class="px-md py-xs rounded border border-primary text-primary font-label text-label-sm hover:bg-sky-blue-soft">Kunjungi Toko</a>
+          </div>
+        </section>
+
+        <!-- WiseAI Banner -->
+        <div class="rounded-md bg-gradient-to-r from-primary to-ai-gradient-end px-xl py-md text-surface flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">auto_awesome</span>
+            <div>
+              <p class="font-title text-title-sm">Bingung memilih produk yang tepat?</p>
+              <p class="font-body text-label-sm text-surface/90">Ceritakan kebutuhan &amp; budget kamu ke WiseAI untuk rekomendasi terbaik.</p>
+            </div>
+          </div>
+          <a href="../scr-04-wiseai/SCR-04-WiseAI.html" class="min-h-[44px] px-lg rounded-full bg-surface text-primary font-label text-label-sm inline-flex items-center justify-center shrink-0 hover:bg-sky-blue-soft">Mulai Tanya</a>
+        </div>
+
+        <!-- Sort Bar -->
+        <div class="bg-surface border border-border rounded-md px-lg py-sm flex items-center justify-between">
+          <div id="sort-bar" class="flex items-center gap-md">
+            <span class="text-body-sm text-on-surface-muted">Urutkan</span>
+            <button type="button" data-sort="terkait" class="sort-btn min-h-[44px] px-md border-b-2 border-primary text-primary font-label text-label-sm">Terkait</button>
+            <button type="button" data-sort="terbaru" class="sort-btn min-h-[44px] px-md border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-sm">Terbaru</button>
+            <button type="button" data-sort="terlaris" class="sort-btn min-h-[44px] px-md border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-sm">Terlaris</button>
+            <button type="button" data-sort="harga-asc" class="sort-btn min-h-[44px] px-md border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-sm">Harga Terendah</button>
+          </div>
+          <span id="search-count-pill" class="text-label-sm text-on-surface-muted tabular-nums">45 produk</span>
+        </div>
+
+        <!-- Dynamic 5-Column Product Grid -->
+        <div id="search-results-grid" class="grid grid-cols-5 gap-md items-stretch"></div>
+
+        <!-- Floating Compare Bar -->
+        <div id="floating-compare-bar" class="bg-surface border-2 border-primary rounded-md px-xl py-md flex items-center justify-between shadow-md">
+          <span id="compare-bar-text" class="font-title text-title-sm text-on-surface">3 produk siap dibandingkan</span>
+          <div class="flex items-center gap-md">
+            <button id="compare-clear-btn" type="button" class="font-label text-label-sm text-on-surface-muted hover:text-error">Hapus</button>
+            <a id="compare-go-btn" href="../scr-05-bandingkan/SCR-05-Bandingkan.html" class="min-h-[44px] px-xl rounded bg-primary text-surface font-label text-label-lg inline-flex items-center justify-center hover:bg-ai-gradient-end">Bandingkan</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    (function () {
+      var Catalog = window.WiseShopCatalog;
+      var Store = window.WiseShopStore;
+      if (!Catalog || !Store) return;
+
+      var PRODUCTS = Catalog.products || [];
+      var params = new URLSearchParams(window.location.search);
+      var state = {
+        q: params.get('q') || '',
+        category: params.get('category') || 'semua',
+        sort: params.get('sort') || 'terkait',
+        minPrice: null,
+        maxPrice: null,
+        discountOnly: false,
+        bestsellerOnly: false
+      };
+
+      var searchInput = document.getElementById('search-input');
+      var searchBtn = document.getElementById('search-submit-btn');
+      var grid = document.getElementById('search-results-grid');
+      var summaryText = document.getElementById('search-summary-text');
+      var breadcrumbCat = document.getElementById('search-breadcrumb-cat');
+      var countPill = document.getElementById('search-count-pill');
+      var catButtons = document.querySelectorAll('#search-cat-list button[data-cat]');
+      var sortButtons = document.querySelectorAll('.sort-btn');
+      var priceMinEl = document.getElementById('price-min');
+      var priceMaxEl = document.getElementById('price-max');
+      var priceApplyBtn = document.getElementById('price-apply-btn');
+      var discountOnlyEl = document.getElementById('filter-discount-only');
+      var bestsellerOnlyEl = document.getElementById('filter-bestseller-only');
+      var resetBtn = document.getElementById('filter-reset-btn');
+      var compareBar = document.getElementById('floating-compare-bar');
+      var compareBarText = document.getElementById('compare-bar-text');
+      var compareGoBtn = document.getElementById('compare-go-btn');
+      var compareClearBtn = document.getElementById('compare-clear-btn');
+
+      if (searchInput && state.q) searchInput.value = state.q;
+
+      var CAT_NAMES = {
+        'semua': 'Semua Kategori',
+        'laptop': 'Laptop',
+        'hp': 'HP & Tablet',
+        'aksesoris': 'Aksesoris Gadget',
+        'novel': 'Novel',
+        'komik': 'Komik',
+        'buku-lain': 'Buku Lainnya',
+        'jam-pria': 'Jam Pria',
+        'jam-wanita': 'Jam Wanita',
+        'elektronik': 'Elektronik'
+      };
+
+      function syncCompareBar() {
+        var ids = Store.getCompareIds();
+        if (!compareBar) return;
+        if (!ids.length) {
+          compareBar.classList.add('hidden');
+          return;
+        }
+        compareBar.classList.remove('hidden');
+        var names = ids.map(function (id) {
+          var p = Catalog.getById(id);
+          return p ? p.name : id;
+        });
+        compareBarText.textContent = ids.length + ' produk dipilih untuk dibandingkan (' + names.join(', ') + ')';
+        compareGoBtn.textContent = 'Bandingkan (' + ids.length + ')';
+        compareGoBtn.href = '../scr-05-bandingkan/SCR-05-Bandingkan.html?ids=' + encodeURIComponent(ids.join(','));
+      }
+
+      function getFiltered() {
+        var q = state.q.trim().toLowerCase();
+        var list = PRODUCTS.filter(function (p) {
+          if (state.category !== 'semua' && p.category !== state.category) return false;
+          if (state.discountOnly && !p.discount) return false;
+          if (state.bestsellerOnly && p.labelType !== 'terlaris') return false;
+          var priceNum = Store.parsePrice(p.price);
+          if (state.minPrice && priceNum < state.minPrice) return false;
+          if (state.maxPrice && priceNum > state.maxPrice) return false;
+          if (q) {
+            var hay = [p.name, p.brand, p.categoryLabel, p.city, p.storeName]
+              .concat((p.specs || []).map(function (s) { return s.join(' '); }))
+              .join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        if (state.sort === 'harga-asc') {
+          list.sort(function (a, b) { return Store.parsePrice(a.price) - Store.parsePrice(b.price); });
+        } else if (state.sort === 'terbaru') {
+          list.sort(function (a, b) { return (b.labelType === 'terbaru' ? 1 : 0) - (a.labelType === 'terbaru' ? 1 : 0); });
+        } else if (state.sort === 'terlaris') {
+          list.sort(function (a, b) { return (b.labelType === 'terlaris' ? 1 : 0) - (a.labelType === 'terlaris' ? 1 : 0); });
+        }
+        return list;
+      }
+
+      function render() {
+        var list = getFiltered();
+        var compareIds = Store.getCompareIds();
+        var catLabel = CAT_NAMES[state.category] || 'Semua Kategori';
+        if (breadcrumbCat) breadcrumbCat.textContent = state.q ? 'Pencarian: ' + state.q : catLabel;
+        if (countPill) countPill.textContent = list.length + ' produk';
+        if (summaryText) {
+          summaryText.innerHTML = state.q
+            ? 'Hasil pencarian untuk <span class="font-semibold text-primary">"' + state.q + '"</span> · <span class="text-on-surface-muted tabular-nums">' + list.length + ' produk</span>'
+            : 'Kategori <span class="font-semibold text-primary">' + catLabel + '</span> · <span class="text-on-surface-muted tabular-nums">' + list.length + ' produk</span>';
+        }
+
+        catButtons.forEach(function (btn) {
+          var active = btn.dataset.cat === state.category;
+          btn.className = active
+            ? 'text-primary font-semibold text-left w-full'
+            : 'text-on-surface-muted hover:text-primary text-left w-full';
+        });
+
+        sortButtons.forEach(function (btn) {
+          var active = btn.dataset.sort === state.sort;
+          btn.className = active
+            ? 'sort-btn min-h-[44px] px-md border-b-2 border-primary text-primary font-label text-label-sm'
+            : 'sort-btn min-h-[44px] px-md border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-sm';
+        });
+
+        if (!list.length) {
+          grid.innerHTML = '<div class="col-span-5 bg-surface border border-border rounded-md p-2xl text-center flex flex-col items-center gap-md">' +
+            '<span class="material-symbols-outlined text-[40px] text-on-surface-muted" aria-hidden="true">search_off</span>' +
+            '<p class="font-title text-title-sm text-on-surface">Tidak ada produk yang cocok</p>' +
+            '<button type="button" id="empty-reset-btn" class="min-h-[44px] px-lg rounded bg-primary text-surface font-label text-label-sm">Tampilkan Semua Produk</button>' +
+          '</div>';
+          var emptyBtn = document.getElementById('empty-reset-btn');
+          if (emptyBtn) emptyBtn.addEventListener('click', function () { resetBtn.click(); });
+          return;
+        }
+
+        grid.innerHTML = list.map(function (p) {
+          var isCompared = compareIds.indexOf(p.id) !== -1;
+          var disc = p.discount ? '<span class="absolute top-0 right-0 px-sm py-xs bg-secondary text-on-secondary font-label text-label-sm rounded-bl-md">' + p.discount + '</span>' : '';
+          return '<article class="bg-surface border border-border rounded-md overflow-hidden shadow-[0_2px_8px_rgba(15,23,42,0.06)] hover:shadow-md flex flex-col">' +
+            '<a href="' + p.href + '" class="relative aspect-square bg-surface p-sm border-b border-border flex items-center justify-center">' +
+              disc +
+              '<img src="' + p.img + '" alt="' + p.name + '" class="w-full h-full object-contain" />' +
+            '</a>' +
+            '<div class="p-sm flex flex-col gap-xs flex-1 justify-between">' +
+              '<a href="' + p.href + '" class="font-body text-body-sm text-on-surface line-clamp-2 hover:text-primary">' + p.name + '</a>' +
+              '<div class="flex flex-col gap-xs">' +
+                '<span class="font-price text-price-md text-secondary tabular-nums">' + p.price + '</span>' +
+                '<span class="text-label-sm text-on-surface-muted">★ ' + p.rating + ' · ' + p.sold + ' · ' + p.city + '</span>' +
+                '<div class="flex items-center justify-between gap-xs pt-xs border-t border-border">' +
+                  '<label class="inline-flex items-center gap-xs text-label-sm text-on-surface-muted cursor-pointer">' +
+                    '<input type="checkbox" data-compare-id="' + p.id + '" ' + (isCompared ? 'checked' : '') + ' class="rounded border-border text-primary" /><span>Bandingkan</span>' +
+                  '</label>' +
+                  '<button type="button" data-add-cart="' + p.id + '" class="px-sm py-xs rounded bg-sky-blue-soft text-primary font-label text-label-sm hover:bg-primary hover:text-surface">+ Keranjang</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+
+        grid.querySelectorAll('input[data-compare-id]').forEach(function (cb) {
+          cb.addEventListener('change', function () {
+            var id = cb.dataset.compareId;
+            var ids = Store.getCompareIds();
+            if (cb.checked) {
+              Store.addToCompare(id);
+            } else {
+              Store.setCompareIds(ids.filter(function (x) { return x !== id; }));
+            }
+            syncCompareBar();
+          });
+        });
+
+        grid.querySelectorAll('button[data-add-cart]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            Store.addToCart(btn.dataset.addCart, null, 1);
+            var orig = btn.textContent;
+            btn.textContent = 'Ditambahkan ✓';
+            setTimeout(function () { btn.textContent = orig; }, 1200);
+          });
+        });
+
+        syncCompareBar();
+      }
+
+      if (searchBtn) {
+        searchBtn.addEventListener('click', function () {
+          state.q = searchInput ? searchInput.value : '';
+          render();
+        });
+      }
+      if (searchInput) {
+        searchInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            state.q = searchInput.value;
+            render();
+          }
+        });
+      }
+
+      document.querySelectorAll('button[data-quick-q]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.q = btn.dataset.quickQ;
+          state.category = 'semua';
+          if (searchInput) searchInput.value = state.q;
+          render();
+        });
+      });
+
+      catButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.category = btn.dataset.cat;
+          render();
+        });
+      });
+
+      sortButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.sort = btn.dataset.sort;
+          render();
+        });
+      });
+
+      if (priceApplyBtn) {
+        priceApplyBtn.addEventListener('click', function () {
+          state.minPrice = priceMinEl && priceMinEl.value ? parseInt(priceMinEl.value, 10) : null;
+          state.maxPrice = priceMaxEl && priceMaxEl.value ? parseInt(priceMaxEl.value, 10) : null;
+          render();
+        });
+      }
+      if (discountOnlyEl) discountOnlyEl.addEventListener('change', function () { state.discountOnly = discountOnlyEl.checked; render(); });
+      if (bestsellerOnlyEl) bestsellerOnlyEl.addEventListener('change', function () { state.bestsellerOnly = bestsellerOnlyEl.checked; render(); });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          state.q = '';
+          state.category = 'semua';
+          state.sort = 'terkait';
+          state.minPrice = null;
+          state.maxPrice = null;
+          state.discountOnly = false;
+          state.bestsellerOnly = false;
+          if (searchInput) searchInput.value = '';
+          if (priceMinEl) priceMinEl.value = '';
+          if (priceMaxEl) priceMaxEl.value = '';
+          if (discountOnlyEl) discountOnlyEl.checked = false;
+          if (bestsellerOnlyEl) bestsellerOnlyEl.checked = false;
+          render();
+        });
+      }
+
+      if (compareClearBtn) {
+        compareClearBtn.addEventListener('click', function () {
+          Store.setCompareIds([]);
+          render();
+        });
+      }
+
+      render();
+    })();
+  </script>
+
+  <!-- Footer -->
+  <footer class="bg-surface border-t border-border mt-2xl py-2xl">
+    <div class="max-w-[1200px] mx-auto px-lg grid grid-cols-4 gap-xl text-body-sm text-on-surface-muted">
+      <div>
+        <h3 class="font-title text-title-sm text-on-surface mb-md">Layanan Pelanggan</h3>
+        <ul class="flex flex-col gap-sm">
+          <li><a href="#help" class="hover:text-primary">Pusat Bantuan</a></li>
+          <li><a href="#howto" class="hover:text-primary">Cara Belanja</a></li>
+          <li><a href="#shipping" class="hover:text-primary">Pengiriman</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-title text-title-sm text-on-surface mb-md">Jelajahi WiseShop</h3>
+        <ul class="flex flex-col gap-sm">
+          <li><a href="#about" class="hover:text-primary">Tentang WiseShop</a></li>
+          <li><a href="#terms" class="hover:text-primary">Syarat &amp; Ketentuan</a></li>
+          <li><a href="#privacy" class="hover:text-primary">Kebijakan Privasi</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-title text-title-sm text-on-surface mb-md">Pembayaran</h3>
+        <p class="text-label-sm">QRIS · Virtual Account · GoPay · DANA</p>
+      </div>
+      <div>
+        <h3 class="font-title text-title-sm text-on-surface mb-md">Pengiriman</h3>
+        <p class="text-label-sm">JNE Reguler · J&amp;T Express · SiCepat Halu · Anteraja</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

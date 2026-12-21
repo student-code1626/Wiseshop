@@ -1,0 +1,242 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
+import { afterSignIn } from "@/lib/access-paths";
+import { authClient } from "@/lib/auth-client";
+import { Icon } from "@/components/ui/icon";
+import { authInput, authLink, authPrimary, AuthShell } from "./auth-shell";
+import { OtpField } from "./otp-field";
+
+type StartMode = "login" | "register" | "reset";
+type Mode = StartMode | "verify";
+type Challenge = { email: string; name?: string; mode: StartMode; destination: string; resendAt: number };
+
+const storageKey = "wiseshop.auth.otp";
+const subscribe = () => () => {};
+const readChallenge = () => sessionStorage.getItem(storageKey);
+const startPaths = { login: "/masuk", register: "/daftar", reset: "/lupa-kata-sandi" };
+const titles = { login: "Masuk ke WiseShop", register: "Daftar WiseShop", reset: "Lupa kata sandi", verify: "Masukkan Kode OTP" };
+
+function requestCode(email: string, mode: StartMode) {
+  if (mode === "reset") return authClient.emailOtp.requestPasswordReset({ email });
+  return authClient.emailOtp.sendVerificationOtp({ email, type: "sign-in" });
+}
+
+function errorMessage(status: number, fallback: string) {
+  if (status === 503) return "Email OTP belum berhasil dikirim. Periksa alamat email lalu coba lagi.";
+  return status === 429 ? "Terlalu banyak percobaan. Coba lagi sebentar." : fallback;
+}
+
+export function AuthForm({ mode, next, googleSignIn, notice }: {
+  mode: Mode;
+  next?: string;
+  googleSignIn?: ReactNode;
+  notice?: string;
+}) {
+  const router = useRouter();
+  const stored = useSyncExternalStore(subscribe, readChallenge, () => null);
+  const challenge: Challenge | null = mode === "verify" && stored ? JSON.parse(stored) : null;
+  const [passwordLogin, setPasswordLogin] = useState(false);
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
+  const [resentAt, setResentAt] = useState(0);
+  const [now, setNow] = useState(0);
+  const destination = afterSignIn(next ?? null);
+  const resendAt = resentAt || challenge?.resendAt || 0;
+  const seconds = Math.min(60, Math.max(0, Math.ceil((resendAt - now) / 1000)));
+
+  useEffect(() => {
+    if (!seconds) return;
+    const timer = window.setTimeout(() => setNow(Date.now()), now ? 1000 : 0);
+    return () => window.clearTimeout(timer);
+  }, [now, seconds]);
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (pending) return;
+    const fields = new FormData(event.currentTarget);
+    const email = String(fields.get("email") ?? "").trim().toLowerCase();
+    const name = String(fields.get("name") ?? "").trim();
+    const password = String(fields.get("password") ?? "");
+    const otp = String(fields.get("otp") ?? "").trim();
+    setError("");
+    setPending(true);
+
+    try {
+      if (mode === "verify") {
+        if (!challenge) return;
+        const { error } = challenge.mode === "reset"
+          ? await authClient.emailOtp.resetPassword({ email: challenge.email, otp, password })
+          : await authClient.signIn.emailOtp({ email: challenge.email, otp, name: challenge.name });
+
+        if (error) {
+          setError(errorMessage(error.status, error.code === "NAME_REQUIRED"
+            ? "Untuk membuat akun, isi nama di halaman daftar."
+            : "Kode tidak valid atau sudah kedaluwarsa. Periksa kode atau minta kode baru."));
+          return;
+        }
+
+        sessionStorage.removeItem(storageKey);
+        router.replace(challenge.mode === "reset" ? "/masuk?status=sandi" : afterSignIn(challenge.destination));
+        router.refresh();
+      } else if (mode === "login" && passwordLogin) {
+        const { error } = await authClient.signIn.email({ email, password });
+        if (error) {
+          setError(errorMessage(error.status, "Tidak dapat masuk. Periksa email dan kata sandi, atau gunakan kode OTP."));
+          return;
+        }
+        router.replace(destination);
+        router.refresh();
+      } else {
+        const { error } = await requestCode(email, mode);
+        if (error) {
+          setError(errorMessage(error.status, "Kode belum bisa dikirim. Coba lagi."));
+          return;
+        }
+        const challenge: Challenge = { email, name: name || undefined, mode, destination, resendAt: Date.now() + 60_000 };
+        sessionStorage.setItem(storageKey, JSON.stringify(challenge));
+        router.push("/verifikasi-otp");
+      }
+    } catch {
+      setError("Ada gangguan. Coba lagi.");
+    } finally {
+      setPending(false);
+    }
+  }
+
+  async function resend() {
+    if (!challenge || pending || seconds) return;
+    setError("");
+    setMessage("");
+    setPending(true);
+    try {
+      const { error } = await requestCode(challenge.email, challenge.mode);
+      if (error) {
+        setError(errorMessage(error.status, "Kode belum bisa dikirim. Coba lagi."));
+        return;
+      }
+      const sent = Date.now();
+      setNow(sent);
+      setResentAt(sent + 60_000);
+      sessionStorage.setItem(storageKey, JSON.stringify({ ...challenge, resendAt: sent + 60_000 }));
+      setMessage(challenge.mode === "reset" ? "Jika permintaan dapat diproses, kode baru akan dikirim." : "Pengiriman kode baru sudah diterima server email.");
+    } catch {
+      setError("Ada gangguan. Coba lagi.");
+    } finally {
+      setPending(false);
+    }
+  }
+
+  const changingPassword = challenge?.mode === "reset";
+  const submitLabel = mode === "verify"
+    ? changingPassword ? "Simpan kata sandi baru" : "Verifikasi & Masuk"
+    : mode === "login" && passwordLogin ? "Masuk" : "Kirim Kode OTP ke Email";
+
+  return (
+    <AuthShell back={mode === "verify" && challenge && (
+      <Link href={startPaths[challenge.mode]} className={authLink}>
+        <Icon name="arrow_back" className="mr-1 !text-base" /> Ubah Email
+      </Link>
+    )}>
+      <div className="space-y-4">
+        <div className="space-y-1 text-center">
+          {mode === "verify" && (
+            <span className="mx-auto mb-2 grid size-14 place-items-center rounded-full bg-brand-tint text-brand-dark">
+              <Icon name="mark_email_read" className="!text-[1.75rem]" />
+            </span>
+          )}
+          <h1 className="font-heading text-headline font-extrabold">{titles[mode]}</h1>
+          {mode === "login" && <p className="text-detail text-muted-foreground">Belanja laptop, gadget, buku, dan jam tangan terkurasi dengan bantuan WiseAI.</p>}
+          {mode === "register" && <p className="text-sm text-muted-foreground">Siapkan akun dengan memverifikasi email.</p>}
+          {mode === "reset" && <p className="text-sm text-muted-foreground">Gunakan kode email untuk mengatur kata sandi baru.</p>}
+          {challenge && (
+            <p className="text-sm text-muted-foreground">
+              {challenge.mode === "reset" ? "Jika permintaan dapat diproses, kode 6 digit dikirim ke " : "Kode 6 digit ditujukan ke "}
+              <strong className="wrap-anywhere text-foreground">{challenge.email}</strong>.
+            </p>
+          )}
+        </div>
+
+        {mode === "login" && googleSignIn && (
+          <>
+            {googleSignIn}
+            <div className="flex items-center gap-3 text-xs text-muted-foreground before:h-[var(--stitch-line)] before:flex-1 before:bg-border after:h-[var(--stitch-line)] after:flex-1 after:bg-border">
+              atau masuk dengan email
+            </div>
+          </>
+        )}
+
+        {mode === "verify" && !challenge ? (
+          <div className="space-y-2 text-center">
+            <p className="text-sm text-muted-foreground">Minta kode terlebih dahulu untuk melanjutkan.</p>
+            <Link href="/masuk" className={authLink}>Kembali ke halaman masuk</Link>
+          </div>
+        ) : (
+          <form onSubmit={submit} className="space-y-3" aria-busy={pending}>
+            {mode === "register" && (
+              <label className="block space-y-1 text-xs font-medium">
+                <span>Nama</span>
+                <input className={authInput} name="name" autoComplete="name" maxLength={100} required />
+              </label>
+            )}
+            {mode === "verify" ? (
+              <OtpField />
+            ) : (
+              <label className="block space-y-1 text-xs font-medium">
+                <span>Alamat Email</span>
+                <input className={authInput} name="email" type="email" autoComplete="email" maxLength={254} placeholder="nama@email.com" required />
+              </label>
+            )}
+            {(passwordLogin || changingPassword) && (
+              <label className="block space-y-1.5 text-sm font-semibold">
+                <span>{changingPassword ? "Kata sandi baru" : "Kata sandi"}</span>
+                <input className={authInput} name="password" type="password" autoComplete={changingPassword ? "new-password" : "current-password"} minLength={8} maxLength={128} required />
+                {changingPassword && <span className="block font-normal text-muted-foreground">Minimal 8 karakter.</span>}
+              </label>
+            )}
+            {(error || notice) && (
+              <p role="alert" className={error ? "flex gap-2 text-sm text-destructive" : "text-sm text-foreground"}>
+                {error && <Icon name="error" className="shrink-0" />}
+                {error || notice}
+              </p>
+            )}
+            <button type="submit" className={authPrimary} disabled={pending}>{pending ? "Memproses…" : submitLabel}</button>
+          </form>
+        )}
+
+        {mode === "verify" && challenge && (
+          <div className="text-center text-sm text-muted-foreground">
+            <p>{message || "Kode berlaku selama 5 menit."}</p>
+            <p className="mt-1">Jika email belum masuk, periksa folder Spam atau Junk dan pastikan alamat di atas benar.</p>
+            <button type="button" className={authLink + " disabled:text-muted-foreground disabled:no-underline"} disabled={!!seconds || pending} onClick={resend}>
+              {seconds ? `Kirim ulang dalam ${seconds} detik` : "Kirim ulang kode"}
+            </button>
+          </div>
+        )}
+
+        {mode === "login" && !passwordLogin && (
+          <p className="flex items-start gap-2 rounded-md bg-brand-tint p-3 text-xs">
+            <Icon name="mail" className="shrink-0 text-brand-dark" />
+            Kami akan mengirim kode OTP 6 digit ke alamat email kamu.
+          </p>
+        )}
+
+        {mode === "login" && (
+          <div className="flex flex-wrap justify-center gap-x-4 text-sm">
+            <button type="button" className={authLink} disabled={pending} onClick={() => { setError(""); setPasswordLogin(!passwordLogin); }}>
+              {passwordLogin ? "Masuk dengan kode OTP" : "Masuk dengan kata sandi"}
+            </button>
+            <Link href="/lupa-kata-sandi" className={authLink}>Lupa kata sandi?</Link>
+            <Link href="/daftar" className={authLink}>Daftar</Link>
+          </div>
+        )}
+        {(mode === "register" || mode === "reset") && (
+          <p className="text-center text-sm"><Link href="/masuk" className={authLink}>Kembali ke halaman masuk</Link></p>
+        )}
+      </div>
+    </AuthShell>
+  );
+}
